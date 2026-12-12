@@ -62,6 +62,19 @@
     align-items: center;
     justify-content: space-between;
   }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .history-music-player {
+    position: fixed;
+    left: -2px;
+    bottom: -2px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   .brand {
     font-weight: 800;
     font-size: 1.02rem;
@@ -536,9 +549,13 @@
       <span>Ôn tập 12</span>
       <span class="brand-badge">HK I</span>
     </div>
-    <button class="btn-back hidden" id="btn-back" onclick="goBack()">← Quay lại</button>
+    <div class="topbar-actions">
+      <button class="btn-back hidden" id="btn-history-music" aria-pressed="false" onclick="toggleHistoryMusic()">Nhạc Sử: Tắt</button>
+      <button class="btn-back hidden" id="btn-back" onclick="goBack()">← Quay lại</button>
+    </div>
   </div>
 </header>
+<div id="history-music-player" class="history-music-player"></div>
 
 <main class="container">
   <!-- MÀN HÌNH CHỌN MÔN -->
@@ -929,12 +946,14 @@ function setScreen(name) {
   document.getElementById('view-lessons').classList.toggle('hidden', name !== 'lessons');
   document.getElementById('view-quiz').classList.toggle('hidden', name !== 'quiz');
   document.getElementById('btn-back').classList.toggle('hidden', name === 'subjects' || name === 'home');
+  document.getElementById('btn-history-music').classList.toggle('hidden', name === 'subjects');
   document.getElementById('bottom-bar').classList.toggle('hidden', name !== 'quiz');
   window.scrollTo(0, 0);
 }
 
 function goHome() {
   stopTimer();
+  stopHistoryMusic();
   setScreen('subjects');
 }
 
@@ -952,6 +971,75 @@ function goBack() {
 function openHistory() {
   stopTimer();
   setScreen('home');
+}
+
+let historyMusicPlaying = false;
+let historyYoutubePlayer = null;
+let historyYoutubeApiLoading = false;
+
+function setHistoryMusicButton(playing) {
+  const button = document.getElementById('btn-history-music');
+  button.textContent = `Nhạc Sử: ${playing ? 'Bật' : 'Tắt'}`;
+  button.setAttribute('aria-pressed', String(playing));
+}
+
+function stopHistoryMusic() {
+  historyMusicPlaying = false;
+  if (historyYoutubePlayer && typeof historyYoutubePlayer.pauseVideo === 'function') {
+    historyYoutubePlayer.pauseVideo();
+  }
+  setHistoryMusicButton(false);
+  localStorage.setItem('history_music', 'off');
+}
+
+function toggleHistoryMusic() {
+  if (historyMusicPlaying) {
+    stopHistoryMusic();
+    return;
+  }
+
+  historyMusicPlaying = true;
+  setHistoryMusicButton(true);
+  localStorage.setItem('history_music', 'on');
+
+  if (historyYoutubePlayer && typeof historyYoutubePlayer.playVideo === 'function') {
+    historyYoutubePlayer.unMute();
+    historyYoutubePlayer.setVolume(35);
+    historyYoutubePlayer.playVideo();
+  } else if (!historyYoutubeApiLoading) {
+    historyYoutubeApiLoading = true;
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+}
+
+function onYouTubeIframeAPIReady() {
+  historyYoutubePlayer = new YT.Player('history-music-player', {
+    height: '1',
+    width: '1',
+    videoId: 'g9Xy8AfK-1w',
+    playerVars: {
+      autoplay: 1,
+      loop: 1,
+      playlist: 'g9Xy8AfK-1w',
+      controls: 0,
+      modestbranding: 1,
+      playsinline: 1,
+      rel: 0
+    },
+    events: {
+      onReady(event) {
+        event.target.setVolume(35);
+        if (historyMusicPlaying) {
+          event.target.unMute();
+          event.target.playVideo();
+        } else {
+          event.target.pauseVideo();
+        }
+      }
+    }
+  });
 }
 
 function openLessons(mode) {

@@ -93,14 +93,6 @@
   }
   .brand { font-weight: 900; font-size: 1.05rem; color: var(--primary); cursor: pointer; letter-spacing: -0.02em; }
   .header-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
-  #yt-music-player {
-    position: fixed;
-    left: -2px;
-    bottom: -2px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
   .ctrl-btn {
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
     padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
@@ -328,13 +320,11 @@
 <header>
   <div class="brand" onclick="goHome()">HÓA 12 • CKI</div>
   <div class="header-controls">
-    <button class="ctrl-btn" id="btn-music" aria-pressed="false" onclick="toggleMusic()">Nhạc Hóa: Tắt</button>
     <button class="ctrl-btn" onclick="openLeaderboard()">Đua top</button>
     <button class="ctrl-btn" id="btn-theme" onclick="toggleTheme()">Nền tối</button>
     <button class="ctrl-btn" onclick="openModal('modal-formula')">Công thức</button>
   </div>
 </header>
-<div id="yt-music-player"></div>
 
 <main>
   <!-- TRANG CHỦ -->
@@ -849,11 +839,8 @@ const SA_BANK = [
   { id: 206, type: 'theory', q: "Cho các kim loại: Mg, Al, Fe, Cu, Ag. Ở điều kiện chuẩn, có bao nhiêu kim loại khử được ion Cu2+ trong dung dịch thành Cu?", ans: ["3"], exp: "Các kim loại đứng trước Cu là Mg, Al, Fe (3 kim loại)." }
 ];
 
-// ================= ÂM THANH & NHẠC NỀN =================
+// ================= ÂM THANH PHẢN HỒI =================
 let audioCtx = null;
-let musicPlaying = false;
-let youtubePlayer = null;
-let youtubeApiLoading = false;
 
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -882,64 +869,6 @@ function sfxCorrect() {
 
 function sfxWrong() {
   playTone(220, 0.25, 'sawtooth', 0.09);
-}
-
-function toggleMusic() {
-  const btn = document.getElementById('btn-music');
-  if (musicPlaying) {
-    musicPlaying = false;
-    if (youtubePlayer && typeof youtubePlayer.pauseVideo === 'function') {
-      youtubePlayer.pauseVideo();
-    }
-    btn.textContent = 'Nhạc Hóa: Tắt';
-    btn.setAttribute('aria-pressed', 'false');
-    btn.classList.remove('active');
-    localStorage.setItem('chem12_music', 'off');
-  } else {
-    musicPlaying = true;
-    btn.textContent = 'Nhạc Hóa: Bật';
-    btn.setAttribute('aria-pressed', 'true');
-    btn.classList.add('active');
-    localStorage.setItem('chem12_music', 'on');
-
-    if (youtubePlayer && typeof youtubePlayer.playVideo === 'function') {
-      youtubePlayer.unMute();
-      youtubePlayer.setVolume(35);
-      youtubePlayer.playVideo();
-    } else if (!youtubeApiLoading) {
-      youtubeApiLoading = true;
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(tag);
-    }
-  }
-}
-
-function onYouTubeIframeAPIReady() {
-  youtubePlayer = new YT.Player('yt-music-player', {
-    height: '1',
-    width: '1',
-    videoId: 'g9Xy8AfK-1w',
-    playerVars: {
-      autoplay: 1,
-      loop: 1,
-      playlist: 'g9Xy8AfK-1w',
-      controls: 0,
-      modestbranding: 1,
-      playsinline: 1,
-      rel: 0
-    },
-    events: {
-      onReady(event) {
-        event.target.setVolume(35);
-        if (musicPlaying) {
-          event.target.playVideo();
-        } else {
-          event.target.pauseVideo();
-        }
-      }
-    }
-  });
 }
 
 // ================= ĐẢO CÂU HỎI & ĐẢO ĐÁP ÁN ABCD =================
