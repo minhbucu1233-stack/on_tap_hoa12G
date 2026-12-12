@@ -2,921 +2,952 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#2563eb">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232563eb%22/><text x=%2232%22 y=%2243%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22white%22 font-family=%22Arial%22>H</text></svg>">
-<title>Ôn Tập CKI - Hóa 12</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ôn tập lớp 12</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
   :root {
-    --bg: #ffffff;
-    --surface: #f8fafc;
-    --card: #ffffff;
-    --card-hover: #f1f5f9;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --muted: #64748b;
-    --primary: #2563eb;
-    --primary-text: #ffffff;
-    --success: #16a34a;
-    --success-bg: #f0fdf4;
-    --danger: #dc2626;
-    --danger-bg: #fef2f2;
-    --warning: #d97706;
-    --warning-bg: #fffbeb;
-    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-sub: #f1f3f9;
+    --border: #e4e7f0;
+    --text: #181c2e;
+    --text-2: #5a627a;
+    --primary: #4f46e5;
+    --primary-soft: #eef2ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --green-border: #6ee7b7;
+    --red: #e11d48;
+    --red-soft: #fff1f2;
+    --red-border: #fda4af;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --shadow-sm: 0 2px 8px rgba(24, 28, 46, 0.04);
+    --shadow-md: 0 8px 24px rgba(24, 28, 46, 0.07);
   }
 
-  [data-theme="dark"] {
-    --bg: #0b0f19;
-    --surface: #111827;
-    --card: #161e2e;
-    --card-hover: #1e293b;
-    --border: #273244;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --primary: #3b82f6;
-    --primary-text: #ffffff;
-    --success: #22c55e;
-    --success-bg: rgba(34, 197, 94, 0.14);
-    --danger: #ef4444;
-    --danger-bg: rgba(239, 68, 68, 0.14);
-    --warning: #f59e0b;
-    --warning-bg: rgba(245, 158, 11, 0.14);
-    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
   body {
-    background:
-      radial-gradient(circle at top left, rgba(37,99,235,0.10), transparent 28rem),
-      var(--bg);
+    background-color: var(--bg);
     color: var(--text);
-    min-height: 100vh;
+    line-height: 1.65;
+    font-size: 16px;
+    padding-bottom: 76px;
+  }
+
+  /* Thanh trên gọn nhẹ */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(246, 247, 251, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .btn-back {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-back:active { transform: scale(0.97); }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+
+  /* MÀN HÌNH 1: 3 Ô CHÍNH DỊU MẮT */
+  .home-stack {
     display: flex;
     flex-direction: column;
-    transition: background 0.2s, color 0.2s;
+    gap: 14px;
+    margin-top: 4px;
   }
-  
-  /* Chỉ số dưới, chỉ số trên và phân số chuẩn toán - hóa */
-  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
-  sup { top: -0.48em; }
-  sub { bottom: -0.24em; }
-  .frac {
-    display: inline-flex;
-    flex-direction: column;
-    vertical-align: middle;
-    text-align: center;
-    font-size: 0.86em;
-    line-height: 1.08;
-    margin: 0 3px;
+  .mode-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
   }
-  .frac > span:first-child {
-    border-bottom: 1.5px solid currentColor;
-    padding: 0 4px 1px;
+  .mode-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
   }
-  .frac > span:last-child {
-    padding: 1px 4px 0;
+  .mode-tile:active { transform: scale(0.985); }
+
+  .tile-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .ic-1 { background: #eef2ff; color: #4f46e5; }
+  .ic-2 { background: #ecfdf5; color: #059669; }
+  .ic-3 { background: #fffbeb; color: #d97706; }
+
+  .tile-info { flex: 1; }
+  .tile-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .tile-sub {
+    font-size: 0.86rem;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+  .tile-arrow {
+    color: #94a3b8;
+    font-weight: 700;
+    font-size: 1.1rem;
   }
 
-  header {
-    background: color-mix(in srgb, var(--card) 92%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 18px;
+  /* MÀN HÌNH 2: CHỌN BÀI */
+  .page-head {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lesson-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .lesson-row:hover { border-color: var(--primary); }
+  .lesson-row:active { transform: scale(0.99); }
+  .lesson-code {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 2px;
+  }
+  .lesson-code.tf { color: var(--green); }
+  .lesson-name {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .lesson-count {
+    background: var(--surface-sub);
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* MÀN HÌNH 3: CÂU HỎI & ÔN TẬP CHỌN 1 LẦN KHÓA LUÔN */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .q-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    margin-bottom: 10px;
   }
-  .brand { font-weight: 900; font-size: 1.05rem; color: var(--primary); cursor: pointer; letter-spacing: -0.02em; }
-  .header-controls { display: flex; gap: 8px; align-items: center; }
-  #yt-music-player {
-    position: fixed;
-    left: -2px;
-    bottom: -2px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
+  .q-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--surface-sub);
+    color: var(--text-2);
   }
-  .ctrl-btn {
-    background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
-    cursor: pointer; transition: 0.15s;
+  .q-badge.ext {
+    background: var(--amber-soft);
+    color: var(--amber);
   }
-  .ctrl-btn:active { transform: scale(0.97); }
-  .ctrl-btn.active { border-color: var(--primary); color: var(--primary); }
+  .q-status {
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .q-status.ok { color: var(--green); }
+  .q-status.err { color: var(--red); }
 
-  main { flex: 1; padding: 24px 16px 40px; max-width: 760px; width: 100%; margin: 0 auto; }
-
-  .hero-title {
-    margin: 4px 0 22px;
-    padding: 24px 22px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: linear-gradient(135deg, var(--card), var(--surface));
-    box-shadow: 0 12px 30px rgba(37,99,235,0.08);
-  }
-  .hero-title h1 { font-size: clamp(1.35rem, 5vw, 1.85rem); font-weight: 900; color: var(--text); letter-spacing: -0.03em; }
-  .hero-title h1::after {
-    content: "Luyện đề nhanh • nhớ lâu";
-    display: block;
-    margin-top: 7px;
-    font-size: 0.88rem;
+  .q-title {
+    font-size: 1.02rem;
     font-weight: 600;
-    color: var(--muted);
+    color: var(--text);
+    margin-bottom: 15px;
+    line-height: 1.6;
   }
 
-  .mode-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .mode-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px; cursor: pointer; transition: 0.18s ease; box-shadow: 0 8px 24px rgba(15,23,42,0.06);
-    display: flex; align-items: center; justify-content: space-between;
+  /* Đáp án Trắc nghiệm */
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  .mode-card:hover { border-color: var(--primary); background: var(--card); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(37,99,235,0.12); }
-  .mode-card:active { transform: scale(0.985); }
-  .mode-info { padding-left: 2px; }
-  .mode-info h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 5px; color: var(--text); }
-  .mode-info p { font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
-  .mode-tag {
-    background: var(--primary); border: 1px solid var(--primary); padding: 7px 11px; border-radius: 999px;
-    font-size: 0.78rem; font-weight: 800; color: #fff; white-space: nowrap; margin-left: 12px;
-    box-shadow: 0 6px 16px rgba(37,99,235,0.18);
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    background: var(--surface-sub);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    font-size: 0.96rem;
+    color: var(--text);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .opt-item:hover:not(.locked) {
+    background: #e9ecf6;
+  }
+  .opt-item.locked {
+    cursor: default;
+  }
+  /* Trạng thái chọn 1 lần hiện kết quả ngay */
+  .opt-item.is-correct {
+    background: var(--green-soft) !important;
+    border-color: var(--green-border) !important;
+    color: #064e3b;
+    font-weight: 600;
+  }
+  .opt-item.is-wrong {
+    background: var(--red-soft) !important;
+    border-color: var(--red-border) !important;
+    color: #881337;
+  }
+  .opt-item.dimmed {
+    opacity: 0.55;
+  }
+  /* Chế độ thi thử (chọn trước, nộp bài mới chấm) */
+  .opt-item.exam-picked {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
   }
 
-  .sub-panel {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    padding: 18px; margin-top: 14px; box-shadow: var(--shadow); animation: fadeIn 0.18s ease;
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    margin-top: 1px;
   }
-  .sub-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .sub-header h3 { font-size: 1.02rem; font-weight: 700; }
-  .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .sub-btn {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 18px 12px; text-align: center; cursor: pointer; transition: 0.15s; color: var(--text);
+  .opt-item.is-correct .opt-key {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
   }
-  .sub-btn:hover, .sub-btn:active { border-color: var(--primary); background: var(--card-hover); }
-  .sub-btn .title { font-weight: 700; font-size: 0.98rem; display: block; margin-bottom: 4px; }
-  .sub-btn .meta { font-size: 0.78rem; color: var(--muted); }
+  .opt-item.is-wrong .opt-key {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .opt-item.exam-picked .opt-key {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
 
-  .quiz-topbar {
-    display: flex; justify-content: space-between; align-items: center;
-    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px; margin-bottom: 12px; gap: 8px; box-shadow: var(--shadow);
+  /* Tư liệu Đúng / Sai */
+  .doc-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--green);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.93rem;
+    color: #334155;
+    margin-bottom: 16px;
+    white-space: pre-line;
+    line-height: 1.65;
   }
-  .timer { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.98rem; color: var(--warning); white-space: nowrap; }
-  .timer.danger { color: var(--danger); }
-  .progress-text { font-size: 0.84rem; font-weight: 700; color: var(--text); text-align: center; }
-
-  .q-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .q-dot {
-    width: 31px; height: 31px; border-radius: 7px; border: 1px solid var(--border);
-    background: var(--card); color: var(--muted); font-size: 0.78rem; font-weight: 700;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  .doc-box table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
   }
-  .q-dot.current { border-color: var(--primary); color: var(--primary); border-width: 2px; }
-  .q-dot.done-ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
-  .q-dot.done-bad { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
-  .q-dot.done-partial { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); }
-
-  .q-box {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+  .doc-box th, .doc-box td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
   }
-  .q-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); margin-bottom: 10px; }
-  .q-text { font-size: 1rem; line-height: 1.65; margin-bottom: 16px; font-weight: 500; }
-
-  .opt-list { display: flex; flex-direction: column; gap: 9px; }
-  .opt-btn {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px 14px; text-align: left; color: var(--text); font-size: 0.94rem;
-    cursor: pointer; transition: 0.12s; display: flex; align-items: center; gap: 10px; line-height: 1.55;
+  .doc-box th {
+    background: var(--surface-sub);
+    font-weight: 700;
   }
-  .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
-  .opt-btn:disabled { cursor: default; }
-  .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 600; }
-  .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
-  .opt-prefix { font-weight: 800; min-width: 20px; }
 
-  .tf-list { display: flex; flex-direction: column; gap: 10px; }
   .tf-item {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px 14px; display: flex; flex-direction: column; gap: 9px;
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  .tf-statement { font-size: 0.93rem; line-height: 1.55; }
-  .tf-actions { display: flex; gap: 8px; }
+  .tf-item:first-child { border-top: none; padding-top: 0; }
+  .tf-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .tf-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
   .tf-btn {
-    flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    padding: 7px 20px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.14s;
   }
-  .tf-btn.selected-ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
-  .tf-btn.selected-bad { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
-  .tf-btn.reveal-ok { border-color: var(--success); color: var(--success); }
+  .tf-btn:hover:not(.locked) { background: var(--surface-sub); }
+  .tf-btn.locked { cursor: default; }
 
-  .sa-box { display: flex; flex-direction: column; gap: 10px; }
-  .sa-input-row { display: flex; gap: 8px; }
-  .sa-input {
-    flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 11px 14px; color: var(--text); font-size: 1rem; font-weight: 700; outline: none;
+  .tf-btn.exam-sel-t { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .tf-btn.exam-sel-f { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+  .tf-btn.res-ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .tf-btn.res-err { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .tf-msg {
+    font-size: 0.83rem;
+    font-weight: 700;
+    margin-left: auto;
   }
-  .sa-input:focus { border-color: var(--primary); }
+  .tf-msg.ok { color: var(--green); }
+  .tf-msg.err { color: var(--red); }
+
+  /* Tiêu đề phần trong Đề 45p */
+  .part-divider {
+    margin: 22px 0 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .part-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Bảng điểm */
+  .score-box {
+    background: var(--surface);
+    border: 2px solid var(--green-border);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .score-big {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .score-sub {
+    font-size: 0.9rem;
+    color: var(--text-2);
+    margin-top: 4px;
+  }
+
+  /* Thanh công cụ dưới cùng thu gọn tối đa */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 8px 16px;
+    z-index: 40;
+  }
+  .bottom-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .timer-tag {
+    background: var(--red-soft);
+    color: var(--red);
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-btns { display: flex; gap: 8px; }
+  .btn-act {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-light {
+    background: var(--surface-sub);
+    color: var(--text);
+  }
   .btn-primary {
-    background: var(--primary); color: var(--primary-text); border: none; border-radius: 10px;
-    padding: 11px 18px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    background: var(--primary);
+    color: #fff;
   }
-  .btn-primary:disabled { opacity: 0.5; cursor: default; }
-  .btn-secondary {
-    background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 15px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
-  }
-  .btn-secondary:disabled { opacity: 0.45; cursor: default; }
-
-  .explain-box {
-    margin-top: 12px; padding: 12px 14px; border-radius: 8px;
-    background: var(--surface); border-left: 3px solid var(--primary);
-    font-size: 0.9rem; line-height: 1.75; color: var(--text);
-  }
-
-  .quiz-footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; }
-
-  .result-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 26px 18px; text-align: center; box-shadow: var(--shadow);
-  }
-  .score-circle {
-    width: 106px; height: 106px; border-radius: 50%; margin: 0 auto 16px;
-    border: 4px solid var(--primary); display: flex; flex-direction: column;
-    align-items: center; justify-content: center; background: var(--surface);
-  }
-  .score-num { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
-  .score-sub { font-size: 0.75rem; color: var(--muted); }
-
-  .leaderboard-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    margin-top: 14px; padding: 18px; box-shadow: var(--shadow);
-  }
-  .leaderboard-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-  .leaderboard-header h2 { font-size: 1.02rem; }
-  .leaderboard-list { display: flex; flex-direction: column; gap: 7px; }
-  .leaderboard-row {
-    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center;
-    gap: 8px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
-  }
-  .leaderboard-rank { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    background: var(--card); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 900; color: var(--muted); }
-  .leaderboard-row:nth-child(1) .leaderboard-rank { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
-  .leaderboard-row:nth-child(2) .leaderboard-rank { background: #f1f5f9; border-color: #94a3b8; color: #475569; }
-  .leaderboard-row:nth-child(3) .leaderboard-rank { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
-  .leaderboard-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 750; }
-  .leaderboard-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 0.72rem; font-weight: 500; }
-  .leaderboard-score { color: var(--primary); font-weight: 900; font-size: 1.02rem; }
-  .leaderboard-empty { color: var(--muted); text-align: center; padding: 14px 4px; font-size: 0.86rem; }
-  .leaderboard-save {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 14px auto 18px; max-width: 380px;
-  }
-  .leaderboard-input {
-    min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px; color: var(--text); outline: none; font-weight: 700;
-  }
-  .leaderboard-input:focus { border-color: var(--primary); }
-  .leaderboard-filter { margin-bottom: 10px; width: 100%; background: var(--surface); border: 1px solid var(--border);
-    color: var(--text); border-radius: 9px; padding: 9px 10px; font-weight: 700; }
-
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    max-width: 520px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 18px;
-  }
-  .modal h3 { margin-bottom: 12px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
-  .formula-item { background: var(--surface); padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; font-size: 0.87rem; line-height: 1.75; border: 1px solid var(--border); }
-  .formula-item strong { color: var(--primary); display: block; margin-bottom: 2px; }
-
-  @media (min-width: 680px) {
-    .mode-grid { grid-template-columns: repeat(3, 1fr); }
-    .mode-card { min-height: 150px; flex-direction: column; align-items: flex-start; }
-    .mode-tag { margin: 12px 0 0; }
-  }
-
-  @media (max-width: 520px) {
-    header { padding: 10px 12px; }
-    .brand { font-size: 0.92rem; }
-    .header-controls { gap: 5px; }
-    .ctrl-btn { padding: 7px 8px; font-size: 0.76rem; }
-    main { padding: 16px 12px 32px; }
-    .hero-title { padding: 18px 16px; }
-    .mode-card { padding: 17px 16px; }
-    .quiz-topbar { flex-wrap: wrap; }
-    .progress-text { order: 3; width: 100%; }
-    .quiz-footer { display: grid; grid-template-columns: 1fr 1fr; }
-    .quiz-footer .btn-primary { grid-column: 1 / -1; }
-    .sa-input-row { flex-direction: column; }
-  }
+  .btn-act:active { transform: scale(0.97); }
 
   .hidden { display: none !important; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="brand" onclick="goHome()">HÓA 12 • CKI</div>
-  <div class="header-controls">
-    <button class="ctrl-btn" onclick="openLeaderboard()">Đua top</button>
-    <button class="ctrl-btn" id="btn-theme" onclick="toggleTheme()">Nền tối</button>
-    <button class="ctrl-btn" id="btn-music" onclick="toggleMusic()">Nhạc: Tắt</button>
-    <button class="ctrl-btn" onclick="openModal('modal-formula')">Công thức</button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="goHome()">
+      <span>Ôn tập 12</span>
+      <span class="brand-badge">HK I</span>
+    </div>
+    <button class="btn-back hidden" id="btn-back" onclick="goBack()">← Quay lại</button>
   </div>
 </header>
-<div id="yt-music-player"></div>
 
-<main>
-  <!-- TRANG CHỦ -->
-  <section id="view-home">
-    <div class="hero-title">
-      <h1>Ôn Tập Cuối Kì I - Hóa 12</h1>
-    </div>
-
-    <div class="mode-grid">
-      <div class="mode-card" onclick="selectMainMode('mcq')">
-        <div class="mode-info">
-          <h2>1. Trắc Nghiệm</h2>
-          <p>Lý thuyết (15 câu) / Tính toán (10 câu) • 20p</p>
-        </div>
-        <span class="mode-tag">2 mục</span>
+<main class="container">
+  <!-- MÀN HÌNH CHỌN MÔN -->
+  <div id="view-subjects" class="home-stack">
+    <div class="mode-tile" onclick="window.location.href='https://minhbucu1233-stack.github.io/on_tap_hoa12G/'">
+      <div class="tile-icon ic-1">Hóa</div>
+      <div class="tile-info">
+        <div class="tile-title">Hóa học 12</div>
+        <div class="tile-sub">Mở trang ôn tập Hóa học.</div>
       </div>
+      <div class="tile-arrow">→</div>
+    </div>
 
-      <div class="mode-card" onclick="startQuiz('tf', 'all')">
-        <div class="mode-info">
-          <h2>2. Đúng – Sai</h2>
-          <p>3 câu (12 ý) • 15p</p>
-        </div>
-        <span class="mode-tag">3 câu</span>
+    <div class="mode-tile" onclick="openHistory()">
+      <div class="tile-icon ic-2">Sử</div>
+      <div class="tile-info">
+        <div class="tile-title">Lịch sử 12</div>
+        <div class="tile-sub">Trắc nghiệm, Đúng/Sai và đề thi 45 phút.</div>
       </div>
-
-      <div class="mode-card" onclick="selectMainMode('sa')">
-        <div class="mode-info">
-          <h2>3. Trả Lời Ngắn</h2>
-          <p>Lý thuyết / Tính toán (6 câu) • 25p</p>
-        </div>
-        <span class="mode-tag">2 mục</span>
-      </div>
-    </div>
-
-    <div id="sub-menu" class="sub-panel hidden">
-      <div class="sub-header">
-        <h3 id="sub-menu-title">Chọn mục</h3>
-        <button class="ctrl-btn" onclick="closeSubMenu()">Đóng</button>
-      </div>
-      <div class="sub-grid">
-        <div class="sub-btn" onclick="launchSubMode('theory')">
-          <span class="title">Lý Thuyết</span>
-          <span class="meta" id="sub-meta-theory">15 câu • 20p</span>
-        </div>
-        <div class="sub-btn" onclick="launchSubMode('calc')">
-          <span class="title">Tính Toán</span>
-          <span class="meta" id="sub-meta-calc">10 câu • 20p</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="leaderboard-card">
-      <div class="leaderboard-header">
-        <h2>🏆 Bảng đua top</h2>
-        <button class="ctrl-btn" onclick="openLeaderboard()">Xem tất cả</button>
-      </div>
-      <div class="leaderboard-list" id="leaderboard-preview"></div>
-    </div>
-  </section>
-
-  <!-- LÀM BÀI -->
-  <section id="view-quiz" class="hidden">
-    <div class="quiz-topbar">
-      <button class="ctrl-btn" onclick="confirmQuit()">Thoát</button>
-      <div class="progress-text" id="quiz-mode-label">Trắc nghiệm • Lý thuyết</div>
-      <div class="timer" id="timer-display">20:00</div>
-    </div>
-
-    <div class="q-nav" id="q-nav"></div>
-    <div id="question-container"></div>
-
-    <div class="quiz-footer">
-      <button class="btn-secondary" id="btn-prev" onclick="prevQuestion()">Trước</button>
-      <button class="btn-secondary" id="btn-next" onclick="nextQuestion()">Sau</button>
-      <button class="btn-primary" onclick="finishQuiz()">Nộp bài</button>
-    </div>
-  </section>
-
-  <!-- KẾT QUẢ -->
-  <section id="view-result" class="hidden">
-    <div class="result-card">
-      <div class="score-circle">
-        <span class="score-num" id="res-score">0/0</span>
-        <span class="score-sub" id="res-percent">0%</span>
-      </div>
-      <h2 id="res-title" style="margin-bottom:6px">Kết quả</h2>
-      <p id="res-detail" style="color:var(--muted); font-size:0.9rem; margin-bottom:20px"></p>
-      <div class="leaderboard-save">
-        <input class="leaderboard-input" id="leaderboard-name" maxlength="24" placeholder="Tên hiển thị" autocomplete="nickname">
-        <button class="btn-primary" id="btn-save-score" onclick="saveLeaderboardScore()">Lưu điểm</button>
-      </div>
-      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
-        <button class="btn-secondary" onclick="reviewAnswers()">Xem lại</button>
-        <button class="btn-primary" onclick="retryCurrentMode()">Đề mới</button>
-        <button class="btn-secondary" onclick="goHome()">Trang chủ</button>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- MODAL CÔNG THỨC -->
-<div class="modal-backdrop" id="modal-formula" onclick="if(event.target===this)closeModal('modal-formula')">
-  <div class="modal">
-    <h3>Công Thức Nhanh <button class="ctrl-btn" onclick="closeModal('modal-formula')">Đóng</button></h3>
-    <div class="formula-item">
-      <strong>1. Ester – Chất béo</strong>
-      • M(ester no, đơn, hở) = 14n + 32 (CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> = 88).<br>
-      • Tristearin (890) + 3NaOH → 3C<sub>17</sub>H<sub>35</sub>COONa (306) + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>.
-    </div>
-    <div class="formula-item">
-      <strong>2. Carbohydrate & Amine</strong>
-      • Glucose / Fructose (180) → 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub> (V<sub>đkc</sub> = n × 24,79 L).<br>
-      • Aniline (93) + 3Br<sub>2</sub> → C<sub>6</sub>H<sub>2</sub>Br<sub>3</sub>NH<sub>2</sub>↓ (330) + 3HBr.
-    </div>
-    <div class="formula-item">
-      <strong>3. Amino acid – Peptide</strong>
-      • Gly (75), Ala (89), Val (117), Glu (147), Lys (146).<br>
-      • + HCl: m<sub>muối</sub> = m<sub>aa</sub> + 36,5 × n<sub>HCl</sub>.<br>
-      • + NaOH: m<sub>rắn</sub> = m<sub>aa</sub> + 40 × n<sub>NaOH</sub> − 18 × n<sub>H<sub>2</sub>O</sub>.<br>
-      • M(Gly-Ala) = 75 + 89 − 18 = 146.
-    </div>
-    <div class="formula-item">
-      <strong>4. Polymer & Pin điện</strong>
-      • n = <span class="frac"><span>M<sub>polymer</sub></span><span>M<sub>mắt xích</sub></span></span> (PE = 28, PVC = 62,5).<br>
-      • E°(pin) = E°(cathode) − E°(anode).
+      <div class="tile-arrow">→</div>
     </div>
   </div>
-</div>
 
-<!-- MODAL BẢNG ĐUA TOP -->
-<div class="modal-backdrop" id="modal-leaderboard" onclick="if(event.target===this)closeModal('modal-leaderboard')">
-  <div class="modal">
-    <h3>🏆 Bảng đua top <button class="ctrl-btn" onclick="closeModal('modal-leaderboard')">Đóng</button></h3>
-    <select class="leaderboard-filter" id="leaderboard-filter" onchange="renderLeaderboard()">
-      <option value="all">Tất cả chế độ</option>
-      <option value="mcq">Trắc nghiệm</option>
-      <option value="tf">Đúng – Sai</option>
-      <option value="sa">Trả lời ngắn</option>
-    </select>
-    <div class="leaderboard-list" id="leaderboard-full"></div>
+  <!-- MÀN HÌNH 1: 3 Ô CHÍNH -->
+  <div id="view-home" class="home-stack hidden">
+    <div class="mode-tile" onclick="openLessons('mcq')">
+      <div class="tile-icon ic-1">ABCD</div>
+      <div class="tile-info">
+        <div class="tile-title">Trắc nghiệm theo bài</div>
+        <div class="tile-sub">57 câu • Chọn 1 lần chốt đáp án, hiện đúng/sai ngay để nhớ sâu.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" onclick="openLessons('tf')">
+      <div class="tile-icon ic-2">Đ / S</div>
+      <div class="tile-info">
+        <div class="tile-title">Trắc nghiệm Đúng / Sai</div>
+        <div class="tile-sub">12 tư liệu (48 ý) • Tách riêng từng bài, bấm 1 lần chấm từng ý.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" onclick="startExam45()">
+      <div class="tile-icon ic-3">45'</div>
+      <div class="tile-info">
+        <div class="tile-title">Ôn thi Kiểm tra 45 phút</div>
+        <div class="tile-sub">20 câu TN (đủ mọi bài) + 6 câu Đ/S (5 đề cương + 1 mở rộng).</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: CHỌN BÀI -->
+  <div id="view-lessons" class="hidden">
+    <div class="page-head" id="lesson-head">Chọn bài học</div>
+    <div class="lesson-list" id="lesson-list"></div>
+  </div>
+
+  <!-- MÀN HÌNH 3: LÀM BÀI -->
+  <div id="view-quiz" class="hidden">
+    <div class="page-head" id="quiz-head">Bài làm</div>
+    <div id="score-area" class="hidden"></div>
+    <div id="quiz-container"></div>
+  </div>
+</main>
+
+<!-- THANH DƯỚI GỌN NHẸ -->
+<div class="bottom-bar hidden" id="bottom-bar">
+  <div class="bottom-inner">
+    <div class="stat-pill">
+      <span class="timer-tag hidden" id="timer-box">45:00</span>
+      <span id="progress-text">Đã làm: 0/0</span>
+    </div>
+    <div class="bar-btns">
+      <button class="btn-act btn-light" onclick="resetCurrent()">Làm lại / Đổi đề</button>
+      <button class="btn-act btn-primary hidden" id="btn-submit" onclick="submitExam()">Nộp bài</button>
+    </div>
   </div>
 </div>
 
 <script>
-// ================= ĐỊNH DẠNG KÍ HIỆU TOÁN - HÓA =================
-function fmtChem(str) {
-  if (!str) return '';
-  let s = String(str);
-  const tags = [];
-  s = s.replace(/<[^>]+>/g, m => { tags.push(m); return `___TAG${tags.length - 1}___`; });
+const TOPICS = [
+  { id: 'cd12', code: 'Chủ đề 1 + 2', name: 'Trật tự thế giới sau CTTG II & ASEAN' },
+  { id: 'bai6', code: 'Bài 6', name: 'Cách mạng tháng Tám năm 1945' },
+  { id: 'bai7', code: 'Bài 7', name: 'Cuộc kháng chiến chống thực dân Pháp (1945 – 1954)' },
+  { id: 'bai8', code: 'Bài 8', name: 'Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975)' },
+  { id: 'bai9', code: 'Bài 9', name: 'Đấu tranh bảo vệ Tổ quốc từ tháng 4-1975 đến nay' }
+];
 
-  // Phân số tử trên mẫu dưới (VD: 17,8/890 hoặc 16×12 / 212)
-  s = s.replace(/(\d+(?:[.,]\d+)?(?:\s*[×x]\s*\d+(?:[.,]\d+)?)?)\s*\/\s*(\d+(?:[.,]\d+)?)/g,
-    '<span class="frac"><span>$1</span><span>$2</span></span>');
+const MCQ_DATA = [
+  // CHỦ ĐỀ 1 + 2
+  { topic: 'cd12', q: 'Tổ chức Liên hợp quốc ra đời trong bối cảnh nào sau đây?', opts: ['Chiến tranh thế giới thứ hai bước vào giai đoạn cuối.', 'Chiến tranh thế giới thứ hai đã hoàn toàn kết thúc.', 'Chiến tranh thế giới thứ hai mới bắt đầu bùng nổ.', 'Chiến tranh thế giới thứ nhất bước vào giai đoạn cuối.'], ans: 0 },
+  { topic: 'cd12', q: 'Nhằm duy trì hoà bình và an ninh thế giới sau chiến tranh, Hội nghị I-an-ta (2/1945) có quyết định quan trọng nào sau đây?', opts: ['Thành lập Ban Thư kí Liên hợp quốc.', 'Thành lập tổ chức Hội Quốc liên.', 'Thành lập tổ chức Liên hợp quốc.', 'Duy trì và mở rộng Hội Quốc liên.'], ans: 2 },
+  { topic: 'cd12', q: 'Năm 1945, quyết định của hội nghị nào sau đây góp phần tạo ra khuôn khổ của trật tự thế giới mới sau Chiến tranh thế giới thứ hai?', opts: ['Hội nghị Ba-li.', 'Hội nghị I-an-ta.', 'Hội nghị Pari.', 'Hội nghị Giơ-ne-vo.'], ans: 1 },
+  { topic: 'cd12', q: 'Những năm 70 của thế kỉ XX, thế giới xuất hiện xu thế nào sau đây ảnh hưởng đến cục diện của Chiến tranh lạnh?', opts: ['Đa quốc gia.', 'Hoà hoãn Đông - Tây.', 'Công nghiệp hoá.', 'Đơn cực.'], ans: 1 },
+  { topic: 'cd12', q: 'Nội dung nào sau đây là một trong những quyết định của Hội nghị I-an-ta (2/1945)?', opts: ['Tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật Bản.', 'Xây dựng một trật tự thế giới mới nhằm giải quyết các vấn đề hậu chiến tranh.', 'Đồng ý thành lập tổ chức Hội Quốc liên để duy trì hoà bình và an ninh thế giới.', 'Thoả thuận việc phân chia phạm vi ảnh hưởng của Mỹ và Liên Xô ở châu Phi.'], ans: 0 },
+  { topic: 'cd12', q: 'Nội dung nào sau đây phản ánh đúng một trong những xu thế của thế giới sau Chiến tranh lạnh?', opts: ['Lấy phát triển kinh tế là trung tâm.', 'Lấy phát triển chính trị là trung tâm.', 'Lấy phát triển văn hóa là trung tâm.', 'Lấy phát triển tư tưởng là trung tâm.'], ans: 0 },
+  { topic: 'cd12', q: 'Một trong những biểu hiện của xu thế đối thoại, hợp tác trong quan hệ quốc tế sau Chiến tranh lạnh là', opts: ['giải quyết mâu thuẫn bằng biện pháp hòa bình.', 'sự suy giảm sức mạnh tương đối của nước Mĩ.', 'sự hợp nhất các công ty thành các tập đoàn lớn.', 'sự phát triển nhanh quan hệ thương mại quốc tế.'], ans: 0 },
+  { topic: 'cd12', q: 'Một trong những biểu hiện của xu thế toàn cầu hoá từ những năm 80 của thế kỷ XX là', opts: ['sự phát triển quan hệ thương mại quốc tế.', 'sự thành công của cách mạng công nghệ 4.0.', 'sự phát triển mạnh mẽ của xu thế khu vực hóa.', 'thị trường thế giới được hoàn toàn thống nhất.'], ans: 0 },
+  { topic: 'cd12', q: 'Hiệp hội các quốc gia Đông Nam Á ra đời trong bối cảnh nào sau đây?', opts: ['Cuộc Chiến tranh lạnh đang ảnh hưởng đến nhiều nước.', 'Cuộc chiến tranh xâm lược Việt Nam của Mỹ đã kết thúc.', 'Trật tự thế giới đa cực, nhiều trung tâm đã được thiết lập.', 'Trật tự thế giới hai cực I-an-ta đã sụp đổ hoàn toàn.'], ans: 0 },
+  { topic: 'cd12', q: 'Từ những năm 90 của thế kỷ XX đến nay, ASEAN đã chuyển trọng tâm hoạt động sang hợp tác', opts: ['chính trị.', 'kinh tế.', 'quân sự.', 'giáo dục.'], ans: 1 },
+  { topic: 'cd12', q: 'Mục tiêu xây dựng một cộng đồng hòa bình và thịnh vượng ở Đông Nam Á được nêu ra trong', opts: ['Tuyên bố Băng Cốc năm 1967.', 'Tầm nhìn ASEAN 2020 năm 1997.', 'Tuyên bố Cua-la Lăm-pơ năm 2015.', 'Thỏa ước Bali II năm 2003.'], ans: 1 },
+  { topic: 'cd12', q: 'Một trong ba trụ cột của Cộng đồng ASEAN là', opts: ['Cộng đồng Y tế - Giáo dục.', 'Cộng đồng Chính trị - An ninh.', 'Cộng đồng Năng lượng - Tài chính.', 'Cộng đồng Năng lượng - Nguyên tử.'], ans: 1 },
 
-  // Độ C và thế điện cực chuẩn E°
-  s = s.replace(/(\d+)oC/g, '$1°C');
-  s = s.replace(/\bEo\(/g, 'E°(');
-  s = s.replace(/\bEopin\b/g, 'E°<sub>pin</sub>');
-  s = s.replace(/\bEoanode\b/g, 'E°<sub>anode</sub>');
-  s = s.replace(/\bEocathode\b/g, 'E°<sub>cathode</sub>');
-  s = s.replace(/\bEo\b/g, 'E°');
+  // BÀI 6
+  { topic: 'bai6', q: 'Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam nổ ra trong bối cảnh quốc tế nào sau đây?', opts: ['Phe Đồng minh vừa được thành lập và tuyên chiến với phát xít.', 'Quân phiệt Nhật Bản đầu hàng quân Đồng minh không điều kiện.', 'Chiến tranh lạnh bùng nổ và lôi kéo nhiều quốc gia tham chiến.', 'Đức mở cuộc tấn công Liên Xô, bị Hồng quân Liên Xô đánh bại.'], ans: 1 },
+  { topic: 'bai6', q: 'Những địa phương nào sau đây giành chính quyền ở tỉnh lị sớm nhất trong Cách mạng tháng Tám năm 1945 ở Việt Nam?', opts: ['Bắc Giang, Hải Dương, Hải Phòng và Thanh Hóa.', 'Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam.', 'Thủ đô Hà Nội, Hải Phòng, Huế và Quảng Nam.', 'Thủ đô Hà Nội, Huế, Sài Gòn và Đồng Nai Thượng.'], ans: 1 },
+  { topic: 'bai6', q: 'Sự kiện nào sau đây đánh dấu chế độ phong kiến ở Việt Nam sụp đổ hoàn toàn?', opts: ['Thắng lợi trong giành chính quyền ở Hà Nội.', 'Thắng lợi trong giành chính quyền ở Huế.', 'Cách mạng thắng lợi trong cả nước.', 'Vua Bảo Đại tuyên bố thoái vị ở Huế.'], ans: 3 },
+  { topic: 'bai6', q: 'Thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam có ý nghĩa lịch sử nào sau đây?', opts: ['Đánh dấu sự sụp đổ hoàn toàn của chủ nghĩa thực dân ở Việt Nam.', 'Mở ra kỉ nguyên độc lập, tự do và phát triển dưới chế độ cộng hòa.', 'Xóa bỏ hoàn toàn mọi tàn tích của chế độ phong kiến ở Việt Nam.', 'Chấm dứt ách thống trị của chủ nghĩa thực dân mới ở Việt Nam.'], ans: 1 },
+  { topic: 'bai6', q: 'Nội dung nào sau đây không phải ý nghĩa lịch sử về thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam?', opts: ['Góp phần vào chiến thắng chủ nghĩa phát xít trên thế giới.', 'Mở ra một bước ngoặt lớn trong lịch sử dân tộc Việt Nam.', 'Pháp phải công nhận các quyền dân tộc cơ bản của Việt Nam.', 'Mở đầu kỉ nguyên mới của dân tộc - kỉ nguyên độc lập, tự do.'], ans: 2 },
+  { topic: 'bai6', q: 'Từ ngày 19 đến ngày 25/8/1945, khởi nghĩa lần lượt thắng lợi ở những địa phương nào sau đây?', opts: ['Hà Nội, Huế, Sài Gòn.', 'Huế, Sài Gòn, Hà Nội.', 'Huế, Hà Nội, Sài Gòn.', 'Sài Gòn, Huế, Hà Nội.'], ans: 0 },
+  { topic: 'bai6', q: 'Thắng lợi của Cách mạng tháng Tám năm 1945 đã', opts: ['đưa Đảng Cộng sản Đông Dương trở thành đảng cầm quyền.', 'chấm dứt vĩnh viễn chế độ quân chủ lập hiến tồn tại hàng trăm năm.', 'kết thúc ách cai trị của Pháp đối với các thuộc địa trên thế giới.', 'xoá bỏ chế độ thống trị và bóc lột của giai cấp địa chủ phong kiến.'], ans: 0 },
+  { topic: 'bai6', q: 'Nhà nước Việt Nam Dân chủ Cộng hòa được thành lập năm 1945 là nhà nước của', opts: ['công, nông, binh.', 'toàn thể nhân dân.', 'công nhân và nông dân.', 'công, nông và trí thức.'], ans: 1 },
+  { topic: 'bai6', q: 'Điều kiện khách quan nào tạo thời cơ cho nhân dân ta đứng lên giành lại độc lập trong tháng 8 năm 1945?', opts: ['Thắng lợi của phe Đồng minh trước phe Phát xít.', 'Sự đầu hàng vô điều kiện của phát xít Nhật.', 'Sự đầu hàng của phát xít I-ta-li-a và phát xít Đức.', 'Sự thất bại của phe phát xít ở chiến trường châu Âu.'], ans: 1 },
+  { topic: 'bai6', q: 'Cách mạng tháng Tám năm 1945 ở Việt Nam diễn ra thắng lợi nhanh chóng trên cơ sở kết hợp điều kiện khách quan và chủ quan, trong đó điều kiện chủ quan giữ vai trò', opts: ['đặc biệt.', 'cần thiết.', 'quyết định.', 'quan trọng.'], ans: 2 },
+  { topic: 'bai6', q: 'Cách mạng tháng Tám năm 1945 ở Việt Nam diễn ra theo hình thái nào sau đây?', opts: ['Tổng công kích giành chính quyền.', 'Bãi công giành chính quyền.', 'Tổng khởi nghĩa giành chính quyền.', 'Chiến tranh cách mạng.'], ans: 2 },
+  { topic: 'bai6', q: 'Nội dung nào sau đây phản ánh đúng một trong những nguyên nhân khách quan dẫn đến thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam?', opts: ['Sự ủng hộ, giúp đỡ vật chất và tinh thần của phe xã hội chủ nghĩa.', 'Thắng lợi của phe Đồng minh trong cuộc chiến chống chủ nghĩa phát xít.', 'Vai trò lãnh đạo sáng suốt, sáng tạo của Đảng Cộng sản Đông Dương.', 'Tinh thần yêu nước, đoàn kết trong đấu tranh của nhân dân Việt Nam.'], ans: 1 },
+  { topic: 'bai6', q: 'Nội dung nào sau đây phản ánh đúng một trong những nguyên nhân thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam?', opts: ['Sự giúp đỡ, ủng hộ về vật chất và tinh thần của Liên Xô và Đông Âu.', 'Sự trưởng thành trong chiến đấu của lực lượng vũ trang ba thứ quân.', 'Quá trình chuẩn bị chu đáo, đầy đủ của Đảng Cộng sản Đông Dương.', 'Có sự kết hợp sáng tạo giữa cuộc tổng khởi nghĩa và tổng công kích.'], ans: 2 },
+  { topic: 'bai6', q: 'Thời cơ “ngàn năm có một” trong Cách mạng tháng Tám năm 1945 ở Việt Nam tồn tại trong khoảng thời gian nào sau đây?', opts: ['Tính từ khi Mỹ ném bom nguyên tử xuống Nhật Bản đến khi Nhật Bản đầu hàng.', 'Tính từ khi phát xít Đức đầu hàng đến khi Chiến tranh thế giới kết thúc ở châu Á.', 'Tính từ khi Nhật Bản đầu hàng đến khi quân Đồng minh tiến vào Đông Dương.', 'Tính từ khi phát xít Đức đầu hàng đến khi Hồng quân Liên xô tấn công quân Nhật.'], ans: 2 },
+  { topic: 'bai6', q: 'Đâu là tính chất của Cách mạng tháng Tám năm 1945?', opts: ['Cách mạng vô sản.', 'Cách mạng dân tộc dân chủ nhân dân.', 'Cách mạng dân chủ nhân dân.', 'Cách mạng dân tộc dân chủ.'], ans: 1 },
+  { topic: 'bai6', q: 'Sự kiện nào dưới đây đã mở kỷ nguyên mới trong lịch sử cách mạng Việt Nam?', opts: ['Thắng lợi trong phong trào 1930-1931.', 'Thắng lợi trong phong trào dân chủ 1936-1939.', 'Thắng lợi Cách mạng tháng Tám năm 1945.', 'Phong trào giải phóng dân tộc 1939-1945.'], ans: 2 },
+  { topic: 'bai6', q: 'Cách mạng tháng Tám năm 1945 ở Việt Nam là một cuộc cách mạng', opts: ['không mang tính bạo lực.', 'có tính dân chủ điển hình.', 'không mang tính cải lương.', 'chỉ mang tính chất dân tộc.'], ans: 2 },
+  { topic: 'bai6', q: 'Một trong những điểm tương đồng của Cách mạng tháng Tám năm 1945 và hai cuộc kháng chiến chống ngoại xâm (1945-1975) ở Việt Nam là', opts: ['lực lượng chính trị giữ vai trò quyết định thắng lợi.', 'lực lượng vũ trang giữ vai trò quyết định thắng lợi.', 'có sự giúp đỡ của các nước xã hội chủ nghĩa.', 'có sự sáng tạo trong phương thức sử dụng lực lượng.'], ans: 3 },
+  { topic: 'bai6', q: 'Một trong những điểm tương đồng của Cách mạng tháng Tám năm 1945 và hai cuộc kháng chiến chống ngoại xâm (1945-1975) ở Việt Nam là', opts: ['có sự giúp đỡ của các nước xã hội chủ nghĩa.', 'lực lượng vũ trang giữ vai trò quyết định thắng lợi.', 'có sự kết hợp đấu tranh quân sự, chính trị và ngoại giao.', 'sử dụng bạo lực cách mạng của quần chúng.'], ans: 3 },
+  { topic: 'bai6', q: 'Thành công của Cách mạng tháng Tám (1945) để lại bài học kinh nghiệm nào cho Đảng để lãnh đạo cách mạng trong bối cảnh hiện nay?', opts: ['Phát huy nội lực trong đó chú trọng đoàn kết chiến đấu với giai cấp vô sản thế giới.', 'Tận dụng tốt cơ hội từ bên ngoài, coi đây là điều kiện tiên quyết để giành thắng lợi.', 'Luôn đề cao nguyên tắc đấu tranh hoà bình, đối thoại để giành và giữ vững độc lập.', 'Luôn nắm bắt tình hình thế giới và trong nước để đề ra chủ trương, biện pháp phù hợp.'], ans: 3 },
 
-  // Ion đa nguyên tử và ion kim loại (Fe2+, Cu2+, Al3+, Zn2+, Mg2+, H+, Ag+, Na+, K+, NO3-, H3N+, COO-)
-  s = s.replace(/H3N\+/g, 'H<sub>3</sub>N<sup>+</sup>');
-  s = s.replace(/COO-/g, 'COO<sup>−</sup>');
-  s = s.replace(/\b(NO|SO|CO|PO|NH)(\d+)([+-])/g, (_, p1, p2, p3) => `${p1}<sub>${p2}</sub><sup>${p3 === '-' ? '−' : '+'}</sup>`);
-  s = s.replace(/\b([A-Z][a-z]?)(\d+)([+-])/g, (_, p1, p2, p3) => `${p1}<sup>${p2}${p3 === '-' ? '−' : '+'}</sup>`);
-  s = s.replace(/\b(H|Ag|Na|K|Cl|Br|OH)([+-])(?![a-zA-Z0-9])/g, (_, p1, p2) => `${p1}<sup>${p2 === '-' ? '−' : '+'}</sup>`);
+  // BÀI 7
+  { topic: 'bai7', q: 'Một trong những thuận lợi của nước Việt Nam Dân chủ Cộng hòa khi mới thành lập là', opts: ['được Trung Quốc và Liên Xô giúp đỡ.', 'được các nước xã hội chủ nghĩa công nhận.', 'nhân dân đã giành được quyền làm chủ đất nước.', 'Phát xít Nhật đã được giải giáp khỏi nước ta.'], ans: 2 },
+  { topic: 'bai7', q: 'Sự kiện đánh dấu việc thực dân Pháp chính thức mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai là', opts: ['Pháp gây hấn ở Sài Gòn – Chợ Lớn khi nhân dân mít tinh.', 'quân Pháp chiếm đóng những nơi quan trọng ở Sài Gòn.', 'quân Pháp đánh úp trụ sở Ủy ban Nhân dân Nam Bộ.', 'Pháp gửi tối hậu thư đòi quyền giữ gìn trật tự ở Hà Nội.'], ans: 2 },
+  { topic: 'bai7', q: 'Sự kiện nào trực tiếp dẫn đến cuộc kháng chiến toàn quốc chống thực dân Pháp của nhân dân Việt Nam bùng nổ vào ngày 19 – 12 – 1946?', opts: ['Quân Pháp đánh úp trụ sở Ủy ban nhân dân Nam Bộ.', 'Pháp gửi tối hậu thư cho Chính phủ Việt Nam Dân chủ Cộng hòa.', 'Chủ tịch Hồ Chí Minh ra “Lời kêu gọi Toàn quốc kháng chiến”.', 'Quân Pháp mở chiến dịch tấn công quy mô lớn lên Việt Bắc.'], ans: 1 },
+  { topic: 'bai7', q: 'Âm mưu “đánh nhanh, thắng nhanh” của Pháp bị thất bại hoàn toàn bởi chiến thắng nào của ta?', opts: ['Chiến dịch Việt Bắc thu - đông 1947.', 'Chiến dịch Biên giới thu - đông 1950.', 'Cuộc Tiến công chiến lược đông – xuân 1953-1954.', 'Chiến dịch Điện Biên Phủ 1954.'], ans: 0 },
+  { topic: 'bai7', q: 'Đại hội đại biểu nào của Đảng được coi là “Đại hội Kháng chiến thắng lợi”?', opts: ['Đại hội đại biểu lần thứ I (1935).', 'Đại hội đại biểu lần thứ II (1951).', 'Đại hội đại biểu lần thứ III (1960).', 'Đại hội đại biểu lần thứ IV (1976).'], ans: 1 },
+  { topic: 'bai7', q: 'Trong những năm 1953 - 1954, để can thiệp sâu vào chiến tranh Đông Dương, Mỹ đã', opts: ['ký với Pháp Hiệp định phòng thủ chung Đông Dương.', 'ồ ạt đưa quân Mỹ và quân Đồng minh vào miền Nam.', 'dựng chính quyền tay sai Ngô Đình Diệm ở miền Nam.', 'tăng cường viện trợ cho Pháp thực hiện kế hoạch Nava.'], ans: 3 },
+  { topic: 'bai7', q: '“Chủ động mở những cuộc tiến công tại những địa bàn trọng yếu buộc địch phải phân tán lực lượng” là', opts: ['nhiệm vụ chính của quân ta trong chiến dịch Biên giới thu đông 1950.', 'phương hướng chiến lược của quân ta trong đông xuân 1953 – 1954.', 'phương châm tác chiến của quân ta trong chiến dịch Điện Biên Phủ.', 'lối đánh xuyên suốt của quân ta trong các chiến dịch kháng chiến chống Pháp.'], ans: 1 },
+  { topic: 'bai7', q: 'Một trong những nội dung của đường lối kháng chiến chống Pháp (1945 - 1954) là', opts: ['đoàn kết kháng chiến.', 'vườn không nhà trống.', 'toàn dân kháng chiến.', 'đánh nhanh thắng nhanh.'], ans: 2 },
+  { topic: 'bai7', q: 'Trong giai đoạn một của kế hoạch Nava, Pháp tiến hành phòng ngự ở', opts: ['Bắc Bộ.', 'Nam Bộ.', 'Đà Nẵng.', 'Trung Bộ.'], ans: 0 },
+  { topic: 'bai7', q: 'Sau Đại hội đại biểu lần thứ II (2/1951), Đảng Cộng sản Đông Dương có tên gọi là', opts: ['Đảng Lao động Việt Nam.', 'Việt Nam quốc dân đảng.', 'An Nam Cộng sản đảng.', 'Đông Dương Cộng sản đảng.'], ans: 0 },
+  { topic: 'bai7', q: 'Nhiệm vụ cấp bách của Cách mạng Việt Nam sau cách mạng tháng Tám năm 1945 là', opts: ['củng cố chính quyền, chống Pháp và nội phản.', 'chống quân Đồng minh đang có âm mưu xâm lược trở lại.', 'chống bọn phản động tay sai của quân Đồng minh.', 'xây dựng đất nước đi lên Chủ nghĩa xã hội.'], ans: 0 },
+  { topic: 'bai7', q: 'Cuộc kháng chiến chống Pháp của nhân dân Việt Nam (1945 - 1954) diễn ra trong điều kiện', opts: ['quan hệ quốc tế bị chi phối bởi trật tự hai cực I-an-ta.', 'nguy cơ chiến tranh thế giới hai đe dọa toàn nhân loại.', 'chế độ xã hội chủ nghĩa ở Liên Xô khủng hoảng sâu sắc.', 'trật tự thế giới đa cực đang trong giai đoạn hình thành.'], ans: 0 },
+  { topic: 'bai7', q: 'Cuộc chiến đấu chống thực dân Pháp ở các đô thị phía Bắc vĩ tuyến 16 (cuối 1946 - đầu 1947) đã', opts: ['tiêu diệt hoàn toàn lực lượng chủ lực của địch tại các đô thị.', 'làm bước đầu phá sản kế hoạch “đánh nhanh thắng nhanh” của Pháp.', 'mở ra bước phát triển mới của cuộc kháng chiến toàn quốc.', 'củng cố niềm tin của quân dân ta vào thắng lợi kháng chiến.'], ans: 1 },
+  { topic: 'bai7', q: 'Để làm phá sản kế hoạch Rơve của Pháp, tháng 6/1950 Đảng Cộng sản Đông Dương quyết định mở chiến dịch nào sau đây?', opts: ['Hồ Chí Minh.', 'Việt Bắc thu - đông.', 'Biên giới thu - đông.', 'Điện Biên Phủ.'], ans: 2 },
+  { topic: 'bai7', q: 'Nội dung nào dưới đây phản ánh không đúng về cuộc chiến đấu trong các đô thị phía Bắc vĩ tuyến 16 ở Việt Nam (1946 - 1947)?', opts: ['Tạo điều kiện cho cả nước bước vào kháng chiến lâu dài.', 'Làm phá sản hoàn toàn kế hoạch quân sự Nava của Pháp.', 'Thể hiện tinh thần chiến đấu dũng cảm của quân dân ta.', 'Là một thắng lợi quân sự tiêu biểu của nhân dân ta.'], ans: 1 },
+  { topic: 'bai7', q: 'Nội dung nào sau đây phản ánh không đúng về cuộc Tiến công chiến lược Đông – Xuân 1953 - 1954 ở Việt Nam?', opts: ['Tạo điều kiện cho chiến dịch Điện Biên Phủ thắng lợi.', 'Bước đầu làm phá sản kế hoạch Nava của thực dân Pháp.', 'Giáng đòn quyết định vào ý chí xâm lược của thực dân Pháp.', 'Khẳng định sự lãnh đạo đúng đắn, sáng suốt của Đảng ta.'], ans: 2 },
+  { topic: 'bai7', q: 'Trong thời kỳ 1945 - 1954, quân đội và nhân dân Việt Nam đã mở chiến dịch nào để tiêu diệt tập đoàn cứ điểm lớn nhất của thực dân Pháp ở Đông Dương?', opts: ['Việt Bắc.', 'Thượng Lào.', 'Điện Biên Phủ.', 'Biên giới.'], ans: 2 },
+  { topic: 'bai7', q: 'Một trong những điểm chung của kế hoạch Rơ ve (1949), kế hoạch Đờ Lát Đơ Tatxinhi (1950) và kế hoạch Nava (1953) là đều nhằm', opts: ['khóa chặt biên giới Việt - Trung.', 'kết thúc cuộc chiến tranh xâm lược.', 'thành lập chính phủ tay sai bù nhìn.', 'giành thế chủ động trên chiến trường.'], ans: 3 },
+  { topic: 'bai7', q: 'Quân Trung Hoa Dân quốc vào nước ta sau Cách mạng tháng Tám năm 1945 thực chất nhằm mục đích', opts: ['lật đổ chính quyền cách mạng, tiêu diệt đảng cộng sản.', 'giúp đỡ nhân dân Việt Nam xây dựng chính quyền.', 'làm hậu thuẫn cho quân Mĩ chiếm Đông Dương.', 'giúp đỡ thực dân Pháp trở lại xâm lược Việt Nam.'], ans: 0 },
+  { topic: 'bai7', q: 'Từ việc thành lập Mặt trận Liên Việt (3/1951) Việt Nam có thể rút ra bài học kinh nghiệm gì về xây dựng mặt trận hiện nay?', opts: ['Xây dựng khối liên minh công – nông.', 'Xây dựng khối đoàn kết dân tộc.', 'Đoàn kết các tôn giáo.', 'Đoàn kết các dân tộc.'], ans: 1 },
 
-  // Chỉ số dưới trong công thức hóa học (H2O, CH3, C17H35, (NH2)2...)
-  s = s.replace(/([A-Za-z\)])(\d+)/g, (match, p1, p2) => {
-    if (p1 === 'E' || p1 === 'V' || p1 === 'L' || p1 === 'g') return match;
-    return `${p1}<sub>${p2}</sub>`;
-  });
+  // BÀI 8
+  { topic: 'bai8', q: 'Cuối năm 1974 đầu năm 1975 trong kế hoạch giải phóng miền Nam, Bộ Chính trị', opts: ['nhấn mạnh “cả năm 1974 là thời cơ”.', 'nhấn mạnh “cả năm 1973 là thời cơ”.', 'nhấn mạnh “cả năm 1976 là thời cơ”.', 'nhấn mạnh “cả năm 1975 là thời cơ”.'], ans: 3 },
+  { topic: 'bai8', q: 'Nghị quyết 15 của Đảng Lao động Việt Nam (1959) ra đời trong hoàn cảnh', opts: ['Liên Xô, Trung Quốc ủng hộ mạnh mẽ.', 'thời cơ để tiến công cách mạng đã đến.', 'lực lượng vũ trang ba thứ quân phát triển.', 'cách mạng miền Nam bị tổn thất nặng nề.'], ans: 3 },
+  { topic: 'bai8', q: 'Từ thắng lợi của phong trào Đồng khởi đã đưa đến sự ra đời của', opts: ['Quân Giải phóng nhân dân miền Nam Việt Nam.', 'Mặt trận Dân tộc giải phóng miền Nam Việt Nam.', 'Chính phủ Lâm thời Cộng hòa Việt Nam.', 'Chính phủ Liên hiệp miền Nam Việt Nam.'], ans: 1 },
+  { topic: 'bai8', q: 'Chiến thắng nào của quân dân miền Nam đã buộc Mỹ phải tuyên bố “phi Mỹ hóa” cuộc chiến tranh xâm lược ở Việt Nam?', opts: ['Cuộc Tiến công chiến lược năm 1972.', 'Chiến thắng Vạn Tường năm 1965.', 'Cuộc Tổng tiến công và nổi dậy năm 1968.', 'Chiến thắng Áp Bắc năm 1963.'], ans: 2 },
+  { topic: 'bai8', q: 'Trong thời kì chống Mỹ, cứu nước (1954 - 1975), miền Bắc thực hiện việc tiếp tế và chi viện thường xuyên cho cách mạng miền Nam chủ yếu qua tuyến đường nào sau đây?', opts: ['Đường hàng không.', 'Đường Hồ Chí Minh.', 'Đường cao tốc Bắc - Nam.', 'Đường chuyển ngân.'], ans: 1 },
+  { topic: 'bai8', q: 'Chiến lược Chiến tranh cục bộ của Mỹ được tiến hành', opts: ['chủ yếu bằng quân đội Mỹ, kết hợp với quân đội các nước thuộc lực lượng Đồng minh.', 'chủ yếu bằng quân đội Mỹ, kết hợp với quân đồng minh của Mỹ và quân đội Sài Gòn.', 'nhằm thay thế chiến lược Việt Nam hóa chiến tranh.', 'sau khi Mỹ thất bại trong chiến tranh phá hoại miền Bắc.'], ans: 1 },
+  { topic: 'bai8', q: 'Cuộc Tổng tiến công và nổi dậy Xuân 1975 trải qua 3 chiến dịch lớn là', opts: ['Tây Nguyên, Huế - Đà Nẵng, Hồ Chí Minh.', 'Huế, Tây Nguyên - Đà Nẵng, Hồ Chí Minh.', 'Huế - Tây Nguyên, Đà Nẵng, Hồ Chí Minh.', 'Đà Nẵng, Tây Nguyên, Hồ Chí Minh.'], ans: 0 },
+  { topic: 'bai8', q: 'Trong chiến lược Chiến tranh đặc biệt Mĩ thực hiện ở miền Nam Việt Nam (1961 - 1965), “ấp chiến lược” đóng vai trò là', opts: ['hậu cứ.', 'xương sống.', 'chỗ dựa.', 'công cụ.'], ans: 1 },
+  { topic: 'bai8', q: 'Để đánh đổ ách thống trị của đế quốc Mĩ và quân đội Sài Gòn, phương pháp bạo lực cách mạng lần đầu tiên được Đảng Lao động Việt Nam đề ra tại', opts: ['Đại hội đại biểu toàn quốc lần III của Đảng (9-1960).', 'kì họp thứ 4 Quốc hội khóa I từ ngày 20 đến ngày 26-3-1955.', 'Hội nghị lần thứ 15 Ban Chấp hành Trung ương Đảng (1-1959).', 'Hội nghị lần thứ 21 Ban Chấp hành Trung ương Đảng (7-1973).'], ans: 2 },
+  { topic: 'bai8', q: 'Đường lối thể hiện sự lãnh đạo sáng suốt, độc đáo của Đảng Lao động Việt Nam ngay sau khi hiệp định Giơ-ne-vơ năm 1954 về Đông Dương được kí kết là', opts: ['Tiến hành cách mạng dân tộc dân chủ nhân dân ở miền Nam.', 'Hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân trong cả nước.', 'Tiến hành đồng thời hai nhiệm vụ cách mạng chiến lược ở hai miền đất nước.', 'Tiến hành duy nhất một cuộc cách mạng xã hội chủ nghĩa ở miền Bắc.'], ans: 2 },
+  { topic: 'bai8', q: 'Nội dung nào phản ánh không đúng nhiệm vụ của miền Nam Việt Nam sau Hiệp định Giơ-ne-vơ năm 1954 về Đông Dương được kí kết?', opts: ['Tiếp tục cuộc cách mạng dân tộc dân chủ nhân dân.', 'Đấu tranh đòi Mĩ thi hành Hiệp định Giơ-ne-vơ (1954).', 'Đấu tranh chống đế quốc Mĩ và chính quyền tay sai.', 'Xây dựng cơ sở vật chất – kĩ thuật cho chủ nghĩa xã hội.'], ans: 3 },
+  { topic: 'bai8', q: 'Thắng lợi nào của quân dân miền Nam Việt Nam buộc Mĩ phải ngồi vào bàn đàm phán ngoại giao ở Pari?', opts: ['Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968.', 'Đánh bại cuộc chiến tranh phá hoại miền Bắc lần thứ hai của Mĩ.', 'Đánh bại chiến lược Chiến tranh đặc biệt của Mĩ (1961-1965).', 'Đánh bại chiến lược Việt Nam hóa chiến tranh của Mĩ (1969-1973).'], ans: 0 },
+  { topic: 'bai8', q: 'Chiến lược Chiến tranh đặc biệt (1961 - 1965), Chiến tranh cục bộ (1965 - 1968) và Việt Nam hóa chiến tranh (1969 - 1975) của Mỹ ở miền Nam Việt Nam có điểm khác nhau cơ bản về vấn đề nào?', opts: ['Sử dụng vũ khí và khối lượng phương tiện chiến tranh.', 'Vai trò của cố vấn Mỹ trong việc điều khiển cuộc chiến.', 'Điều chỉnh vai trò của quân đội Mỹ và quân đội Sài Gòn.', 'Vai trò của chính quyền Sài Gòn trong việc đàn áp nhân dân.'], ans: 2 },
+  { topic: 'bai8', q: 'Mỹ giữ lại hai vạn cố vấn ở miền Nam, tăng cường viện trợ cho chính quyền Sài Gòn, thực chất của các hành động này là', opts: ['tiếp tục Việt Nam hóa chiến tranh.', 'đã góp phần xây dựng miền Nam.', 'thừa nhận sự thất bại ở Việt Nam.', 'từ bỏ chiến tranh ở Đông Dương.'], ans: 0 },
+  { topic: 'bai8', q: 'Trên mặt trận quân sự, chiến thắng nào của quân dân ta đã mở ra khả năng đánh bại “Chiến tranh đặc biệt” (1961 – 1965) của Mỹ?', opts: ['Bình Giã (Bà Rịa).', 'Ba Gia (Quảng Ngãi).', 'Đồng Xoài (Biên Hoà).', 'Ấp Bắc (Mĩ Tho).'], ans: 3 },
+  { topic: 'bai8', q: 'Thắng lợi của chiến dịch nào đã chuyển cuộc kháng chiến chống Mĩ, cứu nước của nhân dân Việt Nam (1954-1975) từ tiến công chiến lược sang tổng tiến công chiến lược trên toàn chiến trường miền Nam?', opts: ['Huế - Đà Nẵng.', 'Đường số 14 - Phước Long.', 'Tây Nguyên.', 'Đường số 9 - Nam Lào.'], ans: 2 },
+  { topic: 'bai8', q: 'Điểm giống nhau giữa chiến thắng Điện Biên Phủ năm 1954 với “Điện Biên Phủ trên không” năm 1972 là những thắng lợi quân sự quyết định buộc kẻ thù phải', opts: ['rút quân về nước, đề ra chiến lược mới.', 'kết thúc cuộc chiến tranh xâm lược.', 'kí hiệp định kết thúc cuộc chiến tranh.', 'chấm dứt chiến tranh ở Đông Dương.'], ans: 2 },
+  { topic: 'bai8', q: 'Một trong những điểm giống nhau giữa các chiến lược chiến tranh của đế quốc Mĩ ở miền Nam Việt Nam (1954-1975) là đều', opts: ['có sự kết hợp với cuộc chiến tranh phá hoại miền Bắc trên qui mô lớn.', 'thực hiện âm mưu “dùng người Đông Dương đánh người Đông Dương”.', 'dùng quân đội Sài Gòn làm lực lượng chiến đấu chủ yếu trên chiến trường.', 'dựa vào sự viện trợ kinh tế, tài chính và phương tiện chiến tranh của Mĩ.'], ans: 3 },
+  { topic: 'bai8', q: 'Cách mạng tháng Tám năm 1945 và cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975 ở Việt Nam có điểm giống nhau nào sau đây?', opts: ['Diễn ra khi so sánh tiềm lực quân sự thay đổi có lợi cho cách mạng.', 'Diễn ra thần tốc, bất ngờ, thành công nhanh chóng, tương đối ôn hòa.', 'Nghệ thuật phân hóa cao độ kẻ thù, tập trung chống đế quốc xâm lược.', 'Từ tư tưởng chủ động tạo thời cơ trong đấu tranh cách mạng của Đảng.'], ans: 3 },
+  { topic: 'bai8', q: 'Tư tưởng chủ đạo của phương thức tiến hành chiến tranh nhân dân, toàn dân, toàn diện của Đảng Cộng sản Đông Dương (từ năm 1951 là Đảng lao động Việt Nam) trong 30 năm chiến tranh cách mạng (1945-1975) là', opts: ['chọn hướng tiến công, xác định phương thức tác chiến phù hợp.', 'kết hợp hiệu quả chiến tranh chính quy và chiến tranh du kích.', 'tiến công, nắm vững và phát huy quyền chủ động chiến lược.', 'bám sát tình hình địch, tạo thời cơ để giành thắng lợi quyết định.'], ans: 2 },
 
-  // Mũi tên phản ứng
-  s = s.replace(/->/g, '→');
+  // BÀI 9
+  { topic: 'bai9', q: 'Cuối năm 1978, Pôn Pốt đã huy động nhiều sư đoàn bộ binh', opts: ['tiến đánh Tây Ninh, mở đường tiến sâu vào lãnh thổ Việt Nam.', 'tiến đánh Tây Nguyên, mở đường tiến sâu vào lãnh thổ Việt Nam.', 'đánh chiếm đảo Phú Quốc, đảo Hòn Mê thuộc lãnh thổ Việt Nam.', 'đánh chiếm đảo Thổ Chu và khu vực Đông Nam Bộ Việt Nam.'], ans: 0 },
+  { topic: 'bai9', q: 'Trong quá trình bảo vệ chủ quyền quốc gia ở Biển Đông, Việt Nam đã luôn kiên định con đường', opts: ['bảo vệ vững chắc chủ quyền và lợi ích khu vực.', 'đấu tranh bằng mọi biện pháp, không đàm phán.', 'đấu tranh bằng các biện pháp phù hợp với luật pháp quốc tế.', 'bảo vệ hòa bình, phù hợp với luật pháp khu vực và quốc tế.'], ans: 2 },
+  { topic: 'bai9', q: 'Xung đột căng thẳng kéo dài giữa Việt Nam và Trung Quốc sau năm 1979 diễn ra quyết liệt ở đâu?', opts: ['Phong Thổ (Lai Châu).', 'Vị Xuyên (Hà Giang).', 'Móng Cái (Quảng Ninh).', 'Đình Lập (Lạng Sơn).'], ans: 1 },
+  { topic: 'bai9', q: 'Sau Đại thắng mùa xuân 1975, Hoàng Sa và Trường Sa do quốc gia nào sau đây quản lý?', opts: ['Việt Nam.', 'Trung Quốc.', 'Liên Xô.', 'Triều Tiên.'], ans: 0 },
+  { topic: 'bai9', q: 'Thắng lợi của quân dân Việt Nam trong cuộc đấu tranh bảo vệ biên giới Tây Nam có ý nghĩa như thế nào?', opts: ['Ngăn ngừa nguy cơ tái chiếm của thực dân cũ.', 'Góp phần bảo vệ hoà bình an ninh ở khu vực.', 'Đưa tới sự ra đời của Vương quốc Campuchia.', 'Tạo cơ sở để thống nhất đất nước về mặt nhà nước.'], ans: 1 }
+];
 
-  s = s.replace(/___TAG(\d+)___/g, (_, idx) => tags[idx]);
-  return s;
+const TF_DATA = [
+  {
+    topic: 'bai6', isOutside: false,
+    intro: 'Cho bảng dữ kiện về Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam sau:',
+    passageHtml: `<table><tr><th>Thời gian</th><th>Sự kiện</th></tr><tr><td>15/8/1945</td><td>Nhật hoàng tuyên bố đầu hàng Đồng minh không điều kiện.</td></tr><tr><td>19–25/8/1945</td><td>Tổng khởi nghĩa giành thắng lợi ở Hà Nội, Huế, Sài Gòn.</td></tr><tr><td>28/8/1945</td><td>Tổng khởi nghĩa giành thắng lợi trong cả nước.</td></tr><tr><td>30/8/1945</td><td>Vua Bảo Đại tuyên bố thoái vị.</td></tr><tr><td>2/9/1945</td><td>Hồ Chí Minh đọc Tuyên ngôn Độc lập khai sinh nước VNDCCH.</td></tr></table>`,
+    items: [
+      { text: 'a) Cách mạng tháng Tám năm 1945 ở Việt Nam diễn ra nhanh chóng, tương đối ôn hòa và ít đổ máu.', ans: true },
+      { text: 'b) Cách mạng tháng Tám năm 1945 diễn ra và thắng lợi nhờ đường lối kháng chiến đúng đắn và sáng tạo.', ans: false },
+      { text: 'c) Cách mạng tháng Tám năm 1945 dẫn đến sự ra đời của nhà nước công nông đầu tiên trên thế giới.', ans: false },
+      { text: 'd) Cách mạng tháng Tám năm 1945 để lại bài học quý báu về sức mạnh đoàn kết dân tộc, sự quyết tâm đấu tranh giành độc lập và tự do.', ans: true }
+    ]
+  },
+  {
+    topic: 'bai6', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Tình thế vô cùng khẩn cấp. Tất cả mọi việc đều phải nhằm vào ba nguyên tắc: a) Tập trung - tập trung lực lượng vào những việc chính. b) Thống nhất - thống nhất về mọi phương diện quân sự, chính trị, hành động và chỉ huy. c) Kịp thời - kịp thời hành động, không bỏ lỡ cơ hội”.
+(Nghị quyết Hội nghị toàn quốc của Đảng Cộng sản Đông Dương, tháng 8-1945)`,
+    items: [
+      { text: 'a) Nội dung của nghị quyết yêu cầu cần kịp thời chớp thời cơ để tiến hành Tổng khởi nghĩa.', ans: true },
+      { text: 'b) Đoạn tư liệu cho biết Đảng Cộng sản Đông Dương và Chính phủ Việt Nam đã chuẩn bị đầy đủ cho Tổng khởi nghĩa.', ans: false },
+      { text: 'c) Yếu tố thời cơ trong Cách mạng tháng Tám năm 1945 ở Việt Nam mang tính quyết định đến thắng lợi cuối cùng.', ans: false },
+      { text: 'd) Nghị quyết nhấn mạnh: sự lãnh đạo của Đảng cần tập trung, thống nhất, kịp thời.', ans: true }
+    ]
+  },
+  {
+    topic: 'bai6', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Chẳng những giai cấp lao động và nhân dân Việt Nam ta có thể tự hào, mà giai cấp lao động và những dân tộc bị áp bức nơi khác cũng có thể tự hào rằng: Lần này là lần đầu tiên trong lịch sử cách mạng của các dân tộc thuộc địa và nửa thuộc địa, một Đảng mới 15 tuổi đã lãnh đạo cách mạng thành công, đã nắm chính quyền toàn quốc”.
+(Hồ Chí Minh Toàn tập, Tập 6, tr. 25)`,
+    items: [
+      { text: 'a) Thắng lợi của Cách mạng tháng Tám năm 1945 là thắng lợi của đường lối kháng chiến đúng đắn của Đảng Cộng sản Đông Dương.', ans: false },
+      { text: 'b) Cách mạng tháng Tám năm 1945 đã góp phần vào thắng lợi của các lực lượng hòa bình, dân chủ và tiến bộ trên thế giới.', ans: true },
+      { text: 'c) Thắng lợi của Cách mạng tháng Tám năm 1945 đã làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân trên thế giới.', ans: false },
+      { text: 'd) Cách mạng tháng Tám năm 1945 ở Việt Nam thành công đã khẳng định tính đúng đắn, sáng tạo của một Đảng Cộng sản trẻ tuổi trên thế giới.', ans: true }
+    ]
+  },
+  {
+    topic: 'bai6', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Ở Đông Dương ai sẽ tranh thủ được diễn biến tình hình mới sau sự đầu hàng của Nhật hoàng trước quân Đồng minh đây? Đảng Cộng sản Đông Dương là tổ chức duy nhất có chiến lược rành mạch và chiến thuật cụ thể. Nhờ vào máy liên lạc vô tuyến mà Hồ Chí Minh và các đồng chí của ông đã biết tin quân Nhật đầu hàng. Do đó họ đã nắm lấy thời cơ,…”.
+(P. Bờ-rô-sô, D. Hê-mơ-ri, Đông Dương: một nền thuộc địa nhập nhằng)`,
+    items: [
+      { text: 'a) Đảng Cộng sản Đông Dương là tổ chức chính trị duy nhất ở Việt Nam trước tháng 8 năm 1945.', ans: false },
+      { text: 'b) Đảng Cộng sản Đông Dương là tổ chức xã hội duy nhất dự đoán đúng thời cơ cách mạng.', ans: false },
+      { text: 'c) Thắng lợi của Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam đã cho thấy sự tài tình, nhạy bén trong nhận định thời cơ, chớp thời cơ của Đảng và đặc biệt là cá nhân Hồ Chí Minh.', ans: true },
+      { text: 'd) Đảng Cộng sản Đông Dương tuy còn non trẻ nhưng đã có sự chuẩn bị chu đáo về chiến lược và chiến thuật cách mạng.', ans: true }
+    ]
+  },
+  {
+    topic: 'bai7', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“…Chúng ta muốn hòa bình, chúng ta phải nhân nhượng. Nhưng chúng ta càng nhân nhượng, thực dân Pháp càng lấn tới, vì chúng quyết tâm cướp nước ta lần nữa!
+Không! Chúng ta thà hi sinh tất cả chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ”.
+(Hồ Chí Minh, Lời kêu gọi toàn quốc kháng chiến, 19-12-1946)`,
+    items: [
+      { text: 'a) Ngày 19-12-1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến chống lại sự xâm lược của thực dân Pháp và đế quốc Mỹ.', ans: false },
+      { text: 'b) Lời kêu gọi toàn quốc kháng chiến cho thấy thiện chí hòa bình của dân tộc Việt Nam và dã tâm xâm lược nước ta của thực dân Pháp.', ans: true },
+      { text: 'c) Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến là sự kiện mở đầu cuộc kháng chiến chống thực dân Pháp của nhân dân ta.', ans: false },
+      { text: 'd) Trước dã tâm và hành động xâm lược của kẻ thù thì việc ra lời kêu gọi toàn quốc kháng chiến luôn là vấn đề có tính quy luật của lịch sử chiến tranh cách mạng Việt Nam.', ans: false }
+    ]
+  },
+  {
+    topic: 'bai7', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Chiến dịch Việt Bắc là chiến dịch phản công lớn đầu tiên của lực lượng vũ trang cách mạng. Chiến thắng Việt Bắc cùng với thắng lợi trên các chiến trường khác trong thu đông năm 1947 đã đưa cuộc kháng chiến chống thực dân Pháp của nhân dân ta sang giai đoạn lịch sử mới”.
+(Nguyễn Quang Ngọc, Tiến trình lịch sử Việt Nam)`,
+    items: [
+      { text: 'a) Chiến dịch Việt Bắc là chiến dịch phản công lớn đầu tiên và cũng là thắng lợi quân sự đầu tiên của quân dân ta trong kháng chiến chống Pháp.', ans: false },
+      { text: 'b) Chiến dịch Việt Bắc góp phần đưa cuộc kháng chiến chống Pháp của nhân dân ta sang giai đoạn lịch sử mới vì đã làm thất bại hoàn toàn kế hoạch “đánh nhanh thắng nhanh” của thực dân Pháp.', ans: true },
+      { text: 'c) Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16 (cuối 1946 – đầu 1947) và chiến dịch Việt Bắc thu đông 1947 có sự khác biệt về địa hình tác chiến, lực lượng lãnh đạo và lực lượng chủ lực tham gia.', ans: false },
+      { text: 'd) Chiến dịch Việt Bắc thu đông 1947 và chiến dịch Biên giới thu đông năm 1950 đều là những chiến dịch ta chủ động tấn công, đạt được mục tiêu.', ans: false }
+    ]
+  },
+  {
+    topic: 'bai7', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Thi đua là yêu nước, yêu nước thì phải thi đua, và những người thi đua là những người yêu nước nhất”; “Người người thi đua, ngành ngành thi đua, ta nhất định thắng, địch nhất định thua”.
+(Chủ tịch Hồ Chí Minh, tháng 5/1952)`,
+    items: [
+      { text: 'a) Là lời kêu gọi toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh.', ans: false },
+      { text: 'b) Là lời kêu gọi thi đua yêu nước của Chủ tịch Hồ Chí Minh.', ans: true },
+      { text: 'c) Lời kêu gọi xuất phát từ lợi ích Nhân dân, đem lại độc lập tự do.', ans: true },
+      { text: 'd) Lời kêu gọi xuất phát từ lợi ích Nhân dân, thống nhất đất nước.', ans: false }
+    ]
+  },
+  {
+    topic: 'bai7', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `Tư liệu 1. Sự đoàn kết chiến đấu của liên minh nhân dân ba nước Đông Dương. Sự ủng hộ, giúp đỡ của các nước xã hội chủ nghĩa, đặc biệt là Trung Quốc và Liên Xô. Sự đồng tình, ủng hộ của nhân dân Pháp và nhân dân tiến bộ, yêu chuộng hòa bình trên thế giới.
+Tư liệu 2. “Các đảng viên Cộng sản (Pháp) ngay từ lúc này đã tích cực bênh vực Việt Minh. Cuộc chiến tranh xâm lược của Pháp, đối với họ là một “cuộc chiến tranh bẩn thỉu”...”.
+(Hen-ri Na-va, Đông Dương hấp hối)`,
+    items: [
+      { text: 'a) Tư liệu 1 nói về nguyên nhân khách quan dẫn tới thắng lợi của kháng chiến chống Pháp.', ans: true },
+      { text: 'b) Cuộc kháng chiến chống Pháp của Việt Nam là một cuộc chiến tranh chính nghĩa, tiến bộ.', ans: true },
+      { text: 'c) Tại Pháp, phong trào phản đối chiến tranh Việt Nam đã buộc chính phủ Pháp nhượng bộ.', ans: false },
+      { text: 'd) Sự ủng hộ của Liên Xô, Trung Quốc góp phần quyết định thắng lợi của cuộc kháng chiến.', ans: false }
+    ]
+  },
+  {
+    topic: 'bai8', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Cuộc kháng chiến chống Mĩ, cứu nước kết thúc thắng lợi mở ra một bước ngoặt mới của cách mạng Việt Nam. Hiệp định đã được ký kết là cơ sở chính trị và pháp lý bảo đảm các quyền dân tộc cơ bản của nhân dân ta, bảo đảm quyền tự quyết thiêng liêng của đồng bào ta ở miền Nam. Thắng lợi này là cơ sở để nhân dân ta tiếp tục tiến lên giành những thắng lợi mới, hoàn thành cuộc cách mạng dân tộc dân chủ trong cả nước”.
+(Văn kiện Đảng toàn tập, Tập 34, 28-1-1973)`,
+    items: [
+      { text: 'a) Hiệp định Pari (1973) là văn bản pháp lý quốc tế đầu tiên công nhận các quyền dân tộc cơ bản của nhân dân Việt Nam.', ans: false },
+      { text: 'b) Hiệp định Pari (1973) là cơ sở pháp lý để Việt Nam tiếp tục đấu tranh giải phóng hoàn toàn miền Nam, thống nhất đất nước.', ans: true },
+      { text: 'c) Hiệp định Pari (1973) mở ra bước ngoặt của cuộc kháng chiến, tạo thời cơ thuận lợi để giải phóng hoàn toàn miền Nam.', ans: true },
+      { text: 'd) Hiệp định Pari (1973) được kí kết là kết quả của sự kết hợp đấu tranh trên các mặt trận quân sự, chính trị và ngoại giao.', ans: true }
+    ]
+  },
+  {
+    topic: 'bai8', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Cách mạng nước ta đang phát triển với nhịp độ “một ngày bằng hai mươi năm”. Do vậy, Bộ Chính trị quyết định: Chúng ta phải nắm vững thời cơ chiến lược, quyết tâm thực hiện tổng tiến công và nổi dậy, kết thúc thắng lợi chiến tranh giải phóng trong thời gian ngắn nhất. Tốt hơn cả là bắt đầu và kết thúc trong tháng 4 năm nay, không để chậm. Phải hành động “thần tốc, táo bạo, bất ngờ”...”.
+(Điện của Bộ Chính trị, 1-4-1975)`,
+    items: [
+      { text: 'a) Trong chiến dịch Hồ Chí Minh (1975), quân dân Việt Nam đã hành động với phương châm “thần tốc, táo bạo, bất ngờ và chắc thắng”.', ans: true },
+      { text: 'b) Trong cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975, Bộ Chính trị đã có sự điều chỉnh chủ trương kể cả khi đang giành thắng lợi trên chiến trường.', ans: true },
+      { text: 'c) Trong cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975, Bộ Chính trị đã có sự thay đổi kế hoạch trước tác động trực tiếp của tình hình thế giới.', ans: false },
+      { text: 'd) Chiến dịch Hồ Chí Minh (1975) kết hợp tiến công quân sự với nổi dậy của quần chúng, trong đó lực lượng chính trị giữ vai trò quyết định.', ans: false }
+    ]
+  },
+  {
+    topic: 'bai8', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Công hàm ngày 16/4/1973 của Bộ Ngoại giao nước Việt Nam Dân chủ Cộng hoà gửi Bộ Ngoại giao các nước ký Định ước Paris về Việt Nam và Tổng thư ký Liên hợp quốc Kurt Waldhem nhấn mạnh ba vấn đề cấp bách là: ngừng bắn, thực hiện các quyền tự do dân chủ và thả tù chính trị ở miền Nam”.
+(Trần Đức Cường, Chiến tranh nhân dân Việt Nam thời kỳ 1954 - 1975)`,
+    items: [
+      { text: 'a) Cần bổ sung yêu cầu ngừng bắn vì không được đề cập trong Hiệp định Pari.', ans: false },
+      { text: 'b) Tình hình chính trị ở Việt Nam những năm 1973-1975 do các nước lớn và Liên hợp quốc chi phối.', ans: false },
+      { text: 'c) Mỹ và tay sai không thực hiện nghiêm chỉnh các điều khoản của hiệp định đã ký.', ans: true },
+      { text: 'd) Tạm dừng kế hoạch giải phóng miền Nam để thực hiện nội dung Hiệp định Pari.', ans: false }
+    ]
+  },
+  {
+    topic: 'bai8', isOutside: false,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Tháng 5 năm 1973, Bộ Chính trị Trung ương Đảng Lao động Việt Nam nhận định: Đế quốc Mỹ vẫn tiếp tục duy trì một sự cam kết nhất định về quân sự và tiếp tục giúp đỡ ngụy quyền Sài Gòn để cho bọn tay sai đủ sức đứng vững và đối phó với miền Bắc, đồng thời đảm bảo cho Mỹ bám trụ lâu dài ở miền Nam, mà tránh được nguy cơ phải dính líu trực tiếp vào một cuộc chiến tranh mới ở miền Nam”.
+(Văn kiện Đảng Toàn tập, Tập 34)`,
+    items: [
+      { text: 'a) Nội dung đoạn tư liệu phản ánh Mỹ vẫn tiếp tục thực hiện chiến lược Chiến tranh cục bộ ở miền Nam.', ans: false },
+      { text: 'b) Mỹ vẫn ngoan cố không từ bỏ âm mưu xâm lược thực dân kiểu mới ở miền Nam.', ans: true },
+      { text: 'c) Chính quyền Sài Gòn đủ sức giành thắng lợi vì có sự viện trợ liên tục từ phía Mỹ.', ans: false },
+      { text: 'd) Sự xuất hiện của quân đội Mỹ đẩy nhân dân miền Nam vào một cuộc chiến tranh mới.', ans: false }
+    ]
+  }
+];
+
+const OUTSIDE_TF_DATA = [
+  {
+    topic: 'bai9', isOutside: true,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Cuộc chiến đấu bảo vệ biên giới Tây Nam và biên giới phía Bắc của quân và dân Việt Nam là những cuộc chiến tranh chính nghĩa, tự vệ nhằm bảo vệ độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc; đồng thời thực hiện nghĩa vụ quốc tế cao cả, cứu nhân dân Campuchia thoát khỏi họa diệt chủng Pôn Pốt”.
+(Lịch sử Việt Nam, Tập 14)`,
+    items: [
+      { text: 'a) Cuộc đấu tranh bảo vệ biên giới Tây Nam và phía Bắc của Việt Nam mang tính chất chính nghĩa và tự vệ.', ans: true },
+      { text: 'b) Quân tình nguyện Việt Nam tiến vào Campuchia nhằm mục đích mở rộng phạm vi ảnh hưởng lãnh thổ.', ans: false },
+      { text: 'c) Thắng lợi ở biên giới Tây Nam đã góp phần giúp nhân dân Campuchia thoát khỏi chế độ diệt chủng Khơ-me Đỏ.', ans: true },
+      { text: 'd) Sau năm 1975, Việt Nam không phải tiến hành thêm bất kỳ cuộc chiến đấu bảo vệ Tổ quốc nào nữa.', ans: false }
+    ]
+  },
+  {
+    topic: 'cd12', isOutside: true,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Tuyên bố Cua-la Lăm-pơ (22-11-2015) đánh dấu sự hình thành chính thức của Cộng đồng ASEAN vào ngày 31-12-2015, dựa trên ba trụ cột: Cộng đồng Chính trị - An ninh, Cộng đồng Kinh tế và Cộng đồng Văn hóa - Xã hội. Đây là bước ngoặt lịch sử đưa ASEAN trở thành một tổ chức hợp tác khu vực gắn kết chặt chẽ và có vị thế quốc tế ngày càng cao”.
+(Tư liệu Lịch sử thế giới hiện đại)`,
+    items: [
+      { text: 'a) Cộng đồng ASEAN chính thức được thành lập ngay sau khi Tuyên bố Băng Cốc năm 1967 được ký kết.', ans: false },
+      { text: 'b) Ba trụ cột của Cộng đồng ASEAN bao gồm Chính trị - An ninh, Kinh tế và Văn hóa - Xã hội.', ans: true },
+      { text: 'c) Sự ra đời của Cộng đồng ASEAN đã xóa bỏ hoàn toàn mọi sự khác biệt về thể chế chính trị giữa các nước thành viên.', ans: false },
+      { text: 'd) Việt Nam gia nhập ASEAN (1995) đã mở ra quá trình hòa giải, hội nhập và phát triển của khu vực Đông Nam Á.', ans: true }
+    ]
+  },
+  {
+    topic: 'bai7', isOutside: true,
+    intro: 'Cho đoạn tư liệu sau đây:',
+    passageHtml: `“Chiến thắng lịch sử Điện Biên Phủ ngày 7-5-1954 đã đập tan hoàn toàn tập đoàn cứ điểm mạnh nhất của thực dân Pháp ở Đông Dương, giáng đòn quyết định vào ý chí xâm lược của thực dân Pháp, làm xoay chuyển cục diện chiến tranh, tạo cơ sở thực lực quân sự trực tiếp cho cuộc đấu tranh ngoại giao tại Hội nghị Giơ-ne-vơ”.
+(Tổng kết cuộc kháng chiến chống thực dân Pháp)`,
+    items: [
+      { text: 'a) Chiến thắng Điện Biên Phủ (1954) đã kết thúc hoàn toàn cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam.', ans: false },
+      { text: 'b) Thắng lợi tại Điện Biên Phủ có ý nghĩa quyết định, buộc Pháp phải ký Hiệp định Giơ-ne-vơ về Đông Dương.', ans: true },
+      { text: 'c) Chiến dịch Điện Biên Phủ được thực hiện theo phương châm tác chiến “đánh nhanh, thắng nhanh”.', ans: false },
+      { text: 'd) Chiến thắng Điện Biên Phủ cổ vũ mạnh mẽ phong trào giải phóng dân tộc của các nước thuộc địa trên thế giới.', ans: true }
+    ]
+  }
+];
+
+let state = {
+  screen: 'subjects',
+  mode: 'mcq', // 'mcq' | 'tf' | 'exam'
+  topicId: null,
+  questions: [],
+  answers: {},
+  locked: {}, // Khóa từng câu/ý ngay khi chọn 1 lần ở chế độ ôn tập
+  examSubmitted: false,
+  timer: null,
+  timeLeft: 45 * 60
+};
+
+function setScreen(name) {
+  state.screen = name;
+  document.getElementById('view-subjects').classList.toggle('hidden', name !== 'subjects');
+  document.getElementById('view-home').classList.toggle('hidden', name !== 'home');
+  document.getElementById('view-lessons').classList.toggle('hidden', name !== 'lessons');
+  document.getElementById('view-quiz').classList.toggle('hidden', name !== 'quiz');
+  document.getElementById('btn-back').classList.toggle('hidden', name === 'subjects' || name === 'home');
+  document.getElementById('bottom-bar').classList.toggle('hidden', name !== 'quiz');
+  window.scrollTo(0, 0);
 }
 
-// ================= GIAO DIỆN SÁNG / TỐI =================
-function initTheme() {
-  const saved = localStorage.getItem('chem12_theme') || 'light';
-  applyTheme(saved);
+function goHome() {
+  stopTimer();
+  setScreen('subjects');
 }
 
-function applyTheme(theme) {
-  const btn = document.getElementById('btn-theme');
-  if (theme === 'dark') {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    btn.textContent = 'Nền sáng';
+function goBack() {
+  stopTimer();
+  if (state.screen === 'quiz' && state.mode !== 'exam') {
+    openLessons(state.mode);
+  } else if (state.screen === 'lessons') {
+    setScreen('home');
   } else {
-    document.documentElement.removeAttribute('data-theme');
-    btn.textContent = 'Nền tối';
-  }
-  localStorage.setItem('chem12_theme', theme);
-}
-
-function toggleTheme() {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  applyTheme(isDark ? 'light' : 'dark');
-}
-initTheme();
-
-// ================= BẢNG ĐUA TOP =================
-const LEADERBOARD_KEY = 'chem12_leaderboard';
-let pendingScore = null;
-
-function getLeaderboard() {
-  try {
-    const records = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]');
-    return Array.isArray(records) ? records : [];
-  } catch (e) {
-    return [];
+    setScreen(state.screen === 'home' ? 'subjects' : 'home');
   }
 }
 
-function getModeLabel(mode) {
-  return mode === 'mcq' ? 'Trắc nghiệm' : mode === 'tf' ? 'Đúng – Sai' : 'Trả lời ngắn';
+function openHistory() {
+  stopTimer();
+  setScreen('home');
 }
 
-function sortLeaderboard(records) {
-  return records.slice().sort((a, b) =>
-    b.pct - a.pct ||
-    b.correct - a.correct ||
-    new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
-}
+function openLessons(mode) {
+  state.mode = mode;
+  document.getElementById('lesson-head').textContent =
+    mode === 'mcq' ? 'Trắc nghiệm • Chọn bài ôn tập' : 'Đúng / Sai • Chọn bài ôn tập';
 
-function getFilteredLeaderboard(filter = 'all') {
-  const records = getLeaderboard();
-  return sortLeaderboard(filter === 'all' ? records : records.filter(x => x.mode === filter)).slice(0, 20);
-}
+  const list = document.getElementById('lesson-list');
+  list.innerHTML = '';
 
-function renderLeaderboardRows(containerId, records) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  if (!records.length) {
-    container.innerHTML = '<div class="leaderboard-empty">Chưa có thành tích. Hãy hoàn thành bài đầu tiên!</div>';
-    return;
-  }
-  container.innerHTML = records.map((entry, index) => `
-    <div class="leaderboard-row">
-      <div class="leaderboard-rank">${index + 1}</div>
+  TOPICS.forEach(t => {
+    const count = mode === 'mcq'
+      ? MCQ_DATA.filter(q => q.topic === t.id).length
+      : TF_DATA.filter(q => q.topic === t.id).length;
+    if (count === 0) return;
+
+    const row = document.createElement('div');
+    row.className = 'lesson-row';
+    row.innerHTML = `
       <div>
-        <div class="leaderboard-name">${escapeLeaderboardText(entry.name)}</div>
-        <span class="leaderboard-meta">${getModeLabel(entry.mode)} • ${entry.correct}/${entry.total}</span>
+        <div class="lesson-code ${mode === 'tf' ? 'tf' : ''}">${t.code}</div>
+        <div class="lesson-name">${t.name}</div>
       </div>
-      <div class="leaderboard-score">${entry.pct}%</div>
-    </div>
-  `).join('');
-}
-
-function escapeLeaderboardText(text) {
-  const div = document.createElement('div');
-  div.textContent = String(text);
-  return div.innerHTML;
-}
-
-function renderLeaderboard() {
-  const filter = document.getElementById('leaderboard-filter')?.value || 'all';
-  renderLeaderboardRows('leaderboard-preview', getFilteredLeaderboard(filter).slice(0, 5));
-  renderLeaderboardRows('leaderboard-full', getFilteredLeaderboard(filter));
-}
-
-function openLeaderboard() {
-  renderLeaderboard();
-  openModal('modal-leaderboard');
-}
-
-function saveLeaderboardScore() {
-  if (!pendingScore) return;
-  const input = document.getElementById('leaderboard-name');
-  const name = input.value.trim();
-  if (!name) {
-    input.focus();
-    alert('Hãy nhập tên để lưu điểm.');
-    return;
-  }
-  const records = getLeaderboard();
-  records.push({ ...pendingScore, name: name.slice(0, 24), date: new Date().toISOString() });
-  localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(sortLeaderboard(records).slice(0, 50)));
-  localStorage.setItem('chem12_player_name', name);
-  pendingScore = null;
-  const button = document.getElementById('btn-save-score');
-  button.textContent = 'Đã lưu';
-  button.disabled = true;
-  renderLeaderboard();
-  openLeaderboard();
-}
-
-// ================= NGÂN HÀNG CÂU HỎI =================
-const MCQ_BANK = [
-  { id: 1, type: 'theory', q: "Chất nào sau đây thuộc loại ester no, đơn chức, mạch hở?", opts: ["CH3COOCH=CH2", "HCOOCH3", "CH3COOH", "CH3CHO"], ans: 1, exp: "HCOOCH3 (methyl formate) là ester no, đơn chức, mạch hở." },
-  { id: 2, type: 'theory', q: "Tên gọi của ester có công thức cấu tạo CH3COOC2H5 là", opts: ["methyl acetate.", "ethyl formate.", "ethyl acetate.", "methyl propionate."], ans: 2, exp: "Gốc C2H5- là ethyl, gốc CH3COO- là acetate → ethyl acetate." },
-  { id: 3, type: 'theory', q: "Thủy phân hoàn toàn tristearin ((C17H35COO)3C3H5) trong dung dịch NaOH đun nóng, thu được glycerol và muối có công thức là", opts: ["C17H35COONa.", "C17H33COONa.", "C15H31COONa.", "C17H31COONa."], ans: 0, exp: "Tristearin tạo muối sodium stearate C17H35COONa." },
-  { id: 4, type: 'theory', q: "Trong công nghiệp, quá trình chuyển hóa chất béo lỏng thành chất béo rắn (bơ nhân tạo) được thực hiện bằng phản ứng", opts: ["xà phòng hóa.", "thủy phân trong môi trường acid.", "hydrogen hóa.", "trùng hợp."], ans: 2, exp: "Cộng H2 (hydrogen hóa) vào gốc acid béo không no chuyển chất béo lỏng thành rắn." },
-  { id: 5, type: 'theory', q: "Carbohydrate nào sau đây thuộc loại monosaccharide và có nhiều trong quả nho chín?", opts: ["Saccharose.", "Tinh bột.", "Cellulose.", "Glucose."], ans: 3, exp: "Glucose còn gọi là đường nho, thuộc loại monosaccharide." },
-  { id: 6, type: 'theory', q: "Chất nào sau đây vừa có khả năng tham gia phản ứng tráng bạc với thuốc thử Tollens, vừa làm mất màu nước bromine?", opts: ["Fructose.", "Glucose.", "Saccharose.", "Tinh bột."], ans: 1, exp: "Chỉ glucose có nhóm -CHO nên vừa tráng bạc vừa làm mất màu nước Br2." },
-  { id: 7, type: 'theory', q: "Nhỏ vài giọt dung dịch iodine vào mặt cắt của củ khoai lang tươi thấy xuất hiện màu xanh tím đặc trưng. Chất có trong củ khoai lang gây ra hiện tượng trên là", opts: ["cellulose.", "saccharose.", "tinh bột.", "glucose."], ans: 2, exp: "Tinh bột tác dụng với iodine tạo hợp chất màu xanh tím." },
-  { id: 8, type: 'theory', q: "Thủy phân hoàn toàn saccharose trong môi trường acid (H+, to) thu được sản phẩm gồm", opts: ["glucose và fructose.", "chỉ có glucose.", "chỉ có fructose.", "glucose và maltose."], ans: 0, exp: "1 phân tử saccharose thủy phân cho 1 glucose và 1 fructose." },
-  { id: 9, type: 'theory', q: "Amine nào sau đây thuộc loại amine bậc hai?", opts: ["CH3NH2.", "CH3NHCH3.", "(CH3)3N.", "C6H5NH2."], ans: 1, exp: "CH3NHCH3 có 2 gốc hydrocarbon liên kết trực tiếp với nguyên tử N." },
-  { id: 10, type: 'theory', q: "Tên gọi theo danh pháp thay thế của amine có công thức cấu tạo CH3CH2NH2 là", opts: ["methanamine.", "N-methylmethanamine.", "ethanamine.", "propan-1-amine."], ans: 2, exp: "Mạch chính 2 carbon (ethane) gắn nhóm -NH2 → ethanamine." },
-  { id: 11, type: 'theory', q: "Dung dịch chất nào sau đây làm quỳ tím chuyển sang màu xanh?", opts: ["Methylamine.", "Aniline.", "Phenol.", "Ethanol."], ans: 0, exp: "Các alkylamine như methylamine có tính base mạnh hơn NH3, làm xanh quỳ tím." },
-  { id: 12, type: 'theory', q: "Nhỏ vài giọt nước bromine vào ống nghiệm đựng dung dịch aniline thấy xuất hiện", opts: ["dung dịch màu xanh lam.", "kết tủa màu vàng nhạt.", "khí không màu thoát ra.", "kết tủa màu trắng."], ans: 3, exp: "Aniline phản ứng với nước Br2 tạo kết tủa trắng 2,4,6-tribromoaniline." },
-  { id: 13, type: 'theory', q: "Amino acid là hợp chất hữu cơ tạp chức, trong phân tử chứa đồng thời nhóm chức amino (-NH2) và nhóm chức", opts: ["hydroxyl (-OH).", "carbonyl (>C=O).", "carboxyl (-COOH).", "ester (-COO-)."], ans: 2, exp: "Amino acid chứa đồng thời nhóm amino (-NH2) và nhóm carboxyl (-COOH)." },
-  { id: 14, type: 'theory', q: "Chất nào sau đây là α-amino acid đơn giản nhất, có công thức cấu tạo H2N-CH2-COOH?", opts: ["Glycine.", "Alanine.", "Valine.", "Lysine."], ans: 0, exp: "H2N-CH2-COOH là glycine (M = 75)." },
-  { id: 15, type: 'theory', q: "Ở điều kiện thường, các amino acid tồn tại ở trạng thái rắn kết tinh, có nhiệt độ nóng chảy cao và dễ tan trong nước vì chúng tồn tại chủ yếu ở dạng", opts: ["phân tử trung hòa.", "ion lưỡng cực.", "polymer mạch dài.", "liên kết hydrogen vòng."], ans: 1, exp: "Do tương tác nội phân tử tạo ion lưỡng cực H3N+-R-COO-." },
-  { id: 16, type: 'theory', q: "Dung dịch amino acid nào sau đây làm quỳ tím chuyển sang màu xanh?", opts: ["Glycine.", "Alanine.", "Glutamic acid.", "Lysine."], ans: 3, exp: "Lysine có 2 nhóm -NH2 và 1 nhóm -COOH nên có môi trường base, làm xanh quỳ tím." },
-  { id: 17, type: 'theory', q: "Bột ngọt (mì chính) là gia vị phổ biến trong nấu ăn, thành phần chính của bột ngọt là muối monosodium của", opts: ["glycine.", "glutamic acid.", "alanine.", "valine."], ans: 1, exp: "Bột ngọt là monosodium glutamate (muối monosodium của glutamic acid)." },
-  { id: 18, type: 'theory', q: "Glycine tác dụng được với cả dung dịch HCl và dung dịch NaOH chứng tỏ glycine có tính chất", opts: ["lưỡng tính.", "oxi hóa mạnh.", "khử mạnh.", "chỉ có tính acid."], ans: 0, exp: "Tác dụng với cả acid và base mạnh thể hiện tính chất lưỡng tính." },
-  { id: 19, type: 'theory', q: "Số liên kết peptide có trong một phân tử tripeptide mạch hở Gly-Ala-Val là", opts: ["1.", "2.", "3.", "4."], ans: 1, exp: "Tripeptide có 3 gốc α-amino acid nối với nhau bởi 3 - 1 = 2 liên kết peptide." },
-  { id: 20, type: 'theory', q: "Peptide nào sau đây không tham gia phản ứng màu biuret với Cu(OH)2 trong môi trường kiềm?", opts: ["Gly-Ala-Val.", "Ala-Gly-Gly-Ala.", "Gly-Ala.", "Val-Gly-Ala."], ans: 2, exp: "Dipeptide (Gly-Ala) chỉ có 1 liên kết peptide nên không có phản ứng màu biuret." },
-  { id: 21, type: 'theory', q: "Thủy phân hoàn toàn 1 mol pentapeptide mạch hở trong môi trường acid thu được tối đa bao nhiêu mol α-amino acid?", opts: ["3.", "4.", "5.", "6."], ans: 2, exp: "Pentapeptide cấu tạo từ 5 đơn vị α-amino acid." },
-  { id: 22, type: 'theory', q: "Khi nấu canh cua, hiện tượng riêu cua nổi lên thành từng mảng khi đun nóng là do sự", opts: ["đông tụ protein bởi nhiệt.", "thủy phân chất béo.", "lên men carbohydrate.", "oxi hóa amino acid."], ans: 0, exp: "Protein trong thịt cua bị đông tụ khi đun nóng." },
-  { id: 23, type: 'theory', q: "Nhỏ vài giọt dung dịch HNO3 đặc vào ống nghiệm chứa dung dịch lòng trắng trứng (albumin), hiện tượng quan sát được là", opts: ["xuất hiện kết tủa màu vàng.", "dung dịch chuyển sang màu tím.", "có khí màu nâu đỏ thoát ra.", "dung dịch trong suốt không màu."], ans: 0, exp: "Phản ứng màu đặc trưng của protein với HNO3 đặc tạo kết tủa màu vàng." },
-  { id: 24, type: 'theory', q: "Phát biểu nào sau đây đúng khi nói về vai trò của enzyme trong cơ thể sinh vật?", opts: ["Enzyme là chất xúc tác sinh học có tính chọn lọc cao.", "Enzyme làm tăng năng lượng hoạt hóa của phản ứng.", "Enzyme hoạt động tốt nhất ở nhiệt độ trên 100oC.", "Tất cả enzyme đều có bản chất là carbohydrate."], ans: 0, exp: "Enzyme là chất xúc tác sinh học có bản chất protein và tính chọn lọc rất cao." },
-  { id: 25, type: 'theory', q: "Polymer là những hợp chất có phân tử khối rất lớn do nhiều đơn vị nhỏ liên kết với nhau tạo nên. Các đơn vị nhỏ đó được gọi là", opts: ["monomer.", "mắt xích.", "hệ số trùng hợp.", "nhóm chức."], ans: 0, exp: "Các phân tử nhỏ ban đầu tham gia tạo polymer gọi là monomer." },
-  { id: 26, type: 'theory', q: "Polymer nào sau đây thuộc loại polymer thiên nhiên?", opts: ["Polyethylene.", "Poly(vinyl chloride).", "Cellulose.", "Nylon-6,6."], ans: 2, exp: "Cellulose có sẵn trong tự nhiên (bông, gỗ, tre...)." },
-  { id: 27, type: 'theory', q: "Trùng hợp ethylene (CH2=CH2) thu được polymer có tên gọi là", opts: ["polypropylene.", "polyethylene.", "polystyrene.", "poly(vinyl chloride)."], ans: 1, exp: "Trùng hợp ethylene thu được polyethylene (PE)." },
-  { id: 28, type: 'theory', q: "Polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?", opts: ["Nylon-6,6.", "Polystyrene.", "Poly(methyl methacrylate).", "Polyacrylonitrile."], ans: 0, exp: "Nylon-6,6 điều chế từ phản ứng trùng ngưng hexamethylenediamine và adipic acid." },
-  { id: 29, type: 'theory', q: "Chất dẻo nào sau đây thường được dùng để sản xuất ống dẫn nước, vỏ bọc dây điện và vật liệu cách điện?", opts: ["Poly(vinyl chloride) (PVC).", "Cao su buna.", "Tơ tằm.", "Tinh bột."], ans: 0, exp: "PVC cách điện tốt, bền cơ học nên dùng làm ống nước và vỏ dây điện." },
-  { id: 30, type: 'theory', q: "Thủy tinh hữu cơ (plexiglas) có đặc tính trong suốt, bền, khó vỡ, thường dùng làm kính máy bay, kính bảo hộ. Monomer dùng để điều chế thủy tinh hữu cơ là", opts: ["vinyl chloride.", "styrene.", "methyl methacrylate.", "acrylonitrile."], ans: 2, exp: "Thủy tinh hữu cơ là poly(methyl methacrylate)." },
-  { id: 31, type: 'theory', q: "Loại tơ nào sau đây thuộc loại tơ bán tổng hợp (tơ nhân tạo)?", opts: ["Tơ tằm.", "Tơ visco.", "Tơ nylon-6,6.", "Tơ nitron (olon)."], ans: 1, exp: "Tơ visco và tơ cellulose acetate là tơ bán tổng hợp." },
-  { id: 32, type: 'theory', q: "Tơ nitron (olon) dai, bền với nhiệt và giữ nhiệt tốt nên thường được dùng để dệt vải may quần áo ấm. Tơ nitron được tổng hợp từ monomer nào sau đây?", opts: ["CH2=CH-CN.", "CH2=CH-Cl.", "CH2=CH-C6H5.", "CH2=CH-CH=CH2."], ans: 0, exp: "Tơ nitron tổng hợp từ acrylonitrile (CH2=CH-CN)." },
-  { id: 33, type: 'theory', q: "Cao su thiên nhiên là polymer của monomer nào sau đây?", opts: ["Buta-1,3-diene.", "Isoprene.", "Chloroprene.", "Styrene."], ans: 1, exp: "Cao su thiên nhiên là polyisoprene." },
-  { id: 34, type: 'theory', q: "Quá trình đun nóng cao su thiên nhiên với lưu huỳnh (sulfur) để tạo ra cao su lưu hóa có tính đàn hồi, chịu nhiệt và chống mài mòn tốt hơn làm chuyển cấu trúc mạch polymer từ", opts: ["mạng không gian sang mạch không phân nhánh.", "mạch phân nhánh sang mạch không phân nhánh.", "mạch không phân nhánh sang mạng không gian.", "mạch vòng sang mạch thẳng."], ans: 2, exp: "Cầu nối disulfide (-S-S-) nối các mạch không phân nhánh thành mạng không gian." },
-  { id: 35, type: 'theory', q: "Vật liệu composite được tạo thành từ hai thành phần chính là", opts: ["vật liệu nền và vật liệu cốt.", "chất dẻo và kim loại kiềm.", "tơ thiên nhiên và cao su.", "monomer và dung môi hữu cơ."], ans: 0, exp: "Composite gồm vật liệu nền (polymer) và vật liệu cốt (sợi, bột...)." },
-  { id: 36, type: 'theory', q: "Biện pháp nào sau đây góp phần hạn chế ô nhiễm môi trường do rác thải nhựa gây ra?", opts: ["Đốt trực tiếp rác thải nhựa ngoài trời.", "Chôn lấp toàn bộ túi nylon xuống đất nông nghiệp.", "Tăng cường sử dụng nhựa sinh học dễ phân hủy và tái chế nhựa.", "Xả rác thải nhựa trực tiếp ra sông, hồ."], ans: 2, exp: "Sử dụng vật liệu phân hủy sinh học và tái chế giúp giảm thiểu rác thải nhựa." },
-  { id: 37, type: 'theory', q: "Dạng oxi hóa và dạng khử tương ứng của cùng một nguyên tố kim loại tạo nên cặp oxi hóa – khử. Kí hiệu cặp oxi hóa – khử của kim loại kẽm (zinc) là", opts: ["Zn/Zn2+.", "Zn2+/Zn.", "Zn+/Zn.", "Zn/Zn+."], ans: 1, exp: "Dạng oxi hóa viết trước, dạng khử viết sau: Zn2+/Zn." },
-  { id: 38, type: 'theory', q: "Ở điều kiện chuẩn (25oC, 1 bar), giá trị thế điện cực chuẩn của cặp oxi hóa – khử 2H+/H2 được quy ước bằng", opts: ["0,000 V.", "+0,340 V.", "-0,762 V.", "+0,799 V."], ans: 0, exp: "Điện cực hydrogen chuẩn được quy ước có Eo = 0,000 V." },
-  { id: 39, type: 'theory', q: "Cho giá trị thế điện cực chuẩn: Eo(Mg2+/Mg) = -2,356 V; Eo(Zn2+/Zn) = -0,762 V; Eo(Cu2+/Cu) = +0,340 V; Eo(Ag+/Ag) = +0,799 V. Kim loại có tính khử mạnh nhất trong các kim loại trên là", opts: ["Ag.", "Cu.", "Zn.", "Mg."], ans: 3, exp: "Eo càng nhỏ thì dạng khử (kim loại) có tính khử càng mạnh → Mg." },
-  { id: 40, type: 'theory', q: "Dựa vào giá trị thế điện cực chuẩn: Eo(Mg2+/Mg) = -2,356 V; Eo(Zn2+/Zn) = -0,762 V; Eo(Cu2+/Cu) = +0,340 V; Eo(Ag+/Ag) = +0,799 V, ion kim loại nào sau đây có tính oxi hóa mạnh nhất?", opts: ["Mg2+.", "Zn2+.", "Cu2+.", "Ag+."], ans: 3, exp: "Eo càng lớn thì dạng oxi hóa (ion) có tính oxi hóa càng mạnh → Ag+." },
-  { id: 41, type: 'theory', q: "Cho dãy các cặp oxi hóa – khử sắp xếp theo chiều tăng dần thế điện cực chuẩn: Al3+/Al, Fe2+/Fe, 2H+/H2, Cu2+/Cu, Ag+/Ag. Ở điều kiện chuẩn, kim loại Fe khử được ion nào sau đây trong dung dịch?", opts: ["Al3+.", "Cu2+.", "Mg2+.", "Na+."], ans: 1, exp: "Fe khử được các ion đứng sau nó trong dãy (H+, Cu2+, Ag+) → chọn Cu2+." },
-  { id: 42, type: 'theory', q: "Phản ứng hóa học nào sau đây tự xảy ra ở điều kiện chuẩn?", opts: ["Cu + 2HCl -> CuCl2 + H2.", "Ag + CuSO4 -> Ag2SO4 + Cu.", "Zn + CuSO4 -> ZnSO4 + Cu.", "Fe + MgCl2 -> FeCl2 + Mg."], ans: 2, exp: "Zn có tính khử mạnh hơn Cu và Cu2+ có tính oxi hóa mạnh hơn Zn2+." },
-  { id: 43, type: 'theory', q: "Trong pin Galvani Zn – Cu hoạt động ở điều kiện chuẩn, quá trình xảy ra tại điện cực âm (anode) là", opts: ["Zn -> Zn2+ + 2e.", "Zn2+ + 2e -> Zn.", "Cu -> Cu2+ + 2e.", "Cu2+ + 2e -> Cu."], ans: 0, exp: "Tại anode (cực âm) luôn xảy ra quá trình oxi hóa: Zn → Zn2+ + 2e." },
-  { id: 44, type: 'theory', q: "Trong pin điện hóa Zn – Cu, dòng electron di chuyển ở mạch ngoài theo chiều từ", opts: ["điện cực Cu sang điện cực Zn.", "điện cực Zn sang điện cực Cu.", "dung dịch ZnSO4 sang dung dịch CuSO4.", "cầu muối sang điện cực Zn."], ans: 1, exp: "Electron di chuyển từ anode (Zn) sang cathode (Cu) qua dây dẫn." },
-  { id: 45, type: 'theory', q: "Vai trò của cầu muối trong pin Galvani là", opts: ["cung cấp electron cho mạch ngoài.", "ngăn không cho hai điện cực tiếp xúc trực tiếp nhưng cho ion di chuyển qua để đóng kín mạch và trung hòa điện.", "làm tăng khối lượng của thanh kim loại ở anode.", "hấp thụ khí sinh ra trong quá trình pin hoạt động."], ans: 1, exp: "Cầu muối giúp trung hòa điện tích hai dung dịch và khép kín mạch điện." },
-  { id: 46, type: 'theory', q: "Công thức tính sức điện động chuẩn của pin điện hóa (Eopin) tạo bởi hai cặp oxi hóa – khử là", opts: ["Eopin = Eoanode - Eocathode.", "Eopin = Eocathode + Eoanode.", "Eopin = Eocathode - Eoanode.", "Eopin = 2Eocathode - Eoanode."], ans: 2, exp: "Eopin = Eo(+) - Eo(-) = Eocathode - Eoanode." },
-  { id: 48, type: 'theory', q: "Ưu điểm nổi bật của pin nhiên liệu (như pin nhiên liệu hydrogen – oxygen) so với pin Galvani truyền thống là", opts: ["sản phẩm phản ứng chỉ là nước nên thân thiện với môi trường và hoạt động liên tục khi được cấp nhiên liệu.", "có giá thành rất rẻ và không cần dùng chất xúc tác.", "chỉ sử dụng được một lần rồi bỏ đi.", "sinh ra nhiều khí CO2 gây hiệu ứng nhà kính."], ans: 0, exp: "Pin nhiên liệu H2-O2 chỉ sinh ra H2O sạch và chạy liên tục khi nạp thêm khí." },
-
-  // Tính toán MCQ
-  { id: 47, type: 'calc', q: "Cho Eo(Fe2+/Fe) = -0,440 V và Eo(Cu2+/Cu) = +0,340 V. Sức điện động chuẩn của pin Galvani Fe – Cu bằng", opts: ["0,100 V.", "0,780 V.", "-0,780 V.", "0,880 V."], ans: 1, exp: "Eopin = +0,340 − (−0,440) = 0,780 V." },
-  { id: 101, type: 'calc', q: "Đun nóng 12,0 gam acetic acid với 13,8 gam ethanol (xúc tác H2SO4 đặc, hiệu suất 60%), thu được m gam ethyl acetate. Giá trị của m là", opts: ["10,56.", "15,84.", "17,60.", "13,20."], ans: 0, exp: "n_acid = 0,2 mol < n_ancol = 0,3 mol → m = 0,2 × 88 × 60% = 10,56 gam." },
-  { id: 102, type: 'calc', q: "Xà phòng hóa hoàn toàn 17,8 gam tristearin ((C17H35COO)3C3H5) trong dung dịch NaOH vừa đủ, thu được m gam muối sodium stearate. Giá trị của m là", opts: ["18,36.", "6,12.", "17,80.", "19,20."], ans: 0, exp: "n_tristearin = 17,8/890 = 0,02 mol → n_muối = 0,06 mol → m = 0,06 × 306 = 18,36 gam." },
-  { id: 103, type: 'calc', q: "Lên men 45,0 gam glucose thành ethyl alcohol với hiệu suất 80%, thu được V lít khí CO2 (đkc 25oC, 1 bar). Giá trị của V là", opts: ["4,96.", "9,92.", "12,40.", "6,20."], ans: 1, exp: "n_CO2 = 2 × 45/180 × 80% = 0,4 mol → V = 0,4 × 24,79 = 9,92 lít." },
-  { id: 104, type: 'calc', q: "Cho 9,3 gam aniline tác dụng hoàn toàn với nước bromine dư, thu được m gam kết tủa trắng 2,4,6-tribromoaniline. Giá trị của m là", opts: ["25,1.", "33,0.", "16,5.", "31,2."], ans: 1, exp: "n_aniline = 9,3/93 = 0,1 mol → m = 0,1 × 330 = 33,0 gam." },
-  { id: 105, type: 'calc', q: "Cho 15,0 gam glycine (H2N-CH2-COOH) tác dụng hết với dung dịch HCl dư, thu được m gam muối. Giá trị của m là", opts: ["22,3.", "18,6.", "20,4.", "19,4."], ans: 0, exp: "n_Gly = 15/75 = 0,2 mol → m_muối = 0,2 × (75 + 36,5) = 22,3 gam." },
-  { id: 106, type: 'calc', q: "Cho 14,7 gam glutamic acid tác dụng hoàn toàn với 300 mL dung dịch NaOH 1 M. Cô cạn dung dịch sau phản ứng thu được m gam chất rắn khan. Giá trị của m là", opts: ["19,1.", "23,1.", "26,7.", "21,3."], ans: 1, exp: "n_Glu = 0,1 mol, n_NaOH = 0,3 mol → n_H2O = 0,2 mol → m = 14,7 + 12 − 3,6 = 23,1 gam." },
-  { id: 107, type: 'calc', q: "Thủy phân hoàn toàn 14,6 gam dipeptide mạch hở Gly-Ala trong dung dịch NaOH dư, đun nóng, thu được m gam hỗn hợp muối khan. Giá trị của m là", opts: ["20,8.", "22,6.", "18,2.", "19,0."], ans: 0, exp: "n_Gly-Ala = 14,6/146 = 0,1 mol → m = 0,1 × (97 + 111) = 20,8 gam." },
-  { id: 108, type: 'calc', q: "Một mẫu polymer poly(vinyl chloride) (PVC) có phân tử khối trung bình là 250 000 amu. Hệ số polymer hóa trung bình của mẫu PVC trên là", opts: ["5000.", "4000.", "2500.", "6250."], ans: 1, exp: "n = 250000/62,5 = 4000." },
-  { id: 109, type: 'calc', q: "Cho Eo(Zn2+/Zn) = -0,762 V và Eo(Cu2+/Cu) = +0,340 V. Sức điện động chuẩn của pin điện hóa Zn – Cu là", opts: ["0,422 V.", "1,102 V.", "-1,102 V.", "1,561 V."], ans: 1, exp: "Eopin = 0,340 − (−0,762) = 1,102 V." },
-  { id: 110, type: 'calc', q: "Khi pin điện hóa Zn – Cu hoạt động, khối lượng thanh kẽm (anode) giảm đi 6,5 gam. Khối lượng thanh đồng (cathode) tăng thêm bao nhiêu gam?", opts: ["6,5.", "6,4.", "3,2.", "12,8."], ans: 1, exp: "n_Zn = 6,5/65 = 0,1 mol → n_Cu = 0,1 mol → m_Cu = 6,4 gam." }
-];
-
-const TF_BANK = [
-  { id: 61, stem: "Tiến hành thí nghiệm điều chế ethyl acetate: cho 2 mL ethanol, 2 mL acetic acid nguyên chất và vài giọt H2SO4 đặc vào ống nghiệm, đun cách thủy 5–6 phút, làm lạnh và rót thêm dung dịch NaCl bão hòa.", items: [
-    { text: "Phản ứng ester hóa giữa acetic acid và ethanol là phản ứng thuận nghịch.", ans: true },
-    { text: "Dung dịch H2SO4 đặc vừa đóng vai trò chất xúc tác, vừa có tác dụng hút nước làm tăng hiệu suất tạo ester.", ans: true },
-    { text: "Sau khi thêm dung dịch NaCl bão hòa, chất lỏng trong ống nghiệm đồng nhất và không tách lớp.", ans: false },
-    { text: "Ethyl acetate tạo thành có mùi thơm dễ chịu, nhẹ hơn nước và nổi lên lớp trên.", ans: true }
-  ]},
-  { id: 62, stem: "Xét tính chất hóa học và ứng dụng của glucose và fructose:", items: [
-    { text: "Glucose và fructose là hai chất đồng phân cấu tạo của nhau, có cùng công thức phân tử C6H12O6.", ans: true },
-    { text: "Cả glucose và fructose đều hòa tan được Cu(OH)2 ở nhiệt độ thường tạo dung dịch màu xanh lam.", ans: true },
-    { text: "Trong môi trường kiềm, fructose chuyển hóa một phần thành glucose nên fructose cũng làm mất màu nước bromine.", ans: false },
-    { text: "Glucose là nguồn cung cấp năng lượng trực tiếp cho tế bào và được dùng để truyền tĩnh mạch trong y học.", ans: true }
-  ]},
-  { id: 63, stem: "Xét hai disaccharide phổ biến là saccharose và maltose:", items: [
-    { text: "Phân tử saccharose được cấu tạo từ một đơn vị α-glucose và một đơn vị β-fructose liên kết với nhau.", ans: true },
-    { text: "Cả saccharose và maltose đều tham gia phản ứng tráng bạc với thuốc thử Tollens.", ans: false },
-    { text: "Thủy phân hoàn toàn saccharose trong môi trường acid chỉ thu được duy nhất một loại monosaccharide là glucose.", ans: false },
-    { text: "Saccharose là nguyên liệu quan trọng trong công nghiệp thực phẩm và sản xuất bánh kẹo, nước giải khát.", ans: true }
-  ]},
-  { id: 64, stem: "Cho các nhận định về cấu tạo và tính chất của amine:", items: [
-    { text: "Amine được tạo thành khi thay thế một hay nhiều nguyên tử hydrogen trong phân tử ammonia bằng gốc hydrocarbon.", ans: true },
-    { text: "Ở điều kiện thường, methylamine, ethylamine, dimethylamine và trimethylamine là những chất khí có mùi khai hoặc mùi tanh của cá.", ans: true },
-    { text: "Aniline (C6H5NH2) tan vô hạn trong nước và làm giấy quỳ tím ẩm chuyển sang màu xanh.", ans: false },
-    { text: "Dung dịch ethylamine có thể hòa tan kết tủa Cu(OH)2 tạo thành dung dịch phức chất màu xanh lam.", ans: true }
-  ]},
-  { id: 65, stem: "Xét cấu tạo và tính chất của các α-amino acid thiên nhiên:", items: [
-    { text: "Trong dung dịch nước, các amino acid tồn tại chủ yếu ở dạng ion lưỡng cực (H3N+-R-COO-).", ans: true },
-    { text: "Alanine (CH3-CH(NH2)-COOH) tác dụng với dung dịch HCl thu được muối có công thức CH3-CH(NH3Cl)-COOH.", ans: true },
-    { text: "Dung dịch glutamic acid làm giấy quỳ tím chuyển sang màu xanh.", ans: false },
-    { text: "Các amino acid thiên nhiên hầu hết là β-amino acid và đóng vai trò cấu tạo nên lipid trong cơ thể.", ans: false }
-  ]},
-  { id: 66, stem: "Cho hợp chất peptide X có công thức cấu tạo thu gọn: H2N-CH2-CO-NH-CH(CH3)-CO-NH-CH2-COOH.", items: [
-    { text: "Hợp chất X là một tripeptide được tạo thành từ 2 gốc glycine và 1 gốc alanine.", ans: true },
-    { text: "Amino acid đầu N của peptide X là alanine và amino acid đầu C là glycine.", ans: false },
-    { text: "Dung dịch của X phản ứng được với Cu(OH)2 trong môi trường kiềm tạo hợp chất màu tím đặc trưng.", ans: true },
-    { text: "Thủy phân hoàn toàn 1 mol X trong dung dịch NaOH dư cần dùng tối đa 3 mol NaOH.", ans: true }
-  ]},
-  { id: 67, stem: "Xét tính chất của protein và vai trò của chúng trong đời sống:", items: [
-    { text: "Protein đơn giản được cấu tạo từ các chuỗi polypeptide chỉ gồm các đơn vị α-amino acid.", ans: true },
-    { text: "Khi đun nóng, cho thêm acid, base hoặc muối kim loại nặng, cấu trúc không gian của protein bị biến đổi gây ra hiện tượng đông tụ.", ans: true },
-    { text: "Tất cả các loại protein đều tan tốt trong nước tạo thành dung dịch keo.", ans: false },
-    { text: "Phản ứng màu biuret dùng để phân biệt dung dịch lòng trắng trứng với dung dịch glycerol.", ans: true }
-  ]},
-  { id: 68, stem: "Khi tìm hiểu về enzyme và ứng dụng thực tiễn:", items: [
-    { text: "Phần lớn các enzyme có bản chất là protein.", ans: true },
-    { text: "Mỗi enzyme thường chỉ xúc tác cho một hoặc một số phản ứng hóa học nhất định (tính đặc hiệu cao).", ans: true },
-    { text: "Trong công nghiệp thực phẩm, enzyme được ứng dụng để sản xuất nước tương, phô mai, bia và nước ép trái cây.", ans: true },
-    { text: "Tăng nhiệt độ lên càng cao thì tốc độ phản ứng có xúc tác enzyme luôn tăng tỉ lệ thuận.", ans: false }
-  ]},
-  { id: 69, stem: "Xét đặc điểm cấu tạo và tính chất vật lí của polymer:", items: [
-    { text: "Hầu hết các polymer là chất rắn, không bay hơi, không có nhiệt độ nóng chảy xác định.", ans: true },
-    { text: "Phần lớn polymer không tan trong nước và các dung môi thông thường.", ans: true },
-    { text: "Polyethylene (PE) và poly(vinyl chloride) (PVC) có cấu trúc mạng không gian nên có tính nhiệt rắn.", ans: false },
-    { text: "Hệ số polymer hóa (n) cho biết số lượng mắt xích có trong một phân tử polymer.", ans: true }
-  ]},
-  { id: 70, stem: "Xét các phản ứng tổng hợp polymer thông dụng:", items: [
-    { text: "Các monomer tham gia phản ứng trùng hợp thường có liên kết bội (như liên kết đôi C=C) hoặc vòng kém bền.", ans: true },
-    { text: "Nylon-6,6 được tổng hợp bằng phản ứng trùng ngưng giữa hexamethylenediamine và adipic acid.", ans: true },
-    { text: "Tơ lapsan (poly(ethylene terephthalate)) được điều chế bằng phản ứng trùng hợp ethylene glycol.", ans: false },
-    { text: "Phản ứng trùng ngưng luôn giải phóng các phân tử nhỏ như H2O, HCl, NH3...", ans: true }
-  ]},
-  { id: 71, stem: "Xét các loại vật liệu polymer trong thực tiễn:", items: [
-    { text: "Chất dẻo là vật liệu polymer có tính dẻo, gồm thành phần chính là polymer và có thể thêm chất độn, chất hóa dẻo, chất tạo màu.", ans: true },
-    { text: "Tơ tằm, bông, len thuộc loại tơ tổng hợp.", ans: false },
-    { text: "Cao su buna được điều chế bằng phản ứng trùng hợp buta-1,3-diene có xúc tác Na.", ans: true },
-    { text: "Keo dán epoxy và keo dán poly(urea-formaldehyde) thuộc loại vật liệu keo dán tổng hợp.", ans: true }
-  ]},
-  { id: 72, stem: "Phân tích tính chất hóa học của một số polymer điển hình:", items: [
-    { text: "Các polymer có chứa nhóm amide (-CO-NH-) như tơ tằm, nylon-6,6 dễ bị thủy phân trong môi trường acid hoặc kiềm.", ans: true },
-    { text: "Tinh bột và cellulose đều bị thủy phân hoàn toàn trong môi trường acid thu được glucose.", ans: true },
-    { text: "Khi cho cao su thiên nhiên tác dụng với HCl thu được polymer có tên là cao su buna-N.", ans: false },
-    { text: "Poly(vinyl acetate) bị thủy phân trong dung dịch NaOH đun nóng tạo ra poly(vinyl alcohol) và sodium acetate.", ans: true }
-  ]},
-  { id: 73, stem: "Cho bảng giá trị thế điện cực chuẩn ở 25oC: Eo(Al3+/Al) = -1,676 V; Eo(Fe2+/Fe) = -0,440 V; Eo(Cu2+/Cu) = +0,340 V; Eo(Ag+/Ag) = +0,799 V.", items: [
-    { text: "Trong các ion trên, ion Al3+ có tính oxi hóa yếu nhất và ion Ag+ có tính oxi hóa mạnh nhất.", ans: true },
-    { text: "Kim loại Fe khử được ion Cu2+ trong dung dịch thành kim loại Cu ở điều kiện chuẩn.", ans: true },
-    { text: "Kim loại Cu khử được ion Fe2+ trong dung dịch thành kim loại Fe ở điều kiện chuẩn.", ans: false },
-    { text: "Cặp oxi hóa – khử có giá trị thế điện cực chuẩn càng nhỏ thì dạng khử có tính khử càng mạnh.", ans: true }
-  ]},
-  { id: 74, stem: "Xét pin Galvani chuẩn từ thanh Zn nhúng trong ZnSO4 1 M và thanh Ag nhúng trong AgNO3 1 M, cầu muối KNO3 (Eo(Zn2+/Zn) = -0,762 V; Eo(Ag+/Ag) = +0,799 V).", items: [
-    { text: "Thanh Zn đóng vai trò là cực âm (anode) và thanh Ag đóng vai trò là cực dương (cathode).", ans: true },
-    { text: "Trong quá trình pin hoạt động, khối lượng thanh Zn giảm dần còn khối lượng thanh Ag tăng dần.", ans: true },
-    { text: "Sức điện động chuẩn của pin Zn – Ag bằng 0,037 V.", ans: false },
-    { text: "Trong cầu muối, các ion NO3- di chuyển về phía dung dịch ZnSO4 và các ion K+ di chuyển về phía dung dịch AgNO3.", ans: true }
-  ]},
-  { id: 75, stem: "Cho phản ứng oxi hóa – khử xảy ra trong một pin điện hóa: Mg(s) + Cu2+(aq) -> Mg2+(aq) + Cu(s).", items: [
-    { text: "Tại anode xảy ra quá trình oxi hóa nguyên tử Mg thành ion Mg2+.", ans: true },
-    { text: "Tại cathode xảy ra quá trình khử ion Cu2+ thành kim loại Cu.", ans: true },
-    { text: "Nồng độ ion Cu2+ trong dung dịch ở khoang cathode tăng dần theo thời gian pin hoạt động.", ans: false },
-    { text: "Pin điện hóa chuyển hóa trực tiếp hóa năng của phản ứng oxi hóa – khử tự xảy ra thành điện năng.", ans: true }
-  ]},
-  { id: 76, stem: "Tìm hiểu về một số nguồn điện hóa học thông dụng trong đời sống:", items: [
-    { text: "Acquy chì là loại pin sạc, có thể tái sử dụng nhiều lần bằng cách nạp điện.", ans: true },
-    { text: "Pin Mặt Trời chuyển hóa trực tiếp quang năng (năng lượng ánh sáng Mặt Trời) thành điện năng.", ans: true },
-    { text: "Pin nhiên liệu hydrogen sử dụng khí H2 làm chất khử ở anode và khí O2 làm chất oxi hóa ở cathode.", ans: true },
-    { text: "Khi vứt bỏ pin đã qua sử dụng bừa bãi ra môi trường sẽ không gây hại vì pin chỉ chứa các chất hữu cơ phân hủy nhanh.", ans: false }
-  ]}
-];
-
-const SA_BANK = [
-  { id: 81, type: 'calc', q: "Đun nóng 12,0 gam acetic acid với 13,8 gam ethanol (có H2SO4 đặc làm xúc tác) đến khi đạt trạng thái cân bằng, thu được m gam ethyl acetate. Biết hiệu suất phản ứng đạt 60%. Giá trị của m là bao nhiêu? (Làm tròn đến hàng phần trăm).", ans: ["10,56", "10.56"], exp: "n_acid = 0,2 mol < n_alcohol = 0,3 mol → m = 0,2 × 88 × 60% = 10,56 gam." },
-  { id: 82, type: 'calc', q: "Xà phòng hóa hoàn toàn 17,8 gam chất béo tristearin ((C17H35COO)3C3H5) trong dung dịch NaOH vừa đủ, đun nóng, thu được m gam muối sodium stearate. Giá trị của m là bao nhiêu? (Làm tròn đến hàng phần trăm).", ans: ["18,36", "18.36"], exp: "n_tristearin = 17,8/890 = 0,02 mol → n_muối = 0,06 mol → m = 0,06 × 306 = 18,36 gam." },
-  { id: 83, type: 'calc', q: "Lên men 45,0 gam glucose thành ethyl alcohol với hiệu suất cả quá trình đạt 80%, thu được V lít khí CO2 (ở điều kiện chuẩn 25oC, 1 bar). Giá trị của V là bao nhiêu? (Làm tròn đến hàng phần trăm).", ans: ["9,92", "9.92"], exp: "n_glucose = 45/180 = 0,25 mol → n_CO2 = 2 × 0,25 × 80% = 0,4 mol → V = 0,4 × 24,79 = 9,92 L." },
-  { id: 84, type: 'calc', q: "Cho 9,3 gam aniline tác dụng hoàn toàn với nước bromine dư, thu được m gam kết tủa trắng 2,4,6-tribromoaniline. Giá trị của m là bao nhiêu? (Làm tròn đến hàng phần mười).", ans: ["33", "33,0", "33.0"], exp: "n_aniline = 9,3/93 = 0,1 mol → m = 0,1 × 330 = 33,0 gam." },
-  { id: 85, type: 'calc', q: "Cho 15,0 gam glycine (H2N-CH2-COOH) tác dụng hết với dung dịch HCl dư, sau khi phản ứng hoàn toàn thu được m gam muối. Giá trị của m là bao nhiêu? (Làm tròn đến hàng phần mười).", ans: ["22,3", "22.3"], exp: "n_Gly = 15/75 = 0,2 mol → m = 0,2 × (75 + 36,5) = 22,3 gam." },
-  { id: 86, type: 'calc', q: "Cho 17,8 gam alanine (CH3-CH(NH2)-COOH) tác dụng vừa đủ với dung dịch NaOH, cô cạn dung dịch sau phản ứng thu được m gam muối khan. Giá trị của m là bao nhiêu? (Làm tròn đến hàng phần mười).", ans: ["22,2", "22.2"], exp: "n_Ala = 17,8/89 = 0,2 mol → m = 0,2 × (89 + 22) = 22,2 gam." },
-  { id: 87, type: 'calc', q: "Cho 14,7 gam glutamic acid (HOOC-CH2-CH2-CH(NH2)-COOH) tác dụng hoàn toàn với 300 mL dung dịch NaOH 1 M. Cô cạn dung dịch sau phản ứng thu được m gam chất rắn khan. Giá trị của m là bao nhiêu? (Làm tròn đến hàng phần mười).", ans: ["23,1", "23.1"], exp: "n_Glu = 0,1 mol; n_NaOH = 0,3 mol → n_H2O = 0,2 mol → m = 14,7 + 0,3×40 − 0,2×18 = 23,1 gam." },
-  { id: 88, type: 'calc', q: "Thủy phân hoàn toàn 14,6 gam dipeptide mạch hở Gly-Ala trong dung dịch NaOH dư, đun nóng, thu được m gam hỗn hợp muối khan. Giá trị của m là bao nhiêu? (Làm tròn đến hàng phần mười).", ans: ["20,8", "20.8"], exp: "n_Gly-Ala = 14,6/146 = 0,1 mol → m = 0,1×97 + 0,1×111 = 20,8 gam." },
-  { id: 89, type: 'calc', q: "Một mẫu polymer poly(vinyl chloride) (PVC) có phân tử khối trung bình là 250 000 amu. Hệ số polymer hóa trung bình (số mắt xích) của mẫu PVC trên là bao nhiêu?", ans: ["4000"], exp: "n = 250000/62,5 = 4000." },
-  { id: 90, type: 'calc', q: "Một mẫu nhựa polyethylene (PE) có phân tử khối trung bình là 140 000 amu. Số mắt xích -CH2-CH2- trung bình có trong một phân tử polyethylene trên là bao nhiêu?", ans: ["5000"], exp: "n = 140000/28 = 5000." },
-  { id: 91, type: 'calc', q: "Từ 12,5 tấn vinyl chloride (CH2=CHCl) thực hiện phản ứng trùng hợp thu được m tấn poly(vinyl chloride) (PVC). Biết hiệu suất của phản ứng trùng hợp đạt 80%. Giá trị của m là bao nhiêu? (Làm tròn đến hàng phần mười).", ans: ["10", "10,0", "10.0"], exp: "Bảo toàn khối lượng: m = 12,5 × 80% = 10,0 tấn." },
-  { id: 92, type: 'calc', q: "Cao su buna-S được điều chế bằng cách đồng trùng hợp buta-1,3-diene (C4H6) với styrene (C8H8). Trong một mẫu cao su buna-S, tỉ lệ số mắt xích buta-1,3-diene và styrene là 2 : 1. Phần trăm khối lượng nguyên tố carbon có trong mẫu cao su buna-S trên là bao nhiêu? (Làm tròn đến hàng phần trăm).", ans: ["90,57", "90.57"], exp: "Đoạn mạch C16H20 (M = 212) → %C = 16×12/212 × 100% = 90,57%." },
-  { id: 93, type: 'calc', q: "Cho giá trị thế điện cực chuẩn: Eo(Zn2+/Zn) = -0,762 V và Eo(Cu2+/Cu) = +0,340 V. Sức điện động chuẩn (tính theo volt) của pin điện hóa Zn – Cu là bao nhiêu? (Làm tròn đến hàng phần nghìn).", ans: ["1,102", "1.102"], exp: "Eopin = +0,340 − (−0,762) = 1,102 V." },
-  { id: 94, type: 'calc', q: "Cho giá trị thế điện cực chuẩn: Eo(Mg2+/Mg) = -2,356 V và Eo(Ag+/Ag) = +0,799 V. Sức điện động chuẩn (tính theo volt) của pin Galvani Mg – Ag là bao nhiêu? (Làm tròn đến hàng phần nghìn).", ans: ["3,155", "3.155"], exp: "Eopin = +0,799 − (−2,356) = 3,155 V." },
-  { id: 95, type: 'calc', q: "Một pin điện hóa được tạo bởi hai cặp oxi hóa – khử Fe2+/Fe và Ag+/Ag có sức điện động chuẩn bằng 1,239 V. Biết Eo(Ag+/Ag) = +0,799 V và Fe đóng vai trò cực âm (anode). Giá trị thế điện cực chuẩn của cặp Fe2+/Fe (tính theo volt) là bao nhiêu? (Làm tròn đến hàng phần trăm).", ans: ["-0,44", "-0.44"], exp: "Eo(Fe2+/Fe) = 0,799 − 1,239 = −0,44 V." },
-  { id: 96, type: 'calc', q: "Khi một pin điện hóa Zn – Cu hoạt động, sau một thời gian thấy khối lượng thanh kẽm (anode) giảm đi 6,5 gam. Biết toàn bộ lượng đồng sinh ra đều bám hết vào thanh đồng (cathode). Khối lượng thanh đồng tăng thêm bao nhiêu gam? (Làm tròn đến hàng phần mười).", ans: ["6,4", "6.4"], exp: "n_Zn = 6,5/65 = 0,1 mol → n_Cu = 0,1 mol → m_Cu = 6,4 gam." },
-
-  { id: 201, type: 'theory', q: "Có bao nhiêu chất trong dãy sau tham gia phản ứng tráng bạc với thuốc thử Tollens: glucose, fructose, saccharose, tinh bột, cellulose?", ans: ["2"], exp: "Có 2 chất là glucose và fructose." },
-  { id: 202, type: 'theory', q: "Cho các chất: methylamine, aniline, glycine, lysine, glutamic acid. Có bao nhiêu chất làm dung dịch quỳ tím chuyển sang màu xanh?", ans: ["2"], exp: "Có 2 chất là methylamine và lysine." },
-  { id: 203, type: 'theory', q: "Cho các peptide: Gly-Ala, Gly-Ala-Val, Ala-Gly-Gly-Ala, Val-Gly. Có bao nhiêu peptide tham gia phản ứng màu biuret với Cu(OH)2 trong môi trường kiềm?", ans: ["2"], exp: "Từ tripeptide trở lên mới có phản ứng màu biuret → Gly-Ala-Val và Ala-Gly-Gly-Ala (2 chất)." },
-  { id: 204, type: 'theory', q: "Có bao nhiêu liên kết peptide trong một phân tử pentapeptide mạch hở?", ans: ["4"], exp: "Pentapeptide có 5 gốc α-amino acid → có 5 − 1 = 4 liên kết peptide." },
-  { id: 205, type: 'theory', q: "Cho các polymer: polyethylene (PE), poly(vinyl chloride) (PVC), nylon-6,6, polystyrene, tơ nitron. Có bao nhiêu polymer được điều chế bằng phản ứng trùng hợp?", ans: ["4"], exp: "Có 4 polymer trùng hợp: PE, PVC, polystyrene, tơ nitron (nylon-6,6 là trùng ngưng)." },
-  { id: 206, type: 'theory', q: "Cho các kim loại: Mg, Al, Fe, Cu, Ag. Ở điều kiện chuẩn, có bao nhiêu kim loại khử được ion Cu2+ trong dung dịch thành Cu?", ans: ["3"], exp: "Các kim loại đứng trước Cu là Mg, Al, Fe (3 kim loại)." }
-];
-
-// ================= ÂM THANH & NHẠC NỀN =================
-let audioCtx = null;
-let musicPlaying = false;
-let youtubePlayer = null;
-let youtubeApiLoading = false;
-
-function initAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-}
-
-function playTone(freq, duration = 0.15, type = 'sine', vol = 0.12) {
-  try {
-    initAudio();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch (e) {}
-}
-
-function sfxCorrect() {
-  playTone(587.33, 0.12, 'triangle', 0.14);
-  setTimeout(() => playTone(880, 0.22, 'triangle', 0.14), 90);
-}
-
-function sfxWrong() {
-  playTone(220, 0.25, 'sawtooth', 0.09);
-}
-
-function toggleMusic() {
-  const btn = document.getElementById('btn-music');
-  if (musicPlaying) {
-    musicPlaying = false;
-    if (youtubePlayer && typeof youtubePlayer.pauseVideo === 'function') {
-      youtubePlayer.pauseVideo();
-    }
-    btn.textContent = 'Nhạc: Tắt';
-    btn.classList.remove('active');
-    localStorage.setItem('chem12_music', 'off');
-  } else {
-    musicPlaying = true;
-    btn.textContent = 'Nhạc: Bật';
-    btn.classList.add('active');
-    localStorage.setItem('chem12_music', 'on');
-
-    if (youtubePlayer && typeof youtubePlayer.playVideo === 'function') {
-      youtubePlayer.unMute();
-      youtubePlayer.setVolume(35);
-      youtubePlayer.playVideo();
-    } else if (!youtubeApiLoading) {
-      youtubeApiLoading = true;
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(tag);
-    }
-  }
-}
-
-function onYouTubeIframeAPIReady() {
-  youtubePlayer = new YT.Player('yt-music-player', {
-    height: '1',
-    width: '1',
-    videoId: 'g9Xy8AfK-1w',
-    playerVars: {
-      autoplay: 1,
-      loop: 1,
-      playlist: 'g9Xy8AfK-1w',
-      controls: 0,
-      modestbranding: 1,
-      playsinline: 1,
-      rel: 0
-    },
-    events: {
-      onReady(event) {
-        event.target.setVolume(35);
-        if (musicPlaying) {
-          event.target.playVideo();
-        } else {
-          event.target.pauseVideo();
-        }
-      }
-    }
+      <div class="lesson-count">${count} câu</div>
+    `;
+    row.onclick = () => startTopicPractice(mode, t.id);
+    list.appendChild(row);
   });
-}
 
-// ================= ĐẢO CÂU HỎI & ĐẢO ĐÁP ÁN ABCD =================
-let pendingMainMode = null;
-let currentConfig = { mode: 'mcq', sub: 'theory', count: 15, minutes: 20 };
-let questions = [];
-let userAnswers = [];
-let currentIdx = 0;
-let timerSeconds = 0;
-let timerInterval = null;
-let isReviewMode = false;
+  setScreen('lessons');
+}
 
 function shuffle(arr) {
   const a = [...arr];
@@ -927,361 +958,440 @@ function shuffle(arr) {
   return a;
 }
 
-function shuffleMCQOptions(qObj) {
-  const indexed = qObj.opts.map((text, idx) => ({
-    text,
-    isCorrect: idx === qObj.ans
-  }));
-  const shuffled = shuffle(indexed);
-  return {
-    ...qObj,
-    opts: shuffled.map(x => x.text),
-    ans: shuffled.findIndex(x => x.isCorrect)
-  };
-}
+// CHẾ ĐỘ ÔN TẬP THEO BÀI: CHỌN 1 LẦN KHÓA LUÔN & BÁO ĐÚNG/SAI NGAY
+function startTopicPractice(mode, topicId) {
+  stopTimer();
+  state.mode = mode;
+  state.topicId = topicId;
+  state.answers = {};
+  state.locked = {};
+  state.examSubmitted = false;
 
-function shuffleTFItems(tfObj) {
-  return {
-    ...tfObj,
-    items: shuffle(tfObj.items)
-  };
-}
-
-function selectMainMode(mode) {
-  pendingMainMode = mode;
-  const subMenu = document.getElementById('sub-menu');
-  const title = document.getElementById('sub-menu-title');
-  const metaT = document.getElementById('sub-meta-theory');
-  const metaC = document.getElementById('sub-meta-calc');
+  const tObj = TOPICS.find(t => t.id === topicId);
+  document.getElementById('quiz-head').textContent = `${tObj.code}: ${tObj.name}`;
+  document.getElementById('timer-box').classList.add('hidden');
+  const submitBtn = document.getElementById('btn-submit');
+  submitBtn.classList.remove('hidden');
+  submitBtn.disabled = false;
+  submitBtn.style.opacity = '1';
 
   if (mode === 'mcq') {
-    title.textContent = 'Trắc Nghiệm';
-    metaT.textContent = '15 câu • 20p';
-    metaC.textContent = '10 câu • 20p';
+    state.questions = shuffle(MCQ_DATA.filter(q => q.topic === topicId)).map(q => ({ type: 'mcq', data: q }));
   } else {
-    title.textContent = 'Trả Lời Ngắn';
-    metaT.textContent = '6 câu • 25p';
-    metaC.textContent = '6 câu • 25p';
-  }
-  subMenu.classList.remove('hidden');
-  subMenu.scrollIntoView({ behavior: 'smooth' });
-}
-
-function closeSubMenu() {
-  document.getElementById('sub-menu').classList.add('hidden');
-}
-
-function launchSubMode(sub) {
-  startQuiz(pendingMainMode, sub);
-}
-
-function startQuiz(mode, sub) {
-  isReviewMode = false;
-  let count = 15, minutes = 20, label = '';
-
-  if (mode === 'mcq') {
-    minutes = 20;
-    if (sub === 'theory') {
-      count = 15;
-      label = 'Trắc nghiệm • Lý thuyết';
-      questions = shuffle(MCQ_BANK.filter(x => x.type === 'theory'))
-        .slice(0, count)
-        .map(shuffleMCQOptions);
-    } else {
-      count = 10;
-      label = 'Trắc nghiệm • Tính toán';
-      questions = shuffle(MCQ_BANK.filter(x => x.type === 'calc'))
-        .slice(0, count)
-        .map(shuffleMCQOptions);
-    }
-    userAnswers = new Array(questions.length).fill(null);
-  } else if (mode === 'tf') {
-    count = 3;
-    minutes = 15;
-    label = 'Đúng – Sai';
-    questions = shuffle(TF_BANK)
-      .slice(0, count)
-      .map(shuffleTFItems);
-    userAnswers = questions.map(() => [null, null, null, null]);
-  } else if (mode === 'sa') {
-    count = 6;
-    minutes = 25;
-    if (sub === 'theory') {
-      label = 'Trả lời ngắn • Lý thuyết';
-      questions = shuffle(SA_BANK.filter(x => x.type === 'theory')).slice(0, count);
-    } else {
-      label = 'Trả lời ngắn • Tính toán';
-      questions = shuffle(SA_BANK.filter(x => x.type === 'calc')).slice(0, count);
-    }
-    userAnswers = questions.map(() => ({ val: '', submitted: false }));
+    state.questions = shuffle(TF_DATA.filter(q => q.topic === topicId)).map(q => ({ type: 'tf', data: q }));
   }
 
-  currentConfig = { mode, sub, count, minutes };
-  currentIdx = 0;
-  timerSeconds = minutes * 60;
+  renderQuiz();
+  setScreen('quiz');
+}
 
-  document.getElementById('quiz-mode-label').textContent = label;
-  showView('view-quiz');
-  renderNav();
-  renderQuestion();
+// CHẾ ĐỘ THI THỬ 45 PHÚT: LÀM HẾT RỒI NỘP BÀI CHẤM ĐIỂM
+function startExam45() {
+  stopTimer();
+  state.mode = 'exam';
+  state.topicId = null;
+  state.answers = {};
+  state.locked = {};
+  state.examSubmitted = false;
+
+  document.getElementById('quiz-head').textContent = 'Đề thi thử 45 phút';
+  document.getElementById('timer-box').classList.remove('hidden');
+  document.getElementById('btn-submit').classList.remove('hidden');
+  document.getElementById('btn-submit').disabled = false;
+  document.getElementById('btn-submit').style.opacity = '1';
+
+  let mcqs = [];
+  TOPICS.forEach(t => {
+    mcqs.push(...shuffle(MCQ_DATA.filter(q => q.topic === t.id)).slice(0, 4));
+  });
+  mcqs = shuffle(mcqs);
+
+  const tfs = [
+    ...shuffle(TF_DATA).slice(0, 5),
+    ...shuffle(OUTSIDE_TF_DATA).slice(0, 1)
+  ];
+
+  state.questions = [
+    ...mcqs.map(q => ({ type: 'mcq', data: q })),
+    ...tfs.map(q => ({ type: 'tf', data: q }))
+  ];
+
+  renderQuiz();
   startTimer();
+  setScreen('quiz');
+}
+
+function resetCurrent() {
+  if (state.mode === 'exam') startExam45();
+  else startTopicPractice(state.mode, state.topicId);
 }
 
 function startTimer() {
-  clearInterval(timerInterval);
-  updateTimerUI();
-  timerInterval = setInterval(() => {
-    timerSeconds--;
-    updateTimerUI();
-    if (timerSeconds <= 0) {
-      clearInterval(timerInterval);
-      alert('Hết giờ!');
-      finishQuiz(true);
+  state.timeLeft = 45 * 60;
+  updateTimer();
+  state.timer = setInterval(() => {
+    state.timeLeft--;
+    updateTimer();
+    if (state.timeLeft <= 0) {
+      stopTimer();
+      submitExam();
     }
   }, 1000);
 }
 
-function updateTimerUI() {
-  const el = document.getElementById('timer-display');
-  const m = Math.floor(Math.max(0, timerSeconds) / 60);
-  const s = Math.max(0, timerSeconds) % 60;
-  el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  if (timerSeconds <= 60) el.classList.add('danger');
-  else el.classList.remove('danger');
+function stopTimer() {
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
 }
 
-function renderNav() {
-  const nav = document.getElementById('q-nav');
-  nav.innerHTML = '';
-  questions.forEach((q, idx) => {
-    const dot = document.createElement('div');
-    dot.className = 'q-dot' + (idx === currentIdx ? ' current' : '');
-    dot.textContent = idx + 1;
+function updateTimer() {
+  const m = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
+  const s = String(state.timeLeft % 60).padStart(2, '0');
+  document.getElementById('timer-box').textContent = `${m}:${s}`;
+}
 
-    if (currentConfig.mode === 'mcq') {
-      if (userAnswers[idx] !== null) {
-        dot.classList.add(userAnswers[idx] === q.ans ? 'done-ok' : 'done-bad');
-      }
-    } else if (currentConfig.mode === 'tf') {
-      const arr = userAnswers[idx];
-      const answeredCount = arr.filter(v => v !== null).length;
-      if (answeredCount > 0) {
-        const correctCount = arr.filter((v, i) => v === q.items[i].ans).length;
-        if (answeredCount === 4 && correctCount === 4) dot.classList.add('done-ok');
-        else if (answeredCount === 4 && correctCount === 0) dot.classList.add('done-bad');
-        else dot.classList.add('done-partial');
-      }
-    } else if (currentConfig.mode === 'sa') {
-      if (userAnswers[idx].submitted) {
-        const ok = checkSA(userAnswers[idx].val, q.ans);
-        dot.classList.add(ok ? 'done-ok' : 'done-bad');
+function getTopicCode(id) {
+  const found = TOPICS.find(t => t.id === id);
+  return found ? found.code : '';
+}
+
+function renderQuiz() {
+  const scoreArea = document.getElementById('score-area');
+  scoreArea.classList.add('hidden');
+  scoreArea.innerHTML = '';
+
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  let mcqNum = 0, tfNum = 0;
+
+  state.questions.forEach((item, idx) => {
+    if (state.mode === 'exam' && idx === 0) {
+      const d1 = document.createElement('div');
+      d1.className = 'part-divider';
+      d1.textContent = 'Phần I • Trắc nghiệm (20 câu)';
+      container.appendChild(d1);
+    }
+    if (state.mode === 'exam' && idx === 20) {
+      const d2 = document.createElement('div');
+      d2.className = 'part-divider';
+      d2.textContent = 'Phần II • Đúng / Sai (5 đề cương + 1 mở rộng)';
+      container.appendChild(d2);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+
+    if (item.type === 'mcq') {
+      mcqNum++;
+      const q = item.data;
+      const letters = ['A', 'B', 'C', 'D'];
+      const optsHtml = q.opts.map((o, i) => `
+        <div class="opt-item" id="opt_${idx}_${i}" onclick="onSelectMcq(${idx}, ${i})">
+          <div class="opt-key">${letters[i]}</div>
+          <div>${o}</div>
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-badge">${getTopicCode(q.topic)}</span>
+          <span class="q-status" id="qstat_${idx}"></span>
+        </div>
+        <div class="q-title">Câu ${mcqNum}. ${q.q}</div>
+        <div class="opts">${optsHtml}</div>
+      `;
+    } else {
+      tfNum++;
+      const q = item.data;
+      const badge = q.isOutside
+        ? `<span class="q-badge ext">★ Mở rộng ngoài đề</span>`
+        : `<span class="q-badge">${getTopicCode(q.topic)}</span>`;
+
+      const itemsHtml = q.items.map((sub, sIdx) => `
+        <div class="tf-item">
+          <div class="tf-text">${sub.text}</div>
+          <div class="tf-controls">
+            <button class="tf-btn" id="tfbtn_${idx}_${sIdx}_1" onclick="onSelectTf(${idx}, ${sIdx}, true)">Đúng</button>
+            <button class="tf-btn" id="tfbtn_${idx}_${sIdx}_0" onclick="onSelectTf(${idx}, ${sIdx}, false)">Sai</button>
+            <span class="tf-msg hidden" id="tfmsg_${idx}_${sIdx}"></span>
+          </div>
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="q-top">
+          ${badge}
+          <span style="font-size:0.8rem;color:var(--text-2);font-weight:600">Câu ${tfNum}</span>
+        </div>
+        <div class="q-title">Câu ${tfNum}. ${q.intro}</div>
+        <div class="doc-box">${q.passageHtml}</div>
+        <div>${itemsHtml}</div>
+      `;
+    }
+    container.appendChild(card);
+  });
+
+  updateBottomBar();
+}
+
+// CHỌN TRẮC NGHIỆM:
+// - Ở chế độ ôn tập ('mcq'): Chọn 1 lần khóa cứng luôn, hiện đúng/sai ngay lập tức!
+// - Ở chế độ thi thử ('exam'): Cho chọn trước khi nộp bài.
+function onSelectMcq(idx, optIdx) {
+  if (state.mode === 'mcq') {
+    if (state.locked[idx]) return; // Đã chọn 1 lần -> khóa cứng không cho chọn lại
+    state.locked[idx] = true;
+    state.answers[idx] = optIdx;
+
+    const correctAns = state.questions[idx].data.ans;
+    const isRight = optIdx === correctAns;
+
+    for (let i = 0; i < 4; i++) {
+      const el = document.getElementById(`opt_${idx}_${i}`);
+      el.classList.add('locked');
+      if (i === correctAns) {
+        el.classList.add('is-correct');
+      } else if (i === optIdx) {
+        el.classList.add('is-wrong');
+      } else {
+        el.classList.add('dimmed');
       }
     }
 
-    dot.onclick = () => { currentIdx = idx; renderNav(); renderQuestion(); };
-    nav.appendChild(dot);
-  });
-}
+    const stat = document.getElementById(`qstat_${idx}`);
+    stat.className = 'q-status ' + (isRight ? 'ok' : 'err');
+    stat.textContent = isRight ? '✓ Chính xác' : '✗ Sai rồi';
 
-function renderQuestion() {
-  const box = document.getElementById('question-container');
-  const q = questions[currentIdx];
-  const prefixes = ['A', 'B', 'C', 'D'];
-  const subLabels = ['a)', 'b)', 'c)', 'd)'];
-
-  document.getElementById('btn-prev').disabled = currentIdx === 0;
-  document.getElementById('btn-next').disabled = currentIdx === questions.length - 1;
-
-  if (currentConfig.mode === 'mcq') {
-    const chosen = userAnswers[currentIdx];
-    const locked = chosen !== null || isReviewMode;
-    let optsHtml = q.opts.map((opt, i) => {
-      let cls = 'opt-btn';
-      if (locked) {
-        if (i === q.ans) cls += ' correct';
-        else if (i === chosen) cls += ' wrong';
-      }
-      return `<button class="${cls}" ${locked ? 'disabled' : ''} onclick="answerMCQ(${i})">
-        <span class="opt-prefix">${prefixes[i]}.</span>
-        <span>${fmtChem(opt)}</span>
-      </button>`;
-    }).join('');
-
-    box.innerHTML = `<div class="q-box">
-      <span class="q-tag">Câu ${currentIdx + 1}/${questions.length}</span>
-      <div class="q-text">${fmtChem(q.q)}</div>
-      <div class="opt-list">${optsHtml}</div>
-      ${locked ? `<div class="explain-box">${fmtChem(q.exp)}</div>` : ''}
-    </div>`;
-  }
-  else if (currentConfig.mode === 'tf') {
-    const arr = userAnswers[currentIdx];
-    let rowsHtml = q.items.map((item, i) => {
-      const val = arr[i];
-      const locked = val !== null || isReviewMode;
-      let trueCls = 'tf-btn', falseCls = 'tf-btn';
-      if (locked) {
-        if (val === true) trueCls += (item.ans === true ? ' selected-ok' : ' selected-bad');
-        if (val === false) falseCls += (item.ans === false ? ' selected-ok' : ' selected-bad');
-        if (val === null && isReviewMode) {
-          if (item.ans === true) trueCls += ' reveal-ok';
-          else falseCls += ' reveal-ok';
-        }
-      }
-      return `<div class="tf-item">
-        <div class="tf-statement"><strong>${subLabels[i]}</strong> ${fmtChem(item.text)}</div>
-        <div class="tf-actions">
-          <button class="${trueCls}" ${locked ? 'disabled' : ''} onclick="answerTF(${i}, true)">Đúng</button>
-          <button class="${falseCls}" ${locked ? 'disabled' : ''} onclick="answerTF(${i}, false)">Sai</button>
-        </div>
-      </div>`;
-    }).join('');
-
-    box.innerHTML = `<div class="q-box">
-      <span class="q-tag">Câu ${currentIdx + 1}/${questions.length}</span>
-      <div class="q-text">${fmtChem(q.stem)}</div>
-      <div class="tf-list">${rowsHtml}</div>
-    </div>`;
-  }
-  else if (currentConfig.mode === 'sa') {
-    const state = userAnswers[currentIdx];
-    const locked = state.submitted || isReviewMode;
-    const isOk = locked ? checkSA(state.val, q.ans) : false;
-
-    box.innerHTML = `<div class="q-box">
-      <span class="q-tag">Câu ${currentIdx + 1}/${questions.length}</span>
-      <div class="q-text">${fmtChem(q.q)}</div>
-      <div class="sa-box">
-        <div class="sa-input-row">
-          <input type="text" class="sa-input" id="sa-input" placeholder="Đáp án..." value="${state.val}" ${locked ? 'disabled' : ''} onkeydown="if(event.key==='Enter')submitSA()">
-          <button class="btn-primary" ${locked ? 'disabled' : ''} onclick="submitSA()">Chốt</button>
-        </div>
-        ${locked ? `<div class="explain-box" style="border-left-color:${isOk ? 'var(--success)' : 'var(--danger)'}">
-          ${isOk ? '<strong>Đúng.</strong>' : `<strong>Sai.</strong> Đáp án: <strong>${q.ans[0]}</strong>`}<br>
-          ${fmtChem(q.exp)}
-        </div>` : ''}
-      </div>
-    </div>`;
+    updateBottomBar();
+  } else {
+    if (state.examSubmitted) return;
+    state.answers[idx] = optIdx;
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(`opt_${idx}_${i}`).classList.toggle('exam-picked', i === optIdx);
+    }
+    updateBottomBar();
   }
 }
 
-function answerMCQ(optIdx) {
-  if (userAnswers[currentIdx] !== null) return;
-  userAnswers[currentIdx] = optIdx;
-  if (optIdx === questions[currentIdx].ans) sfxCorrect();
-  else sfxWrong();
-  renderNav();
-  renderQuestion();
-}
+// CHỌN ĐÚNG / SAI:
+// - Ở chế độ ôn tập ('tf'): Bấm 1 lần khóa cứng ý đó luôn và hiện Đúng/Sai ngay!
+// - Ở chế độ thi thử ('exam'): Cho chọn trước khi nộp bài.
+function onSelectTf(idx, sIdx, val) {
+  const lockKey = `${idx}_${sIdx}`;
+  if (state.mode === 'tf') {
+    if (state.locked[lockKey]) return; // Đã chọn 1 lần -> khóa cứng
+    state.locked[lockKey] = true;
+    if (!state.answers[idx]) state.answers[idx] = {};
+    state.answers[idx][sIdx] = val;
 
-function answerTF(subIdx, boolVal) {
-  if (userAnswers[currentIdx][subIdx] !== null) return;
-  userAnswers[currentIdx][subIdx] = boolVal;
-  if (boolVal === questions[currentIdx].items[subIdx].ans) sfxCorrect();
-  else sfxWrong();
-  renderNav();
-  renderQuestion();
-}
+    const correctVal = state.questions[idx].data.items[sIdx].ans;
+    const isRight = val === correctVal;
 
-function checkSA(input, validList) {
-  const clean = (input || '').trim().replace(',', '.');
-  if (!clean) return false;
-  return validList.some(v => v.replace(',', '.') === clean || parseFloat(v.replace(',', '.')) === parseFloat(clean));
-}
+    const bTrue = document.getElementById(`tfbtn_${idx}_${sIdx}_1`);
+    const bFalse = document.getElementById(`tfbtn_${idx}_${sIdx}_0`);
+    const msg = document.getElementById(`tfmsg_${idx}_${sIdx}`);
 
-function submitSA() {
-  const inp = document.getElementById('sa-input');
-  if (!inp || !inp.value.trim()) return;
-  userAnswers[currentIdx] = { val: inp.value.trim(), submitted: true };
-  if (checkSA(inp.value, questions[currentIdx].ans)) sfxCorrect();
-  else sfxWrong();
-  renderNav();
-  renderQuestion();
-}
+    bTrue.classList.add('locked');
+    bFalse.classList.add('locked');
 
-function prevQuestion() {
-  if (currentIdx > 0) { currentIdx--; renderNav(); renderQuestion(); }
-}
+    if (correctVal === true) bTrue.classList.add('res-ok');
+    else if (val === true) bTrue.classList.add('res-err');
 
-function nextQuestion() {
-  if (currentIdx < questions.length - 1) { currentIdx++; renderNav(); renderQuestion(); }
-}
+    if (correctVal === false) bFalse.classList.add('res-ok');
+    else if (val === false) bFalse.classList.add('res-err');
 
-function confirmQuit() {
-  if (isReviewMode || confirm('Thoát bài làm?')) {
-    clearInterval(timerInterval);
-    goHome();
+    msg.classList.remove('hidden');
+    if (isRight) {
+      msg.className = 'tf-msg ok';
+      msg.textContent = '✓ Chính xác';
+    } else {
+      msg.className = 'tf-msg err';
+      msg.textContent = `✗ Đáp án: ${correctVal ? 'Đúng' : 'Sai'}`;
+    }
+
+    updateBottomBar();
+  } else {
+    if (state.examSubmitted) return;
+    if (!state.answers[idx]) state.answers[idx] = {};
+    state.answers[idx][sIdx] = val;
+
+    document.getElementById(`tfbtn_${idx}_${sIdx}_1`).className = 'tf-btn' + (val === true ? ' exam-sel-t' : '');
+    document.getElementById(`tfbtn_${idx}_${sIdx}_0`).className = 'tf-btn' + (val === false ? ' exam-sel-f' : '');
+    updateBottomBar();
   }
 }
 
-function finishQuiz(auto = false) {
-  if (!auto && !isReviewMode && !confirm('Nộp bài?')) return;
-  clearInterval(timerInterval);
+function updateBottomBar() {
+  const textEl = document.getElementById('progress-text');
 
-  let correct = 0, total = 0;
-  if (currentConfig.mode === 'mcq') {
-    total = questions.length;
-    questions.forEach((q, i) => { if (userAnswers[i] === q.ans) correct++; });
-  } else if (currentConfig.mode === 'tf') {
-    total = questions.length * 4;
-    questions.forEach((q, i) => {
-      q.items.forEach((it, j) => { if (userAnswers[i][j] === it.ans) correct++; });
+  if (state.mode === 'mcq') {
+    const total = state.questions.length;
+    const done = Object.keys(state.locked).length;
+    let right = 0;
+    state.questions.forEach((item, idx) => {
+      if (state.locked[idx] && state.answers[idx] === item.data.ans) right++;
     });
-  } else if (currentConfig.mode === 'sa') {
-    total = questions.length;
-    questions.forEach((q, i) => { if (checkSA(userAnswers[i].val, q.ans)) correct++; });
+    textEl.textContent = `Đã làm: ${done}/${total} • Đúng: ${right}`;
+  } else if (state.mode === 'tf') {
+    const totalSub = state.questions.length * 4;
+    const doneSub = Object.keys(state.locked).length;
+    let rightSub = 0;
+    state.questions.forEach((item, idx) => {
+      item.data.items.forEach((sub, sIdx) => {
+        if (state.locked[`${idx}_${sIdx}`] && state.answers[idx][sIdx] === sub.ans) rightSub++;
+      });
+    });
+    textEl.textContent = `Đã làm: ${doneSub}/${totalSub} ý • Đúng: ${rightSub}`;
+  } else {
+    let done = 0;
+    state.questions.forEach((item, idx) => {
+      if (item.type === 'mcq') {
+        if (state.answers[idx] !== undefined) done++;
+      } else {
+        if (state.answers[idx] && Object.keys(state.answers[idx]).length === 4) done++;
+      }
+    });
+    textEl.textContent = `Đã làm: ${done}/${state.questions.length}`;
+  }
+}
+
+setScreen('subjects');
+
+function submitExam() {
+  if (state.examSubmitted) return;
+  state.examSubmitted = true;
+  stopTimer();
+
+  if (state.mode === 'mcq') {
+    const total = state.questions.length;
+    let right = 0;
+    state.questions.forEach((item, idx) => {
+      const chosen = state.answers[idx];
+      const ans = item.data.ans;
+      if (state.locked[idx] && chosen === ans) right++;
+      if (!state.locked[idx]) {
+        state.locked[idx] = true;
+        for (let i = 0; i < 4; i++) {
+          const el = document.getElementById(`opt_${idx}_${i}`);
+          el.classList.add('locked');
+          if (i === ans) el.classList.add('is-correct');
+          else el.classList.add('dimmed');
+        }
+        const stat = document.getElementById(`qstat_${idx}`);
+        stat.className = 'q-status err';
+        stat.textContent = '• Chưa chọn';
+      }
+    });
+    const score = ((right / total) * 10).toFixed(2);
+    const scoreArea = document.getElementById('score-area');
+    scoreArea.classList.remove('hidden');
+    scoreArea.innerHTML = `<div class="score-box"><div class="score-big">${score} / 10 điểm</div><div class="score-sub">Đúng ${right}/${total} câu</div></div>`;
+
+    const submitBtn = document.getElementById('btn-submit');
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.45';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
   }
 
-  const pct = Math.round((correct / total) * 100);
-  document.getElementById('res-score').textContent = `${correct}/${total}`;
-  document.getElementById('res-percent').textContent = `${pct}%`;
-  document.getElementById('res-detail').textContent = currentConfig.mode === 'tf'
-    ? `Đúng ${correct}/${total} ý`
-    : `Đúng ${correct}/${total} câu`;
+  if (state.mode === 'tf') {
+    const totalSub = state.questions.length * 4;
+    let rightSub = 0;
+    state.questions.forEach((item, idx) => {
+      item.data.items.forEach((sub, sIdx) => {
+        const lockKey = `${idx}_${sIdx}`;
+        if (state.locked[lockKey] && state.answers[idx][sIdx] === sub.ans) {
+          rightSub++;
+        } else if (!state.locked[lockKey]) {
+          state.locked[lockKey] = true;
+          const bTrue = document.getElementById(`tfbtn_${idx}_${sIdx}_1`);
+          const bFalse = document.getElementById(`tfbtn_${idx}_${sIdx}_0`);
+          const msg = document.getElementById(`tfmsg_${idx}_${sIdx}`);
+          bTrue.className = 'tf-btn locked' + (sub.ans === true ? ' res-ok' : '');
+          bFalse.className = 'tf-btn locked' + (sub.ans === false ? ' res-ok' : '');
+          msg.classList.remove('hidden');
+          msg.className = 'tf-msg err';
+          msg.textContent = `• Chưa chọn (Đáp án: ${sub.ans ? 'Đúng' : 'Sai'})`;
+        }
+      });
+    });
+    const score = ((rightSub / totalSub) * 10).toFixed(2);
+    const scoreArea = document.getElementById('score-area');
+    scoreArea.classList.remove('hidden');
+    scoreArea.innerHTML = `<div class="score-box"><div class="score-big">${score} / 10 điểm</div><div class="score-sub">Đúng ${rightSub}/${totalSub} ý</div></div>`;
 
-  pendingScore = {
-    pct,
-    correct,
-    total,
-    mode: currentConfig.mode,
-    sub: currentConfig.sub || 'all'
-  };
-  const nameInput = document.getElementById('leaderboard-name');
-  nameInput.value = localStorage.getItem('chem12_player_name') || '';
-  const saveButton = document.getElementById('btn-save-score');
-  saveButton.textContent = 'Lưu điểm';
-  saveButton.disabled = false;
+    const submitBtn = document.getElementById('btn-submit');
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.45';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
 
-  showView('view-result');
-}
+  let mcqRight = 0;
+  let tfSubRight = 0, tfPoints = 0;
 
-function reviewAnswers() {
-  isReviewMode = true;
-  currentIdx = 0;
-  showView('view-quiz');
-  renderNav();
-  renderQuestion();
-}
+  state.questions.forEach((item, idx) => {
+    if (item.type === 'mcq') {
+      const chosen = state.answers[idx];
+      const ans = item.data.ans;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`opt_${idx}_${i}`);
+        el.classList.remove('exam-picked');
+        el.classList.add('locked');
+        if (i === ans) el.classList.add('is-correct');
+        else if (i === chosen) el.classList.add('is-wrong');
+        else el.classList.add('dimmed');
+      }
+      const stat = document.getElementById(`qstat_${idx}`);
+      if (chosen === ans) {
+        mcqRight++;
+        stat.className = 'q-status ok';
+        stat.textContent = '✓ Chính xác';
+      } else {
+        stat.className = 'q-status err';
+        stat.textContent = '✗ Sai rồi';
+      }
+    } else {
+      const ansObj = state.answers[idx] || {};
+      let qRight = 0;
+      item.data.items.forEach((sub, sIdx) => {
+        const uVal = ansObj[sIdx];
+        const ok = uVal === sub.ans;
+        const bTrue = document.getElementById(`tfbtn_${idx}_${sIdx}_1`);
+        const bFalse = document.getElementById(`tfbtn_${idx}_${sIdx}_0`);
+        const msg = document.getElementById(`tfmsg_${idx}_${sIdx}`);
 
-function retryCurrentMode() {
-  startQuiz(currentConfig.mode, currentConfig.sub);
-}
+        bTrue.className = 'tf-btn locked' + (sub.ans === true ? ' res-ok' : (uVal === true ? ' res-err' : ''));
+        bFalse.className = 'tf-btn locked' + (sub.ans === false ? ' res-ok' : (uVal === false ? ' res-err' : ''));
 
-function showView(id) {
-  ['view-home', 'view-quiz', 'view-result'].forEach(v => {
-    document.getElementById(v).classList.toggle('hidden', v !== id);
+        msg.classList.remove('hidden');
+        if (ok) {
+          tfSubRight++; qRight++;
+          msg.className = 'tf-msg ok';
+          msg.textContent = '✓ Chính xác';
+        } else {
+          msg.className = 'tf-msg err';
+          msg.textContent = `✗ Đáp án: ${sub.ans ? 'Đúng' : 'Sai'}`;
+        }
+      });
+      if (qRight === 1) tfPoints += 0.1;
+      else if (qRight === 2) tfPoints += 0.25;
+      else if (qRight === 3) tfPoints += 0.5;
+      else if (qRight === 4) tfPoints += 1.0;
+    }
   });
-}
 
-function goHome() {
-  clearInterval(timerInterval);
-  closeSubMenu();
-  showView('view-home');
-}
+  const p1 = mcqRight * 0.2;
+  const total = (p1 + tfPoints).toFixed(2);
+  const scoreArea = document.getElementById('score-area');
+  scoreArea.classList.remove('hidden');
+  scoreArea.innerHTML = `<div class="score-box"><div class="score-big">${total} / 10 điểm</div><div class="score-sub">Trắc nghiệm: ${mcqRight}/20 (${p1.toFixed(2)}đ) • Đúng/Sai: ${tfSubRight}/24 ý (${tfPoints.toFixed(2)}đ)</div></div>`;
 
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-renderLeaderboard();
+  const submitBtn = document.getElementById('btn-submit');
+  submitBtn.disabled = true;
+  submitBtn.style.opacity = '0.45';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 </script>
 </body>
 </html>
