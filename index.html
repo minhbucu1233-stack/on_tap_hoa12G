@@ -253,6 +253,37 @@
   .score-num { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
   .score-sub { font-size: 0.75rem; color: var(--muted); }
 
+  .leaderboard-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    margin-top: 14px; padding: 18px; box-shadow: var(--shadow);
+  }
+  .leaderboard-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .leaderboard-header h2 { font-size: 1.02rem; }
+  .leaderboard-list { display: flex; flex-direction: column; gap: 7px; }
+  .leaderboard-row {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center;
+    gap: 8px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  }
+  .leaderboard-rank { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--card); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 900; color: var(--muted); }
+  .leaderboard-row:nth-child(1) .leaderboard-rank { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
+  .leaderboard-row:nth-child(2) .leaderboard-rank { background: #f1f5f9; border-color: #94a3b8; color: #475569; }
+  .leaderboard-row:nth-child(3) .leaderboard-rank { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
+  .leaderboard-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 750; }
+  .leaderboard-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+  .leaderboard-score { color: var(--primary); font-weight: 900; font-size: 1.02rem; }
+  .leaderboard-empty { color: var(--muted); text-align: center; padding: 14px 4px; font-size: 0.86rem; }
+  .leaderboard-save {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 14px auto 18px; max-width: 380px;
+  }
+  .leaderboard-input {
+    min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; color: var(--text); outline: none; font-weight: 700;
+  }
+  .leaderboard-input:focus { border-color: var(--primary); }
+  .leaderboard-filter { margin-bottom: 10px; width: 100%; background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); border-radius: 9px; padding: 9px 10px; font-weight: 700; }
+
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(0,0,0,0.55);
     display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
@@ -296,6 +327,7 @@
 <header>
   <div class="brand" onclick="goHome()">HÓA 12 • CKI</div>
   <div class="header-controls">
+    <button class="ctrl-btn" onclick="openLeaderboard()">Đua top</button>
     <button class="ctrl-btn" id="btn-theme" onclick="toggleTheme()">Nền tối</button>
     <button class="ctrl-btn" id="btn-music" onclick="toggleMusic()">Nhạc: Tắt</button>
     <button class="ctrl-btn" onclick="openModal('modal-formula')">Công thức</button>
@@ -352,6 +384,14 @@
         </div>
       </div>
     </div>
+
+    <div class="leaderboard-card">
+      <div class="leaderboard-header">
+        <h2>🏆 Bảng đua top</h2>
+        <button class="ctrl-btn" onclick="openLeaderboard()">Xem tất cả</button>
+      </div>
+      <div class="leaderboard-list" id="leaderboard-preview"></div>
+    </div>
   </section>
 
   <!-- LÀM BÀI -->
@@ -381,6 +421,10 @@
       </div>
       <h2 id="res-title" style="margin-bottom:6px">Kết quả</h2>
       <p id="res-detail" style="color:var(--muted); font-size:0.9rem; margin-bottom:20px"></p>
+      <div class="leaderboard-save">
+        <input class="leaderboard-input" id="leaderboard-name" maxlength="24" placeholder="Tên hiển thị" autocomplete="nickname">
+        <button class="btn-primary" id="btn-save-score" onclick="saveLeaderboardScore()">Lưu điểm</button>
+      </div>
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
         <button class="btn-secondary" onclick="reviewAnswers()">Xem lại</button>
         <button class="btn-primary" onclick="retryCurrentMode()">Đề mới</button>
@@ -416,6 +460,20 @@
       • n = <span class="frac"><span>M<sub>polymer</sub></span><span>M<sub>mắt xích</sub></span></span> (PE = 28, PVC = 62,5).<br>
       • E°(pin) = E°(cathode) − E°(anode).
     </div>
+  </div>
+</div>
+
+<!-- MODAL BẢNG ĐUA TOP -->
+<div class="modal-backdrop" id="modal-leaderboard" onclick="if(event.target===this)closeModal('modal-leaderboard')">
+  <div class="modal">
+    <h3>🏆 Bảng đua top <button class="ctrl-btn" onclick="closeModal('modal-leaderboard')">Đóng</button></h3>
+    <select class="leaderboard-filter" id="leaderboard-filter" onchange="renderLeaderboard()">
+      <option value="all">Tất cả chế độ</option>
+      <option value="mcq">Trắc nghiệm</option>
+      <option value="tf">Đúng – Sai</option>
+      <option value="sa">Trả lời ngắn</option>
+    </select>
+    <div class="leaderboard-list" id="leaderboard-full"></div>
   </div>
 </div>
 
@@ -482,6 +540,93 @@ function toggleTheme() {
   applyTheme(isDark ? 'light' : 'dark');
 }
 initTheme();
+
+// ================= BẢNG ĐUA TOP =================
+const LEADERBOARD_KEY = 'chem12_leaderboard';
+let pendingScore = null;
+
+function getLeaderboard() {
+  try {
+    const records = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]');
+    return Array.isArray(records) ? records : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function getModeLabel(mode) {
+  return mode === 'mcq' ? 'Trắc nghiệm' : mode === 'tf' ? 'Đúng – Sai' : 'Trả lời ngắn';
+}
+
+function sortLeaderboard(records) {
+  return records.slice().sort((a, b) =>
+    b.pct - a.pct ||
+    b.correct - a.correct ||
+    new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+}
+
+function getFilteredLeaderboard(filter = 'all') {
+  const records = getLeaderboard();
+  return sortLeaderboard(filter === 'all' ? records : records.filter(x => x.mode === filter)).slice(0, 20);
+}
+
+function renderLeaderboardRows(containerId, records) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  if (!records.length) {
+    container.innerHTML = '<div class="leaderboard-empty">Chưa có thành tích. Hãy hoàn thành bài đầu tiên!</div>';
+    return;
+  }
+  container.innerHTML = records.map((entry, index) => `
+    <div class="leaderboard-row">
+      <div class="leaderboard-rank">${index + 1}</div>
+      <div>
+        <div class="leaderboard-name">${escapeLeaderboardText(entry.name)}</div>
+        <span class="leaderboard-meta">${getModeLabel(entry.mode)} • ${entry.correct}/${entry.total}</span>
+      </div>
+      <div class="leaderboard-score">${entry.pct}%</div>
+    </div>
+  `).join('');
+}
+
+function escapeLeaderboardText(text) {
+  const div = document.createElement('div');
+  div.textContent = String(text);
+  return div.innerHTML;
+}
+
+function renderLeaderboard() {
+  const filter = document.getElementById('leaderboard-filter')?.value || 'all';
+  renderLeaderboardRows('leaderboard-preview', getFilteredLeaderboard(filter).slice(0, 5));
+  renderLeaderboardRows('leaderboard-full', getFilteredLeaderboard(filter));
+}
+
+function openLeaderboard() {
+  renderLeaderboard();
+  openModal('modal-leaderboard');
+}
+
+function saveLeaderboardScore() {
+  if (!pendingScore) return;
+  const input = document.getElementById('leaderboard-name');
+  const name = input.value.trim();
+  if (!name) {
+    input.focus();
+    alert('Hãy nhập tên để lưu điểm.');
+    return;
+  }
+  const records = getLeaderboard();
+  records.push({ ...pendingScore, name: name.slice(0, 24), date: new Date().toISOString() });
+  localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(sortLeaderboard(records).slice(0, 50)));
+  localStorage.setItem('chem12_player_name', name);
+  pendingScore = null;
+  const button = document.getElementById('btn-save-score');
+  button.textContent = 'Đã lưu';
+  button.disabled = true;
+  renderLeaderboard();
+  openLeaderboard();
+}
 
 // ================= NGÂN HÀNG CÂU HỎI =================
 const MCQ_BANK = [
@@ -1094,6 +1239,19 @@ function finishQuiz(auto = false) {
     ? `Đúng ${correct}/${total} ý`
     : `Đúng ${correct}/${total} câu`;
 
+  pendingScore = {
+    pct,
+    correct,
+    total,
+    mode: currentConfig.mode,
+    sub: currentConfig.sub || 'all'
+  };
+  const nameInput = document.getElementById('leaderboard-name');
+  nameInput.value = localStorage.getItem('chem12_player_name') || '';
+  const saveButton = document.getElementById('btn-save-score');
+  saveButton.textContent = 'Lưu điểm';
+  saveButton.disabled = false;
+
   showView('view-result');
 }
 
@@ -1123,6 +1281,7 @@ function goHome() {
 
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+renderLeaderboard();
 </script>
 </body>
 </html>
