@@ -93,6 +93,14 @@
   }
   .brand { font-weight: 900; font-size: 1.05rem; color: var(--primary); cursor: pointer; letter-spacing: -0.02em; }
   .header-controls { display: flex; gap: 8px; align-items: center; }
+  #yt-music-player {
+    position: fixed;
+    left: -2px;
+    bottom: -2px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   .ctrl-btn {
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
     padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
@@ -293,6 +301,7 @@
     <button class="ctrl-btn" onclick="openModal('modal-formula')">Công thức</button>
   </div>
 </header>
+<div id="yt-music-player"></div>
 
 <main>
   <!-- TRANG CHỦ -->
@@ -666,7 +675,8 @@ const SA_BANK = [
 // ================= ÂM THANH & NHẠC NỀN =================
 let audioCtx = null;
 let musicPlaying = false;
-let musicInterval = null;
+let youtubePlayer = null;
+let youtubeApiLoading = false;
 
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -701,23 +711,56 @@ function toggleMusic() {
   const btn = document.getElementById('btn-music');
   if (musicPlaying) {
     musicPlaying = false;
-    clearInterval(musicInterval);
+    if (youtubePlayer && typeof youtubePlayer.pauseVideo === 'function') {
+      youtubePlayer.pauseVideo();
+    }
     btn.textContent = 'Nhạc: Tắt';
     btn.classList.remove('active');
+    localStorage.setItem('chem12_music', 'off');
   } else {
-    initAudio();
     musicPlaying = true;
     btn.textContent = 'Nhạc: Bật';
     btn.classList.add('active');
-    const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63];
-    let step = 0;
-    playTone(notes[0], 0.6, 'sine', 0.04);
-    musicInterval = setInterval(() => {
-      if (!musicPlaying) return;
-      step = (step + 1) % notes.length;
-      playTone(notes[step], 0.7, 'sine', 0.035);
-    }, 900);
+    localStorage.setItem('chem12_music', 'on');
+
+    if (youtubePlayer && typeof youtubePlayer.playVideo === 'function') {
+      youtubePlayer.unMute();
+      youtubePlayer.setVolume(35);
+      youtubePlayer.playVideo();
+    } else if (!youtubeApiLoading) {
+      youtubeApiLoading = true;
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    }
   }
+}
+
+function onYouTubeIframeAPIReady() {
+  youtubePlayer = new YT.Player('yt-music-player', {
+    height: '1',
+    width: '1',
+    videoId: 'u47zQaHcrBA',
+    playerVars: {
+      autoplay: 1,
+      loop: 1,
+      playlist: 'u47zQaHcrBA',
+      controls: 0,
+      modestbranding: 1,
+      playsinline: 1,
+      rel: 0
+    },
+    events: {
+      onReady(event) {
+        event.target.setVolume(35);
+        if (musicPlaying) {
+          event.target.playVideo();
+        } else {
+          event.target.pauseVideo();
+        }
+      }
+    }
+  });
 }
 
 // ================= ĐẢO CÂU HỎI & ĐẢO ĐÁP ÁN ABCD =================
