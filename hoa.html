@@ -92,7 +92,7 @@
     z-index: 100;
   }
   .brand { font-weight: 900; font-size: 1.05rem; color: var(--primary); cursor: pointer; letter-spacing: -0.02em; }
-  .header-controls { display: flex; gap: 8px; align-items: center; }
+  .header-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
   #yt-music-player {
     position: fixed;
     left: -2px;
@@ -271,6 +271,7 @@
   .leaderboard-row:nth-child(3) .leaderboard-rank { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
   .leaderboard-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 750; }
   .leaderboard-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+  .leaderboard-time { display: block; margin-top: 3px; color: var(--muted); font-size: 0.72rem; }
   .leaderboard-score { color: var(--primary); font-weight: 900; font-size: 1.02rem; }
   .leaderboard-empty { color: var(--muted); text-align: center; padding: 14px 4px; font-size: 0.86rem; }
   .leaderboard-save {
@@ -306,7 +307,7 @@
   @media (max-width: 520px) {
     header { padding: 10px 12px; }
     .brand { font-size: 0.92rem; }
-    .header-controls { gap: 5px; }
+    .header-controls { justify-content: flex-start; gap: 5px; }
     .ctrl-btn { padding: 7px 8px; font-size: 0.76rem; }
     main { padding: 16px 12px 32px; }
     .hero-title { padding: 18px 16px; }
@@ -327,9 +328,9 @@
 <header>
   <div class="brand" onclick="goHome()">HÓA 12 • CKI</div>
   <div class="header-controls">
+    <button class="ctrl-btn" id="btn-music" aria-pressed="false" onclick="toggleMusic()">Nhạc Hóa: Tắt</button>
     <button class="ctrl-btn" onclick="openLeaderboard()">Đua top</button>
     <button class="ctrl-btn" id="btn-theme" onclick="toggleTheme()">Nền tối</button>
-    <button class="ctrl-btn" id="btn-music" onclick="toggleMusic()">Nhạc: Tắt</button>
     <button class="ctrl-btn" onclick="openModal('modal-formula')">Công thức</button>
   </div>
 </header>
@@ -562,8 +563,38 @@ function sortLeaderboard(records) {
   return records.slice().sort((a, b) =>
     b.pct - a.pct ||
     b.correct - a.correct ||
+    getSortableDuration(a) - getSortableDuration(b) ||
     new Date(b.date).getTime() - new Date(a.date).getTime()
   );
+}
+
+function getSortableDuration(entry) {
+  const duration = Number(entry.durationSeconds);
+  return Number.isFinite(duration) && duration >= 0 ? duration : Infinity;
+}
+
+function getSectionLabel(entry) {
+  if (entry.mode === 'mcq' || entry.mode === 'sa') {
+    return entry.sub === 'calc' ? 'Tính toán' : 'Lý thuyết';
+  }
+  return 'Tổng hợp';
+}
+
+function formatDuration(seconds) {
+  const value = Number(seconds);
+  if (!Number.isFinite(value) || value < 0) return '—';
+  const wholeSeconds = Math.floor(value);
+  return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, '0')}`;
+}
+
+function getScoreOutOfTen(entry) {
+  if (Number.isFinite(Number(entry.score10))) return Number(entry.score10);
+  if (Number(entry.total) > 0) return Number(entry.correct || 0) / Number(entry.total) * 10;
+  return Number(entry.pct || 0) / 10;
+}
+
+function formatScoreOutOfTen(score) {
+  return `${score.toFixed(1).replace('.', ',')}/10 điểm`;
 }
 
 function getFilteredLeaderboard(filter = 'all') {
@@ -583,7 +614,8 @@ function renderLeaderboardRows(containerId, records) {
       <div class="leaderboard-rank">${index + 1}</div>
       <div>
         <div class="leaderboard-name">${escapeLeaderboardText(entry.name)}</div>
-        <span class="leaderboard-meta">${getModeLabel(entry.mode)} • ${entry.correct}/${entry.total}</span>
+        <span class="leaderboard-meta">${getModeLabel(entry.mode)} • ${getSectionLabel(entry)} • ${entry.correct}/${entry.total}</span>
+        <span class="leaderboard-time">Thời gian: ${formatDuration(entry.durationSeconds)} • ${formatScoreOutOfTen(getScoreOutOfTen(entry))}</span>
       </div>
       <div class="leaderboard-score">${entry.pct}%</div>
     </div>
@@ -859,12 +891,14 @@ function toggleMusic() {
     if (youtubePlayer && typeof youtubePlayer.pauseVideo === 'function') {
       youtubePlayer.pauseVideo();
     }
-    btn.textContent = 'Nhạc: Tắt';
+    btn.textContent = 'Nhạc Hóa: Tắt';
+    btn.setAttribute('aria-pressed', 'false');
     btn.classList.remove('active');
     localStorage.setItem('chem12_music', 'off');
   } else {
     musicPlaying = true;
-    btn.textContent = 'Nhạc: Bật';
+    btn.textContent = 'Nhạc Hóa: Bật';
+    btn.setAttribute('aria-pressed', 'true');
     btn.classList.add('active');
     localStorage.setItem('chem12_music', 'on');
 
@@ -917,6 +951,7 @@ let currentIdx = 0;
 let timerSeconds = 0;
 let timerInterval = null;
 let isReviewMode = false;
+let quizStartedAt = 0;
 
 function shuffle(arr) {
   const a = [...arr];
@@ -1019,6 +1054,7 @@ function startQuiz(mode, sub) {
   currentConfig = { mode, sub, count, minutes };
   currentIdx = 0;
   timerSeconds = minutes * 60;
+  quizStartedAt = Date.now();
 
   document.getElementById('quiz-mode-label').textContent = label;
   showView('view-quiz');
@@ -1233,16 +1269,23 @@ function finishQuiz(auto = false) {
   }
 
   const pct = Math.round((correct / total) * 100);
+  const score10 = total ? correct / total * 10 : 0;
+  const durationSeconds = Math.min(
+    currentConfig.minutes * 60,
+    Math.max(0, Math.floor((Date.now() - quizStartedAt) / 1000))
+  );
   document.getElementById('res-score').textContent = `${correct}/${total}`;
   document.getElementById('res-percent').textContent = `${pct}%`;
   document.getElementById('res-detail').textContent = currentConfig.mode === 'tf'
-    ? `Đúng ${correct}/${total} ý`
-    : `Đúng ${correct}/${total} câu`;
+    ? `Đúng ${correct}/${total} ý • ${formatScoreOutOfTen(score10)} • ${formatDuration(durationSeconds)}`
+    : `Đúng ${correct}/${total} câu • ${formatScoreOutOfTen(score10)} • ${formatDuration(durationSeconds)}`;
 
   pendingScore = {
     pct,
     correct,
     total,
+    score10,
+    durationSeconds,
     mode: currentConfig.mode,
     sub: currentConfig.sub || 'all'
   };
