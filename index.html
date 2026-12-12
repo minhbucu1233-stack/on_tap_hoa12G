@@ -496,6 +496,36 @@
   .btn-act:active { transform: scale(0.97); }
 
   .hidden { display: none !important; }
+
+  .subject-hero {
+    margin-bottom: 16px;
+    padding: 22px 20px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background:
+      linear-gradient(135deg, rgba(79, 70, 229, 0.10), rgba(5, 150, 105, 0.08)),
+      var(--surface);
+  }
+  .subject-hero h1 {
+    font-size: 1.28rem;
+    line-height: 1.35;
+  }
+  .subject-hero p {
+    margin-top: 6px;
+    color: var(--text-2);
+    font-size: 0.88rem;
+  }
+  #view-subjects.home-stack {
+    gap: 12px;
+  }
+  #view-subjects .mode-tile {
+    min-height: 112px;
+  }
+  #view-subjects .tile-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+  }
 </style>
 </head>
 <body>
@@ -513,7 +543,12 @@
 <main class="container">
   <!-- MÀN HÌNH CHỌN MÔN -->
   <div id="view-subjects" class="home-stack">
-    <div class="mode-tile" onclick="window.location.href='https://minhbucu1233-stack.github.io/on_tap_hoa12G/'">
+    <div class="subject-hero">
+      <h1>Chọn môn để bắt đầu ôn tập</h1>
+      <p>Giao diện thống nhất • luyện nhanh • ghi nhớ hiệu quả</p>
+    </div>
+
+    <div class="mode-tile" onclick="window.location.href='hoa.html'">
       <div class="tile-icon ic-1">Hóa</div>
       <div class="tile-info">
         <div class="tile-title">Hóa học 12</div>
