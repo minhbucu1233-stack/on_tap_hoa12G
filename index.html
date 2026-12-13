@@ -514,45 +514,6 @@
 
   .hidden { display: none !important; }
 
-  .login-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(10px);
-  }
-  .login-card {
-    width: min(390px, 100%);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 24px;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-  }
-  .login-card h2 { font-size: 1.25rem; margin-bottom: 6px; }
-  .login-card p { color: var(--text-2); font-size: 0.86rem; margin-bottom: 16px; }
-  .login-field { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-  .login-field label { font-size: 0.82rem; font-weight: 700; }
-  .login-field input {
-    width: 100%;
-    border: 1.5px solid var(--border);
-    border-radius: 11px;
-    padding: 11px 12px;
-    background: var(--surface-sub);
-    color: var(--text);
-    font-size: 1rem;
-  }
-  .login-actions { display: flex; gap: 8px; margin-top: 14px; }
-  .login-actions button { flex: 1; }
-  .login-message { min-height: 21px; margin-top: 10px; font-size: 0.82rem; font-weight: 700; }
-  .login-message.error { color: var(--red); }
-  .login-message.pending { color: var(--amber); }
-  .login-message.success { color: var(--green); }
-
   .subject-hero {
     margin-bottom: 16px;
     padding: 22px 20px;
@@ -593,29 +554,13 @@
       <span class="brand-badge">HK I</span>
     </div>
     <div class="topbar-actions">
-      <button class="btn-back hidden" id="btn-admin" onclick="location.href='admin.html'">Quản trị</button>
+      <button class="btn-back" id="btn-admin" onclick="location.href='admin.html'">Quản trị</button>
       <button class="btn-back hidden" id="btn-history-music" aria-pressed="false" onclick="toggleHistoryMusic()">Nhạc Sử: Tắt</button>
       <button class="btn-back hidden" id="btn-back" onclick="goBack()">← Quay lại</button>
     </div>
   </div>
 </header>
 <div id="history-music-player" class="history-music-player"></div>
-
-<div id="login-overlay" class="login-overlay">
-  <form id="login-form" class="login-card">
-    <h2>Nhập key truy cập</h2>
-    <p>Thiết bị đầu tiên vào ngay. Thiết bị khác cần Admin cấp phép.</p>
-    <div class="login-field">
-      <label for="login-key">Key được Admin cấp</label>
-      <input id="login-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-    </div>
-    <div class="login-actions">
-      <button type="submit" class="btn-act btn-primary">Vào web</button>
-      <button type="button" class="btn-act btn-light" onclick="location.reload()">Tải lại</button>
-    </div>
-    <div id="login-message" class="login-message"></div>
-  </form>
-</div>
 
 <main class="container">
   <!-- MÀN HÌNH CHỌN MÔN -->
@@ -1059,122 +1004,7 @@ function setScreen(name) {
 function goHome() {
   stopTimer();
   stopHistoryMusic();
-  const SUPABASE_URL = 'https://lxdmfxenzaugqbucakkp.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zhIjUReD_97UE-ECU67mKQ_jWOg1hTk';
-
-  function getDeviceId() {
-    let id = localStorage.getItem('study_device_id');
-    if (!id) {
-      id = (crypto.randomUUID ? crypto.randomUUID() : `device-${Date.now()}-${Math.random()}`);
-      localStorage.setItem('study_device_id', id);
-    }
-    return id;
-  }
-
-  async function callSupabaseRpc(functionName, body) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${functionName}`, {
-      method: 'POST',
-      headers: {
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(body)
-    });
-    const text = await response.text();
-    let data = null;
-    try { data = text ? JSON.parse(text) : null; } catch (error) { data = text; }
-    if (!response.ok) throw new Error(typeof data === 'object' && data.message ? data.message : 'Không thể kết nối máy chủ.');
-    return data;
-  }
-
-  async function applyHistoryOverrides(accessKey) {
-    const deviceId = getDeviceId();
-    const result = await callSupabaseRpc('get_answer_overrides_by_key', {
-      p_access_key: accessKey,
-      p_device_id: deviceId,
-      p_subject: 'history'
-    });
-    const rows = Array.isArray(result) ? result : (result ? [result] : []);
-    rows.forEach(row => {
-      if (!row || !row.question_id) return;
-      const mcqMatch = row.question_id.match(/^mcq:(.+)$/);
-      if (mcqMatch) {
-        const questionText = mcqMatch[1];
-        const found = MCQ_DATA.find(q => q.q === questionText);
-        if (found) {
-          if (/^[A-D]$/i.test(String(row.answer).trim())) {
-            found.ans = 'ABCD'.indexOf(row.answer.toUpperCase());
-          } else {
-            const ansIndex = found.opts.indexOf(row.answer);
-            if (ansIndex >= 0) found.ans = ansIndex;
-          }
-        }
-      }
-      const tfMatch = row.question_id.match(/^tf:(.+?)::(.+)$/);
-      if (tfMatch) {
-        const [intro, itemText] = [tfMatch[1], tfMatch[2]];
-        const found = TF_DATA.find(q => q.intro === intro);
-        if (found) {
-          const item = found.items.find(x => x.text === itemText);
-          if (item) item.ans = String(row.answer).trim().toLowerCase() !== 'sai' && String(row.answer).trim() !== 'false';
-        }
-      }
-    });
-  }
-
-  const loginForm = document.getElementById('login-form');
-  if (!loginForm.dataset.loginBound) {
-    loginForm.dataset.loginBound = 'true';
-    loginForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const accessKey = document.getElementById('login-key').value.trim();
-      const message = document.getElementById('login-message');
-      message.className = 'login-message';
-      message.textContent = 'Đang kiểm tra key...';
-
-      try {
-        const result = await callSupabaseRpc('login_with_access_key', {
-          p_access_key: accessKey,
-          p_device_id: getDeviceId()
-        });
-
-        if (result.status === 'pending') {
-          message.className = 'login-message pending';
-          message.textContent = 'Key đúng; đã có thiết bị khác dùng key này. Máy này đang chờ Admin cấp phép.';
-          return;
-        }
-        if (result.status === 'rejected') {
-          message.className = 'login-message error';
-          message.textContent = 'Key đúng nhưng Admin đã từ chối thiết bị này.';
-          return;
-        }
-        if (result.status !== 'ok') {
-          message.className = 'login-message error';
-          message.textContent = 'Key sai. Hãy kiểm tra lại key.';
-          return;
-        }
-
-        sessionStorage.setItem('study_auth', JSON.stringify({ accessKey, isAdmin: !!result.is_admin }));
-        document.getElementById('login-overlay').classList.add('hidden');
-        document.getElementById('btn-admin').classList.toggle('hidden', !result.is_admin);
-        message.className = 'login-message success';
-        message.textContent = result.key_used_before
-          ? 'Key đúng; thiết bị này đã được cấp phép.'
-          : 'Key đúng; đây là thiết bị đầu tiên.';
-        try {
-          await applyHistoryOverrides(accessKey);
-        } catch (error) {
-          window.alert(`Đã vào web, nhưng không tải được đáp án đã sửa: ${error.message}`);
-        }
-      } catch (error) {
-        message.className = 'login-message error';
-        message.textContent = error.message;
-      }
-    });
-  }
-
-  goHome();
+  setScreen('subjects');
 }
 
 function goBack() {
