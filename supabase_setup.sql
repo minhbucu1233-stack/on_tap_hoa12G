@@ -135,19 +135,19 @@ begin
     );
 
     if has_devices then
-      return jsonb_build_object('status', 'pending', 'is_admin', account.is_admin);
+      return jsonb_build_object('status', 'pending', 'is_admin', account.is_admin, 'key_used_before', true);
     end if;
-    return jsonb_build_object('status', 'ok', 'is_admin', account.is_admin);
+    return jsonb_build_object('status', 'ok', 'is_admin', account.is_admin, 'key_used_before', false);
   end if;
 
   if device.status = 'approved' then
-    return jsonb_build_object('status', 'ok', 'is_admin', account.is_admin);
+    return jsonb_build_object('status', 'ok', 'is_admin', account.is_admin, 'key_used_before', true);
   end if;
   if device.status = 'pending' then
-    return jsonb_build_object('status', 'pending', 'is_admin', account.is_admin);
+    return jsonb_build_object('status', 'pending', 'is_admin', account.is_admin, 'key_used_before', true);
   end if;
   if device.status = 'rejected' then
-    return jsonb_build_object('status', 'rejected');
+    return jsonb_build_object('status', 'rejected', 'key_used_before', true);
   end if;
 
   return jsonb_build_object('status', 'invalid');
@@ -180,7 +180,9 @@ begin
 end;
 $$;
 
-create or replace function admin_create_access_key(p_admin_username text, p_admin_password text, p_username text)
+drop function if exists admin_create_access_key(text, text, text);
+
+create or replace function admin_create_access_key(p_admin_username text, p_admin_password text, p_username text, p_access_key text)
 returns jsonb
 language plpgsql
 security definer
@@ -189,7 +191,9 @@ as $$
 declare
   admin app_accounts%rowtype;
   normalized_username text;
-  access_key text;
+  normalized_access_key text;
+  new_key_hash text;
+  previous_key_hash text;
 begin
   select * into admin
   from app_accounts
@@ -203,21 +207,41 @@ begin
     return jsonb_build_object('status', 'invalid_username');
   end if;
 
-  access_key := encode(gen_random_bytes(24), 'hex');
+  normalized_access_key := btrim(lower(p_access_key));
+  if coalesce(length(normalized_access_key), 0) < 4 then
+    return jsonb_build_object('status', 'invalid_key');
+  end if;
+
+  new_key_hash := encode(digest(normalized_access_key, 'sha256'), 'hex');
+
+  if exists (
+    select 1 from app_accounts
+    where access_key_hash = new_key_hash
+      and username <> normalized_username
+  ) then
+    return jsonb_build_object('status', 'key_in_use');
+  end if;
+
+  select access_key_hash into previous_key_hash
+  from app_accounts
+  where username = normalized_username
+  for update;
 
   insert into app_accounts(username, password_hash, is_admin, access_key_hash)
   values (
     normalized_username,
     crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf')),
     false,
-    encode(digest(access_key, 'sha256'), 'hex')
+    new_key_hash
   )
   on conflict (username) do update
     set access_key_hash = excluded.access_key_hash;
 
-  delete from app_devices where username = normalized_username;
+  if previous_key_hash is not null and previous_key_hash <> new_key_hash then
+    delete from app_devices where username = normalized_username;
+  end if;
 
-  return jsonb_build_object('status', 'ok', 'username', normalized_username, 'access_key', access_key);
+  return jsonb_build_object('status', 'ok', 'username', normalized_username, 'access_key', normalized_access_key);
 end;
 $$;
 
@@ -344,17 +368,19 @@ $$;
 
 revoke all on function setup_initial_admin(text, text) from public, anon, authenticated;
 revoke all on function login_with_access_key(text, text) from public;
-revoke all on function admin_create_access_key(text, text, text) from public;
+revoke all on function admin_create_access_key(text, text, text, text) from public;
 revoke all on function get_answer_overrides_by_key(text, text, text) from public;
 grant execute on function login_account(text, text, text) to anon, authenticated;
 grant execute on function login_with_access_key(text, text) to anon, authenticated;
 grant execute on function admin_create_account(text, text, text, text, boolean) to anon, authenticated;
-grant execute on function admin_create_access_key(text, text, text) to anon, authenticated;
+grant execute on function admin_create_access_key(text, text, text, text) to anon, authenticated;
 grant execute on function admin_list_pending_devices(text, text) to anon, authenticated;
 grant execute on function admin_set_device_status(text, text, text, text, text) to anon, authenticated;
 grant execute on function admin_set_answer_override(text, text, text, text, text, text) to anon, authenticated;
 grant execute on function get_answer_overrides(text, text, text, text) to anon, authenticated;
 grant execute on function get_answer_overrides_by_key(text, text, text) to anon, authenticated;
+
+notify pgrst, 'reload schema';
 
 -- After running this script, create the initial admin from the SQL Editor only.
 -- Replace YOUR_NEW_PASSWORD, then run this line separately:

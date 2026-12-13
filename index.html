@@ -1141,25 +1141,32 @@ function goHome() {
 
         if (result.status === 'pending') {
           message.className = 'login-message pending';
-          message.textContent = 'Key đúng nhưng thiết bị này cần Admin cấp phép.';
+          message.textContent = 'Key đúng; đã có thiết bị khác dùng key này. Máy này đang chờ Admin cấp phép.';
           return;
         }
         if (result.status === 'rejected') {
           message.className = 'login-message error';
-          message.textContent = 'Thiết bị này đã bị Admin từ chối.';
+          message.textContent = 'Key đúng nhưng Admin đã từ chối thiết bị này.';
           return;
         }
         if (result.status !== 'ok') {
           message.className = 'login-message error';
-          message.textContent = 'Key không đúng hoặc đã bị cấp lại.';
+          message.textContent = 'Key sai. Hãy kiểm tra lại key.';
           return;
         }
 
         sessionStorage.setItem('study_auth', JSON.stringify({ accessKey, isAdmin: !!result.is_admin }));
-        await applyHistoryOverrides(accessKey);
         document.getElementById('login-overlay').classList.add('hidden');
         document.getElementById('btn-admin').classList.toggle('hidden', !result.is_admin);
         message.className = 'login-message success';
+        message.textContent = result.key_used_before
+          ? 'Key đúng; thiết bị này đã được cấp phép.'
+          : 'Key đúng; đây là thiết bị đầu tiên.';
+        try {
+          await applyHistoryOverrides(accessKey);
+        } catch (error) {
+          window.alert(`Đã vào web, nhưng không tải được đáp án đã sửa: ${error.message}`);
+        }
       } catch (error) {
         message.className = 'login-message error';
         message.textContent = error.message;

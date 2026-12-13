@@ -51,6 +51,9 @@
       <h2>Cấp key truy cập</h2>
       <div class="grid">
         <label>Tên tài khoản<input id="new-username"></label>
+        <label>Key muốn cấp (người dùng sẽ nhập đúng key này)
+          <input id="new-access-key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ví dụ: thutp">
+        </label>
         <button class="primary" onclick="createAccessKey()">Tạo tài khoản và cấp key</button>
         <div id="account-message" class="message"></div>
         <div id="key-result" class="grid hidden">
@@ -149,10 +152,14 @@ async function createAccessKey() {
     const result = await rpc('admin_create_access_key', {
       p_admin_username: auth.username,
       p_admin_password: auth.password,
-      p_username: document.getElementById('new-username').value
+      p_username: document.getElementById('new-username').value,
+      p_access_key: document.getElementById('new-access-key').value
     });
     if (result.status !== 'ok') {
-      msg.textContent = result.status === 'invalid_username' ? 'Hãy nhập tên tài khoản.' : 'Không thể cấp key.';
+      if (result.status === 'invalid_username') msg.textContent = 'Hãy nhập tên tài khoản.';
+      else if (result.status === 'invalid_key') msg.textContent = 'Key cần có ít nhất 4 ký tự.';
+      else if (result.status === 'key_in_use') msg.textContent = 'Key này đang được cấp cho tài khoản khác.';
+      else msg.textContent = 'Không thể cấp key.';
       return;
     }
     document.getElementById('issued-key').value = result.access_key;
