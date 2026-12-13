@@ -603,18 +603,14 @@
 
 <div id="login-overlay" class="login-overlay">
   <form id="login-form" class="login-card">
-    <h2>Đăng nhập</h2>
-    <p>Tài khoản sẽ được khóa với thiết bị đăng nhập đầu tiên.</p>
+    <h2>Nhập key truy cập</h2>
+    <p>Thiết bị đầu tiên vào ngay. Thiết bị khác cần Admin cấp phép.</p>
     <div class="login-field">
-      <label for="login-username">Tên tài khoản</label>
-      <input id="login-username" autocomplete="username" required>
-    </div>
-    <div class="login-field">
-      <label for="login-password">Mật khẩu</label>
-      <input id="login-password" type="password" autocomplete="current-password" required>
+      <label for="login-key">Key được Admin cấp</label>
+      <input id="login-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
     </div>
     <div class="login-actions">
-      <button type="submit" class="btn-act btn-primary">Đăng nhập</button>
+      <button type="submit" class="btn-act btn-primary">Vào web</button>
       <button type="button" class="btn-act btn-light" onclick="location.reload()">Tải lại</button>
     </div>
     <div id="login-message" class="login-message"></div>
@@ -1092,11 +1088,10 @@ function goHome() {
     return data;
   }
 
-  async function applyHistoryOverrides(username, password) {
+  async function applyHistoryOverrides(accessKey) {
     const deviceId = getDeviceId();
-    const result = await callSupabaseRpc('get_answer_overrides', {
-      p_username: username,
-      p_password: password,
+    const result = await callSupabaseRpc('get_answer_overrides_by_key', {
+      p_access_key: accessKey,
       p_device_id: deviceId,
       p_subject: 'history'
     });
@@ -1133,32 +1128,35 @@ function goHome() {
     loginForm.dataset.loginBound = 'true';
     loginForm.addEventListener('submit', async event => {
       event.preventDefault();
-      const username = document.getElementById('login-username').value.trim();
-      const password = document.getElementById('login-password').value;
+      const accessKey = document.getElementById('login-key').value.trim();
       const message = document.getElementById('login-message');
       message.className = 'login-message';
-      message.textContent = 'Đang kiểm tra...';
+      message.textContent = 'Đang kiểm tra key...';
 
       try {
-        const result = await callSupabaseRpc('login_account', {
-          p_username: username,
-          p_password: password,
+        const result = await callSupabaseRpc('login_with_access_key', {
+          p_access_key: accessKey,
           p_device_id: getDeviceId()
         });
 
         if (result.status === 'pending') {
           message.className = 'login-message pending';
-          message.textContent = 'Thiết bị này đang chờ Admin duyệt.';
+          message.textContent = 'Key đúng nhưng thiết bị này cần Admin cấp phép.';
+          return;
+        }
+        if (result.status === 'rejected') {
+          message.className = 'login-message error';
+          message.textContent = 'Thiết bị này đã bị Admin từ chối.';
           return;
         }
         if (result.status !== 'ok') {
           message.className = 'login-message error';
-          message.textContent = 'Sai tài khoản hoặc mật khẩu.';
+          message.textContent = 'Key không đúng hoặc đã bị cấp lại.';
           return;
         }
 
-        sessionStorage.setItem('study_auth', JSON.stringify({ username, password, isAdmin: !!result.is_admin }));
-        await applyHistoryOverrides(username, password);
+        sessionStorage.setItem('study_auth', JSON.stringify({ accessKey, isAdmin: !!result.is_admin }));
+        await applyHistoryOverrides(accessKey);
         document.getElementById('login-overlay').classList.add('hidden');
         document.getElementById('btn-admin').classList.toggle('hidden', !result.is_admin);
         message.className = 'login-message success';

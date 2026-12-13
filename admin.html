@@ -48,13 +48,18 @@
 
   <div id="admin-content" class="hidden">
     <div class="card">
-      <h2>Tạo tài khoản hoặc đổi mật khẩu</h2>
+      <h2>Cấp key truy cập</h2>
       <div class="grid">
         <label>Tên tài khoản<input id="new-username"></label>
-        <label>Mật khẩu mới<input id="new-password" type="password"></label>
-        <label><input id="new-is-admin" type="checkbox"> Tài khoản quản trị</label>
-        <button class="primary" onclick="createAccount()">Lưu tài khoản</button>
+        <button class="primary" onclick="createAccessKey()">Tạo tài khoản và cấp key</button>
         <div id="account-message" class="message"></div>
+        <div id="key-result" class="grid hidden">
+          <label>Key mới — hãy gửi riêng cho người được cấp
+            <input id="issued-key" readonly>
+          </label>
+          <button class="light" onclick="copyAccessKey()">Sao chép key</button>
+        </div>
+        <div class="message">Cấp lại key sẽ làm key cũ mất hiệu lực. Thiết bị đầu tiên vào ngay; thiết bị khác cần Admin duyệt.</div>
       </div>
     </div>
 
@@ -136,19 +141,35 @@ async function loginAdmin() {
   }
 }
 
-async function createAccount() {
+async function createAccessKey() {
   if (!auth) return;
   const msg = document.getElementById('account-message');
+  document.getElementById('key-result').classList.add('hidden');
   try {
-    const result = await rpc('admin_create_account', {
+    const result = await rpc('admin_create_access_key', {
       p_admin_username: auth.username,
       p_admin_password: auth.password,
-      p_username: document.getElementById('new-username').value,
-      p_password: document.getElementById('new-password').value,
-      p_is_admin: document.getElementById('new-is-admin').checked
+      p_username: document.getElementById('new-username').value
     });
-    msg.textContent = result.status === 'ok' ? 'Đã lưu tài khoản.' : 'Không thể lưu tài khoản.';
+    if (result.status !== 'ok') {
+      msg.textContent = result.status === 'invalid_username' ? 'Hãy nhập tên tài khoản.' : 'Không thể cấp key.';
+      return;
+    }
+    document.getElementById('issued-key').value = result.access_key;
+    document.getElementById('key-result').classList.remove('hidden');
+    msg.textContent = `Đã cấp key cho tài khoản ${result.username}.`;
   } catch (error) { msg.textContent = error.message; }
+}
+
+async function copyAccessKey() {
+  const keyInput = document.getElementById('issued-key');
+  try {
+    await navigator.clipboard.writeText(keyInput.value);
+    document.getElementById('account-message').textContent = 'Đã sao chép key.';
+  } catch (error) {
+    keyInput.select();
+    document.getElementById('account-message').textContent = 'Hãy nhấn giữ key để sao chép.';
+  }
 }
 
 async function loadPending() {

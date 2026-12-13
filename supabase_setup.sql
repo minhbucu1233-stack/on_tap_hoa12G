@@ -1,4 +1,4 @@
--- Run once in Supabase: SQL Editor -> New query -> Run
+-- Run in Supabase SQL Editor. Safe to rerun to apply updates; existing data is preserved.
 create extension if not exists pgcrypto;
 
 create table if not exists app_accounts (
@@ -7,6 +7,10 @@ create table if not exists app_accounts (
   is_admin boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+alter table app_accounts add column if not exists access_key_hash text;
+create unique index if not exists app_accounts_access_key_hash_idx
+  on app_accounts(access_key_hash) where access_key_hash is not null;
 
 create table if not exists app_devices (
   username text not null references app_accounts(username) on delete cascade,
@@ -89,6 +93,67 @@ begin
 end;
 $$;
 
+create or replace function login_with_access_key(p_access_key text, p_device_id text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  account app_accounts%rowtype;
+  device app_devices%rowtype;
+  has_devices boolean;
+begin
+  if coalesce(btrim(p_access_key), '') = '' or coalesce(btrim(p_device_id), '') = '' then
+    return jsonb_build_object('status', 'invalid');
+  end if;
+
+  select * into account
+  from app_accounts
+  where access_key_hash = encode(digest(btrim(p_access_key), 'sha256'), 'hex')
+  for update;
+
+  if account.username is null then
+    return jsonb_build_object('status', 'invalid');
+  end if;
+
+  select * into device
+  from app_devices
+  where username = account.username and device_id = p_device_id;
+
+  if device.username is null then
+    select exists (
+      select 1 from app_devices where username = account.username
+    ) into has_devices;
+
+    insert into app_devices(username, device_id, status, approved_at)
+    values (
+      account.username,
+      p_device_id,
+      case when has_devices then 'pending' else 'approved' end,
+      case when has_devices then null else now() end
+    );
+
+    if has_devices then
+      return jsonb_build_object('status', 'pending', 'is_admin', account.is_admin);
+    end if;
+    return jsonb_build_object('status', 'ok', 'is_admin', account.is_admin);
+  end if;
+
+  if device.status = 'approved' then
+    return jsonb_build_object('status', 'ok', 'is_admin', account.is_admin);
+  end if;
+  if device.status = 'pending' then
+    return jsonb_build_object('status', 'pending', 'is_admin', account.is_admin);
+  end if;
+  if device.status = 'rejected' then
+    return jsonb_build_object('status', 'rejected');
+  end if;
+
+  return jsonb_build_object('status', 'invalid');
+end;
+$$;
+
 create or replace function admin_create_account(p_admin_username text, p_admin_password text, p_username text, p_password text, p_is_admin boolean default false)
 returns jsonb
 language plpgsql
@@ -112,6 +177,47 @@ begin
         is_admin = excluded.is_admin;
 
   return jsonb_build_object('status', 'ok');
+end;
+$$;
+
+create or replace function admin_create_access_key(p_admin_username text, p_admin_password text, p_username text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  admin app_accounts%rowtype;
+  normalized_username text;
+  access_key text;
+begin
+  select * into admin
+  from app_accounts
+  where username = btrim(lower(p_admin_username));
+  if admin.username is null or not admin.is_admin or admin.password_hash <> crypt(p_admin_password, admin.password_hash) then
+    return jsonb_build_object('status', 'invalid_admin');
+  end if;
+
+  normalized_username := btrim(lower(p_username));
+  if coalesce(normalized_username, '') = '' then
+    return jsonb_build_object('status', 'invalid_username');
+  end if;
+
+  access_key := encode(gen_random_bytes(24), 'hex');
+
+  insert into app_accounts(username, password_hash, is_admin, access_key_hash)
+  values (
+    normalized_username,
+    crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf')),
+    false,
+    encode(digest(access_key, 'sha256'), 'hex')
+  )
+  on conflict (username) do update
+    set access_key_hash = excluded.access_key_hash;
+
+  delete from app_devices where username = normalized_username;
+
+  return jsonb_build_object('status', 'ok', 'username', normalized_username, 'access_key', access_key);
 end;
 $$;
 
@@ -215,13 +321,40 @@ begin
 end;
 $$;
 
+create or replace function get_answer_overrides_by_key(p_access_key text, p_device_id text, p_subject text default null)
+returns table(subject text, question_id text, answer text, explanation text)
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  login_result jsonb;
+begin
+  login_result := login_with_access_key(p_access_key, p_device_id);
+  if login_result->>'status' <> 'ok' then
+    return;
+  end if;
+
+  return query
+  select o.subject, o.question_id, o.answer, o.explanation
+  from app_answer_overrides o
+  where (p_subject is null or o.subject = btrim(lower(p_subject)));
+end;
+$$;
+
 revoke all on function setup_initial_admin(text, text) from public, anon, authenticated;
+revoke all on function login_with_access_key(text, text) from public;
+revoke all on function admin_create_access_key(text, text, text) from public;
+revoke all on function get_answer_overrides_by_key(text, text, text) from public;
 grant execute on function login_account(text, text, text) to anon, authenticated;
+grant execute on function login_with_access_key(text, text) to anon, authenticated;
 grant execute on function admin_create_account(text, text, text, text, boolean) to anon, authenticated;
+grant execute on function admin_create_access_key(text, text, text) to anon, authenticated;
 grant execute on function admin_list_pending_devices(text, text) to anon, authenticated;
 grant execute on function admin_set_device_status(text, text, text, text, text) to anon, authenticated;
 grant execute on function admin_set_answer_override(text, text, text, text, text, text) to anon, authenticated;
 grant execute on function get_answer_overrides(text, text, text, text) to anon, authenticated;
+grant execute on function get_answer_overrides_by_key(text, text, text) to anon, authenticated;
 
 -- After running this script, create the initial admin from the SQL Editor only.
 -- Replace YOUR_NEW_PASSWORD, then run this line separately:
