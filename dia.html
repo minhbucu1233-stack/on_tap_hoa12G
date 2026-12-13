@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ôn Địa Lí 12</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-sub: #f1f3f9;
+    --border: #e4e7f0;
+    --text: #181c2e;
+    --text-2: #5a627a;
+    --primary: #4f46e5;
+    --primary-soft: #eef2ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --green-border: #6ee7b7;
+    --red: #e11d48;
+    --red-soft: #fff1f2;
+    --red-border: #fda4af;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --shadow-sm: 0 2px 8px rgba(24, 28, 46, 0.04);
+    --shadow-md: 0 8px 24px rgba(24, 28, 46, 0.07);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+    padding-bottom: 82px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(246, 247, 251, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .btn-back {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-back:active { transform: scale(0.97); }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+
+  /* MÀN HÌNH 1: 4 Ô CHÍNH DỊU MẮT */
+  .home-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .mode-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .mode-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+  }
+  .mode-tile:active { transform: scale(0.985); }
+
+  .tile-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+  }
+  .ic-1 { background: #eef2ff; color: #4f46e5; }
+  .ic-2 { background: #ecfdf5; color: #059669; }
+  .ic-3 { background: #f0f9ff; color: #0284c7; }
+  .ic-4 { background: #fffbeb; color: #d97706; }
+
+  .tile-info { flex: 1; }
+  .tile-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .tile-sub {
+    font-size: 0.86rem;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+  .tile-arrow {
+    color: #94a3b8;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  /* MÀN HÌNH 2: CHỌN CHỦ ĐỀ */
+  .page-head {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lesson-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .lesson-row:hover { border-color: var(--primary); }
+  .lesson-row:active { transform: scale(0.99); }
+  .lesson-code {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 2px;
+  }
+  .lesson-code.tf { color: var(--green); }
+  .lesson-name {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .lesson-count {
+    background: var(--surface-sub);
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* MÀN HÌNH 3: CÂU HỎI */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .q-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--surface-sub);
+    color: var(--text-2);
+  }
+  .q-badge.ext {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .q-status {
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .q-status.ok { color: var(--green); }
+  .q-status.err { color: var(--red); }
+
+  .q-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 15px;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    background: var(--surface-sub);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    font-size: 0.96rem;
+    color: var(--text);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .opt-item:hover:not(.locked) {
+    background: #e9ecf6;
+  }
+  .opt-item.locked {
+    cursor: default;
+  }
+  .opt-item.is-correct {
+    background: var(--green-soft) !important;
+    border-color: var(--green-border) !important;
+    color: #064e3b;
+    font-weight: 600;
+  }
+  .opt-item.is-wrong {
+    background: var(--red-soft) !important;
+    border-color: var(--red-border) !important;
+    color: #881337;
+  }
+  .opt-item.dimmed {
+    opacity: 0.55;
+  }
+  .opt-item.exam-picked {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-item.is-correct .opt-key {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .opt-item.is-wrong .opt-key {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .opt-item.exam-picked .opt-key {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Bảng / Tư liệu */
+  .doc-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--green);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    color: #334155;
+    margin-bottom: 16px;
+    overflow-x: auto;
+  }
+  .doc-box table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  .doc-box th, .doc-box td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: center;
+  }
+  .doc-box th {
+    background: var(--surface-sub);
+    font-weight: 700;
+  }
+
+  .tf-item {
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tf-item:first-child { border-top: none; padding-top: 0; }
+  .tf-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .tf-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tf-btn {
+    padding: 7px 20px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .tf-btn:hover:not(.locked) { background: var(--surface-sub); }
+  .tf-btn.locked { cursor: default; }
+
+  .tf-btn.exam-sel-t { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .tf-btn.exam-sel-f { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+  .tf-btn.res-ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .tf-btn.res-err { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .tf-msg {
+    font-size: 0.83rem;
+    font-weight: 700;
+    margin-left: auto;
+  }
+  .tf-msg.ok { color: var(--green); }
+  .tf-msg.err { color: var(--red); }
+
+  /* Trả lời ngắn */
+  .short-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .short-input {
+    flex: 1;
+    min-width: 170px;
+    max-width: 260px;
+    padding: 10px 13px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .short-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .short-input.res-ok {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #064e3b;
+  }
+  .short-input.res-err {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #881337;
+  }
+  .btn-check-short {
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .btn-check-short:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .exp-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-sub);
+    font-size: 0.85rem;
+    color: var(--text-2);
+  }
+
+  .part-divider {
+    margin: 22px 0 12px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .part-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .score-box {
+    background: var(--surface);
+    border: 2px solid var(--green-border);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .score-big {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .score-sub {
+    font-size: 0.88rem;
+    color: var(--text-2);
+    margin-top: 4px;
+  }
+
+  /* Thanh công cụ dưới cùng gọn nhẹ */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 8px 16px;
+    z-index: 40;
+  }
+  .bottom-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .bar-btns { display: flex; gap: 8px; }
+  .btn-act {
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-light {
+    background: var(--surface-sub);
+    color: var(--text);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-act:active { transform: scale(0.97); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="goHome()">
+      <span>Địa Lí 12</span>
+      <span class="brand-badge">Ôn Tập</span>
+    </div>
+    <button class="btn-back hidden" id="btn-back" onclick="goBack()">← Quay lại</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- MÀN HÌNH 1: 4 Ô CHÍNH -->
+  <div id="view-home" class="home-stack">
+    <div class="mode-tile" onclick="openTopics('mcq')">
+      <div class="tile-icon ic-1">ABCD</div>
+      <div class="tile-info">
+        <div class="tile-title">Trắc nghiệm nhiều lựa chọn</div>
+        <div class="tile-sub">60 câu • Chọn theo chủ đề, bấm 1 lần chốt đáp án và hiện ngay.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" onclick="openTopics('tf')">
+      <div class="tile-icon ic-2">Đ / S</div>
+      <div class="tile-info">
+        <div class="tile-title">Trắc nghiệm Đúng / Sai</div>
+        <div class="tile-sub">8 câu (32 ý) • Chọn Đúng hoặc Sai cho từng nhận định a, b, c, d.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" onclick="startShortPractice()">
+      <div class="tile-icon ic-3">TLN</div>
+      <div class="tile-info">
+        <div class="tile-title">Trả lời ngắn</div>
+        <div class="tile-sub">12 câu tính toán số liệu • Nhập kết quả theo đúng đơn vị &amp; làm tròn.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" onclick="startExam28()">
+      <div class="tile-icon ic-4">28C</div>
+      <div class="tile-info">
+        <div class="tile-title">Mục 4 • Đề 20 trắc nghiệm + 2 đúng/sai + 6 trả lời ngắn</div>
+        <div class="tile-sub">Tổng 28 câu rút từ đề cương • Nộp bài chấm điểm hoặc bấm Đổi đề.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: CHỌN CHỦ ĐỀ -->
+  <div id="view-lessons" class="hidden">
+    <div class="page-head" id="lesson-head">Chọn chủ đề</div>
+    <div class="lesson-list" id="lesson-list"></div>
+  </div>
+
+  <!-- MÀN HÌNH 3: LÀM BÀI -->
+  <div id="view-quiz" class="hidden">
+    <div class="page-head" id="quiz-head">Bài làm</div>
+    <div id="score-area" class="hidden"></div>
+    <div id="quiz-container"></div>
+  </div>
+</main>
+
+<!-- THANH DƯỚI GỌN NHẸ -->
+<div class="bottom-bar hidden" id="bottom-bar">
+  <div class="bottom-inner">
+    <div class="stat-pill">
+      <span id="progress-text">Đã làm: 0/0</span>
+    </div>
+    <div class="bar-btns">
+      <button class="btn-act btn-light" onclick="resetCurrent()">Làm lại / Đổi đề</button>
+      <button class="btn-act btn-primary" id="btn-submit" onclick="submitQuiz()">Chấm điểm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOPICS = [
+  { id: 'all', code: 'Tổng hợp', name: 'Tất cả 60 câu trắc nghiệm' },
+  { id: 't1', code: 'Chủ đề 1', name: 'Địa lí tự nhiên' },
+  { id: 't2', code: 'Chủ đề 2', name: 'Dân số, lao động và việc làm' },
+  { id: 't3', code: 'Chủ đề 3', name: 'Đô thị hoá' },
+  { id: 't4', code: 'Chủ đề 4', name: 'Chuyển dịch cơ cấu kinh tế' },
+  { id: 't5', code: 'Chủ đề 5', name: 'Nông, lâm, thủy sản' }
+];
+
+const MCQ_DATA = [
+  { id: 1, topic: 't1', q: 'Phát biểu nào sau đây đúng về vị trí địa lí của nước ta?', opts: ['Thuộc bán đảo Đông Dương.', 'Trong vùng ôn đới.', 'Phía đông của Biển Đông.', 'Trong vùng ít thiên tai.'], ans: 0, exp: 'Việt Nam nằm ở rìa đông bán đảo Đông Dương, thuộc vùng nội chí tuyến.' },
+  { id: 2, topic: 't1', q: 'Việt Nam gắn liền với lục địa và đại dương nào sau đây?', opts: ['Á-Âu và Bắc Băng Dương.', 'Á- Âu và Đại Tây Dương.', 'Á-Âu và Ấn Độ Dương.', 'Á-Âu và Thái Bình Dương.'], ans: 3, exp: 'Nước ta gắn liền với lục địa Á - Âu và Thái Bình Dương.' },
+  { id: 3, topic: 't1', q: 'Vùng biển của nước ta không tiếp giáp với vùng biển của quốc gia nào sau đây?', opts: ['Trung Quốc.', 'Cam-pu-chia.', 'Thái Lan.', 'Mi-an-ma.'], ans: 3, exp: 'Mi-an-ma không tiếp giáp vùng biển với Việt Nam.' },
+  { id: 4, topic: 't1', q: 'Tính chất nhiệt đới của khí hậu nước ta được quy định bởi', opts: ['vị trí trong vùng nội chí tuyến.', 'địa hình nước ta thấp dần ra biển.', 'hoạt động của gió phơn Tây Nam.', 'địa hình nước ta nhiều đồi núi.'], ans: 0, exp: 'Vị trí nội chí tuyến quy định góc nhập xạ lớn và lượng bức xạ dồi dào.' },
+  { id: 5, topic: 't1', q: 'Gió mùa đông bắc xuất phát từ', opts: ['biển Đông.', 'Ấn Độ Dương.', 'áp cao Xi-bia.', 'vùng núi cao.'], ans: 2, exp: 'Gió mùa đông bắc xuất phát từ áp cao Xi-bia.' },
+  { id: 6, topic: 't1', q: 'Nguyên nhân chủ yếu nào sau đây làm cho sông ngòi nước ta có hàm lượng phù sa lớn?', opts: ['Mạng lưới sông ngòi dày đặc.', 'Chế độ nước thay đổi theo mùa.', 'Tổng lượng dòng chảy lớn.', 'Xâm thực mạnh ở miền núi.'], ans: 3, exp: 'Xâm thực mạnh ở miền núi kết hợp lượng mưa lớn tạo lượng phù sa cao.' },
+  { id: 7, topic: 't1', q: 'Cảnh quan thiên nhiên tiêu biểu cho vùng lãnh thổ phía Bắc là đới rừng', opts: ['nhiệt đới gió mùa.', 'xa van và cây bụi.', 'cận nhiệt đới.', 'ôn đới gió mùa.'], ans: 0, exp: 'Cảnh quan thiên nhiên tiêu biểu của nước ta là đới rừng nhiệt đới gió mùa.' },
+  { id: 8, topic: 't1', q: 'Cảnh quan thiên nhiên tiêu biểu cho vùng lãnh thổ phía Nam là', opts: ['rừng nhiệt đới ẩm gió mùa.', 'rừng cận xích đạo gió mùa.', 'rừng cận nhiệt đới khô.', 'rừng xích đạo gió mùa.'], ans: 1, exp: 'Phía Nam mang sắc thái cận xích đạo gió mùa rõ rệt.' },
+  { id: 9, topic: 't1', q: 'Biểu hiện của sự suy thoái tài nguyên đất ở khu vực đồi núi là', opts: ['nhiễm mặn', 'nhiễm phèn.', 'glây hóa.', 'xói mòn.'], ans: 3, exp: 'Ở đồi núi có độ dốc, suy thoái đất biểu hiện rõ ở xói mòn, rửa trôi.' },
+  { id: 10, topic: 't1', q: 'Nguyên nhân về mặt tự nhiên làm suy giảm tài nguyên sinh vật ở nước ta là', opts: ['phát triển nông nghiệp', 'biến đổi khí hậu.', 'chiến tranh tàn phá.', 'săn bắt động vật.'], ans: 1, exp: 'Biến đổi khí hậu là nguyên nhân tự nhiên gây suy giảm tài nguyên sinh vật.' },
+
+  { id: 11, topic: 't2', q: 'Dân số nước ta phân bố không đều đã ảnh hưởng đến vấn đề chủ yếu nào sau đây?', opts: ['Việc phát triển giáo dục, y tế.', 'Vấn đề giải quyết việc làm.', 'Khai thác tài nguyên và sử dụng nguồn lao động.', 'Nâng cao chất lượng cuộc sống của nhân dân.'], ans: 2, exp: 'Phân bố dân cư không đều tác động trực tiếp đến khai thác tài nguyên và sử dụng lao động.' },
+  { id: 12, topic: 't2', q: 'Vùng nào sau đây có mật độ dân số cao nhất nước ta?', opts: ['Đồng bằng sông Hồng.', 'Đồng bằng sông Cửu Long.', 'Nam Trung Bộ.', 'Đông Nam Bộ.'], ans: 0, exp: 'Đồng bằng sông Hồng là vùng có mật độ dân số cao nhất nước ta.' },
+  { id: 13, topic: 't2', q: 'Dân số Việt Nam đứng thứ ba Đông Nam Á sau các quốc gia nào sau đây?', opts: ['In-đô-nê-xi-a và Phi-lip-pin.', 'In-đô-nê-xi-a và Ma-lai-xi-a.', 'In-đô-nê-xi-a và Thái Lan.', 'In-đô-nê-xi-a và Mi-an-ma.'], ans: 0, exp: 'Dân số Việt Nam đứng thứ 3 Đông Nam Á sau In-đô-nê-xi-a và Phi-lip-pin.' },
+  { id: 14, topic: 't2', q: 'Chiến lược phát triển dân số hợp lí của nước ta không có nội dung nào sau đây?', opts: ['Duy trì vững chắc mức sinh thay thế mỗi năm.', 'Đẩy mạnh phát triển nông nghiệp ở nông thôn.', 'Bảo vệ và phát triển dân số các dân tộc thiểu số.', 'Phát huy tối đa những lợi thế cơ cấu dân số vàng.'], ans: 1, exp: 'Phát triển nông nghiệp không phải nội dung của chiến lược dân số.' },
+  { id: 15, topic: 't2', q: 'Đồng bằng nước ta tập trung dân cư đông đúc là do', opts: ['địa hình bằng phẳng, chủ yếu là trồng lúa.', 'Nhiều dân tộc sinh sống, diện tích rộng', 'chủ yếu trồng lúa, nhiều dân tộc sinh sống.', 'diện tích đất rộng, có nhiều khoáng sản.'], ans: 0, exp: 'Địa hình bằng phẳng, đất đai thuận lợi và nghề trồng lúa nước lâu đời.' },
+  { id: 16, topic: 't2', q: 'Xu hướng già hóa của dân số nước ta không có biểu hiện nào sau đây?', opts: ['Tỉ lệ người trên 65 tăng.', 'Tuổi thọ trung bình tăng.', 'Tỉ lệ người từ 0-14 tăng.', 'Tỉ suất gia tăng dân số giảm.'], ans: 2, exp: 'Già hóa dân số đi kèm tỉ lệ nhóm 0-14 giảm, không tăng.' },
+  { id: 17, topic: 't2', q: 'Để khai thác tối đa lợi thế từ “cơ cấu dân số vàng hiện nay, giải pháp nào sau đây cần được nước ta ưu tiên thực hiện?', opts: ['Nâng cao trình độ chuyên môn và tạo thêm việc làm.', 'Giảm nhanh hơn nữa tỉ lệ tăng dân số tự nhiên.', 'Đẩy mạnh hoạt động đưa người lao động đi xuất khẩu.', 'Đầu tư hiện đại hóa hạ tầng y tế cho người cao tuổi.'], ans: 0, exp: 'Nâng cao trình độ chuyên môn và tạo việc làm giúp phát huy cơ cấu dân số vàng.' },
+  { id: 18, topic: 't2', q: 'Việc nước ta chính thức bước vào thời kì “già hóa dân số” hiện nay gây ra sức ép lớn nhất đối với vấn đề nào sau đây?', opts: ['Hệ thống an sinh xã hội và dịch vụ chăm sóc y tế.', 'Chỉ tiêu phổ cập giáo dục mầm non và phổ thông.', 'Tốc độ đô thị hóa tại khu vực trung du và miền núi.', 'Việc triển khai chính sách kế hoạch hóa gia đình.'], ans: 0, exp: 'Tạo sức ép lớn lên an sinh xã hội và chăm sóc y tế.' },
+  {
+    id: 19, topic: 't2',
+    q: 'Cho bảng số liệu: Số dân và tỉ lệ tăng dân số của nước ta, giai đoạn 2018 - 2024 (Nguồn: Cục Thống kê Việt Nam, 2025). Theo bảng số liệu, để thể hiện quy mô dân số và tỉ lệ tăng dân số của nước ta giai đoạn 2018 - 2024, các dạng biểu đồ nào sau đây là thích hợp?',
+    table: {
+      headers: ['Năm', '2018', '2019', '2020', '2024'],
+      rows: [
+        ['Tổng số dân (Nghìn người)', '95385,2', '96484,0', '97582,7', '101343,8'],
+        ['Tỉ lệ tăng dân số (%)', '1,17', '1,15', '1,14', '1,03']
+      ]
+    },
+    opts: ['Đường, cột, kết hợp.', 'Miền, cột, kết hợp.', 'Đường, tròn, kết hợp.', 'Cột, tròn, kết hợp.'],
+    ans: 0,
+    exp: 'Hai đại lượng khác đơn vị qua nhiều năm dùng biểu đồ kết hợp cột và đường.'
+  },
+  { id: 20, topic: 't2', q: 'Đặc điểm nào sau đây không phải ưu điểm của nguồn lao động nước ta?', opts: ['Tiếp thu nhanh khoa học và công nghệ.', 'Số lượng đông, tăng nhanh.', 'Cần cù, có nhiều kinh nghiệm trong sản xuất.', 'Lao động có trình độ cao còn ít.'], ans: 0, exp: 'Tiếp thu nhanh khoa học và công nghệ hiện đại chưa phải ưu điểm chung của đa số lao động.' },
+  { id: 21, topic: 't2', q: 'Đặc điểm nào sau đây không đúng với nguồn lao động nước ta?', opts: ['Dồi dào, tăng nhanh.', 'Trình độ cao chiếm ưu thế.', 'Phân bố không đều.', 'Thiếu tác phong công nghiệp.'], ans: 1, exp: 'Lao động có trình độ cao ở nước ta chưa chiếm ưu thế.' },
+  { id: 22, topic: 't2', q: 'Người lao động nước ta có nhiều kinh nghiệm sản xuất nhất trong lĩnh vực', opts: ['công nghiệp.', 'thương mại.', 'du lịch.', 'nông nghiệp.'], ans: 3, exp: 'Nông nghiệp là lĩnh vực người lao động có nhiều kinh nghiệm nhất.' },
+  { id: 23, topic: 't2', q: 'Hạn chế lớn nhất của nguồn lao động nước ta về mặt trình độ hiện nay là', opts: ['số lượng lao động ít.', 'thiếu lao động kĩ thuật.', 'không có kinh nghiệm.', 'lao động trẻ quá đông.'], ans: 1, exp: 'Thiếu lao động kĩ thuật, tỉ lệ lao động qua đào tạo có bằng cấp còn hạn chế.' },
+  { id: 24, topic: 't2', q: 'Nguyên nhân nào sau đây là chủ yếu làm cho thu nhập bình quân của lao động nước ta thuộc loại thấp so với thế giới?', opts: ['Năng suất lao động chưa cao.', 'Tỉ lệ lao động nông nghiệp còn lớn.', 'Hệ thống cơ sở hạ tầng lạc hậu.', 'Lao động thiếu tác phong công nghiệp.'], ans: 0, exp: 'Năng suất lao động chưa cao là nguyên nhân chủ yếu.' },
+  { id: 25, topic: 't2', q: 'Xu hướng chuyển dịch lao động từ khu vực Nhà nước sang khu vực có vốn đầu tư nước ngoài chủ yếu do', opts: ['tác động của chính sách mở cửa và hội nhập kinh tế sâu rộng.', 'các doanh nghiệp nhà nước không còn giữ vai trò chủ đạo.', 'lao động nước ta đều đã đạt trình độ chuyên môn rất cao.', 'khu vực kinh tế ngoài Nhà nước đang có dấu hiệu bị thu hẹp.'], ans: 0, exp: 'Chính sách mở cửa, hội nhập và thu hút FDI mở rộng khu vực có vốn đầu tư nước ngoài.' },
+
+  { id: 26, topic: 't3', q: 'Phát biểu nào sau đây không đúng với dân số nông thôn và dân số thành thị nước ta?', opts: ['Cả số dân thành thị và nông thôn đều tăng.', 'Số dân thành thị nhiều hơn nông thôn.', 'Số dân thành thị tăng nhanh hơn nông thôn.', 'Số dân nông thôn nhiều hơn thành thị.'], ans: 1, exp: 'Số dân nông thôn vẫn nhiều hơn số dân thành thị.' },
+  { id: 27, topic: 't3', q: 'Đô thị nào sau đây được hình thành sớm nhất ở nước ta?', opts: ['Cổ Loa.', 'Thăng Long.', 'Phú Xuân.', 'Hội An.'], ans: 0, exp: 'Cổ Loa hình thành sớm nhất.' },
+  { id: 28, topic: 't3', q: 'Quá trình đô thị hóa ở nước ta giai đoạn 1945 - 1975 có đặc điểm nào sau đây?', opts: ['Số lượng đô thị tăng nhanh.', 'Số lượng đô thị tăng chậm.', 'Tỉ lệ dân thành thị tăng nhanh.', 'Đô thị hóa với tốc độ nhanh.'], ans: 1, exp: 'Giai đoạn 1945 - 1975 số lượng đô thị tăng chậm.' },
+  { id: 29, topic: 't3', q: 'Tính đến năm 2026, nước ta có bao nhiêu thành phố?', opts: ['6.', '7.', '8.', '9.'], ans: 3, exp: 'Theo dữ liệu đề cương năm 2026, đáp án là 9.' },
+  { id: 30, topic: 't3', q: 'Vùng kinh tế - xã hội nào sau đây hiện nay có mức độ đô thị hóa thuộc loại cao nhất nước ta?', opts: ['Đồng bằng sông Hồng.', 'Bắc Trung Bộ.', 'Đông Nam Bộ.', 'Nam Trung Bộ.'], ans: 2, exp: 'Đông Nam Bộ có mức độ đô thị hóa cao nhất cả nước.' },
+  { id: 31, topic: 't3', q: 'Để giảm thiểu ảnh hưởng tiêu cực của đô thị hóa, nước ta cần', opts: ['giảm bớt tốc độ đô thị hóa.', 'hạn chế di dân ra thành thị.', 'mở rộng lối sống nông thôn.', 'gắn liền với công nghiệp hóa.'], ans: 3, exp: 'Đô thị hóa gắn với công nghiệp hóa và quy hoạch đồng bộ.' },
+  { id: 32, topic: 't3', q: 'Tình trạng ô nhiễm môi trường và ùn tắc giao thông tại các đô thị lớn của nước ta chủ yếu do nguyên nhân', opts: ['đô thị hoá tự phát và thiếu quy hoạch đồng bộ.', 'quy mô dân số đô thị đang giảm đi nhanh chóng.', 'các ngành dịch vụ đang chiếm tỉ trọng quá thấp.', 'việc ứng dụng công nghệ số còn nhiều hạn chế.'], ans: 0, exp: 'Đô thị hóa nhanh, thiếu quy hoạch đồng bộ gây ùn tắc và ô nhiễm.' },
+  {
+    id: 33, topic: 't3',
+    q: 'Cho biểu đồ: Cơ cấu dân số phân theo thành thị và nông thôn nước ta, giai đoạn 2016 - 2024 (Nguồn: Cục Thống kê Việt Nam, năm 2024). Nhận xét nào sau đây đúng với biểu đồ trên?',
+    table: {
+      headers: ['Năm', '2016', '2018', '2020', '2024'],
+      rows: [
+        ['Thành thị (%)', '33,7', '34,2', '36,8', '38,5'],
+        ['Nông thôn (%)', '66,3', '65,8', '63,2', '61,5']
+      ]
+    },
+    opts: ['Tỉ trọng dân thành thị tăng không liên tục.', 'Tỉ trọng dân nông thôn giảm liên tục.', 'Năm 2024 so với năm 2016, tỉ trọng dân nông thôn tăng 4,8%.', 'Năm 2024 so với năm 2016, tỉ trọng dân thành thị giảm 4,8%.'],
+    ans: 1,
+    exp: 'Tỉ trọng dân nông thôn giảm liên tục từ 66,3% xuống 61,5%.'
+  },
+  { id: 34, topic: 't3', q: 'Giải pháp chủ yếu để nâng cao chất lượng đô thị hoá gắn với phát triển bền vững ở nước ta hiện nay là', opts: ['quy hoạch đô thị đồng bộ gắn với công nghiệp hóa, hiện đại hóa.', 'mở rộng tối đa quy mô dân số tại các siêu đô thị ở vùng ven biển.', 'khuyến khích việc di dân tự phát từ nông thôn vào các thành phố.', 'tập trung phát triển các loại hình kinh tế tự cấp ở vùng ngoại ô.'], ans: 0, exp: 'Quy hoạch đồng bộ gắn với công nghiệp hóa, hiện đại hóa.' },
+  { id: 35, topic: 't3', q: 'Dân cư nông thôn ra các thành phố sinh sống ngày càng đông ảnh hưởng đến vấn đề kinh tế - xã hội nào ở nước ta?', opts: ['trình độ dân trí của người đô thị, hệ thống đường giao thông.', 'hệ thống giao thông, điện, nước và công trình phúc lợi xã hội.', 'trình độ dân trí, công trình phúc lợi xã hội cho người cao tuổi.', 'trình độ chuyên môn kĩ thuật, hệ thống giao thông, điện, nước.'], ans: 1, exp: 'Tác động đến giao thông, điện, nước và phúc lợi xã hội.' },
+
+  { id: 36, topic: 't4', q: 'Trong cơ cấu ngành kinh tế nước ta hiện nay, nhóm ngành nào sau đây có tỉ trọng đang giảm dần rõ rệt nhất?', opts: ['Công nghiệp và xây dựng.', 'Nông nghiệp, lâm nghiệp và thủy sản.', 'Khu vực các ngành dịch vụ.', 'Thuế sản phẩm trừ trợ cấp sản phẩm.'], ans: 1, exp: 'Nông nghiệp, lâm nghiệp và thủy sản có tỉ trọng giảm dần rõ rệt.' },
+  { id: 37, topic: 't4', q: 'Xu hướng chuyển dịch cơ cấu trong nội bộ ngành công nghiệp ở nước ta hiện nay là', opts: ['tăng tỉ trọng khai thác mỏ.', 'giảm tỉ trọng công nghiệp xanh.', 'tăng tỉ trọng ngành chế biến.', 'hạn chế ứng dụng công nghệ cao.'], ans: 2, exp: 'Tăng tỉ trọng nhóm ngành chế biến.' },
+  { id: 38, topic: 't4', q: 'Các loại hình dịch vụ mới đang phát triển mạnh mẽ dựa trên nền tảng công nghệ ở nước ta là', opts: ['Nghề thủ công truyền thống.', 'Thương mại điện tử, logistics.', 'Khai thác tài nguyên thô sơ.', 'Sản xuất nông nghiệp tự cấp.'], ans: 1, exp: 'Thương mại điện tử, logistics phát triển dựa trên công nghệ.' },
+  { id: 39, topic: 't4', q: 'Thành phần kinh tế nào sau đây ở nước ta giữ vai trò chủ đạo trong nền kinh tế?', opts: ['Kinh tế có vốn đầu tư nước ngoài.', 'Khu vực kinh tế ngoài Nhà nước.', 'Khu vực kinh tế Nhà nước.', 'Các loại hình kinh tế tập thể.'], ans: 2, exp: 'Kinh tế Nhà nước giữ vai trò chủ đạo.' },
+  { id: 40, topic: 't4', q: 'Hiện nay, trên phạm vi cả nước ta đã quy hoạch thành bao nhiêu vùng kinh tế - xã hội?', opts: ['4.', '5.', '6.', '7.'], ans: 2, exp: 'Cả nước có 6 vùng kinh tế - xã hội.' },
+  { id: 41, topic: 't4', q: 'Hình thức tổ chức lãnh thổ nông nghiệp đang được mở rộng ở nước ta là', opts: ['Các khu kinh tế ven biển.', 'Vùng kinh tế cửa khẩu lớn.', 'Vùng chuyên canh, trang trại.', 'Các khu chế xuất tập trung.'], ans: 2, exp: 'Vùng chuyên canh và trang trại được mở rộng.' },
+  { id: 42, topic: 't4', q: 'Việc hình thành các vùng chuyên canh cây công nghiệp quy mô lớn ở nước ta hiện nay là biểu hiện của sự', opts: ['lãnh thổ hóa để phát huy thế mạnh.', 'ngành hóa để giảm tỉ trọng dịch vụ.', 'thành phần kinh tế Nhà nước quản lí.', 'hướng ưu tiên các ngành khai khoáng.'], ans: 0, exp: 'Lãnh thổ hóa để phát huy thế mạnh vùng.' },
+  { id: 43, topic: 't4', q: 'Sự chuyển dịch cơ cấu kinh tế của nước ta không diễn ra theo xu hướng nào sau đây?', opts: ['Tăng tỉ trọng các sản phẩm có chất lượng cao.', 'Giảm tỉ trọng các ngành công nghiệp chế biến.', 'Ứng dụng khoa học - công nghệ và sáng tạo.', 'Đa dạng hóa sản phẩm để phù hợp với thị trường.'], ans: 1, exp: 'Công nghiệp chế biến tăng tỉ trọng, không giảm.' },
+  { id: 44, topic: 't4', q: 'Việc chuyển dịch cơ cấu kinh tế ở nước ta còn chậm chủ yếu do', opts: ['thiếu nguồn lao động chất lượng cao.', 'các nguồn vốn đầu tư chưa đáp ứng.', 'khai thác chưa hiệu quả các nguồn lực.', 'mức sống dân cư thấp, thị trường nhỏ.'], ans: 2, exp: 'Khai thác chưa hiệu quả các nguồn lực.' },
+  { id: 45, topic: 't4', q: 'Kết quả nào sau đây là lớn nhất của quá trình đẩy mạnh phát triển kinh tế ở nước ta?', opts: ['Hình thành các vùng chuyên canh và khu công nghiệp.', 'Hình thành các vùng động lực và khu công nghệ cao.', 'Chuyển dịch cơ cấu ngành, hình thành các khu chế xuất.', 'Chuyển dịch cơ cấu kinh tế, phân hóa các vùng sản xuất.'], ans: 3, exp: 'Chuyển dịch cơ cấu kinh tế và phân hóa các vùng sản xuất.' },
+
+  { id: 46, topic: 't5', q: 'Vùng có sản lượng lúa lớn nhất nước ta là', opts: ['Đồng bằng sông Cửu Long.', 'Đông Nam Bộ.', 'Bắc Trung Bộ.', 'Đồng bằng sông Hồng.'], ans: 0, exp: 'Đồng bằng sông Cửu Long có sản lượng lúa lớn nhất.' },
+  { id: 47, topic: 't5', q: 'Trong cơ cấu giá trị sản xuất ngành trồng trọt ở nước ta, loại cây trồng chiếm tỉ trọng cao nhất là', opts: ['cây lương thực.', 'cây công nghiệp.', 'cây rau đậu.', 'cây ăn quả.'], ans: 0, exp: 'Cây lương thực chiếm tỉ trọng cao nhất trong trồng trọt.' },
+  { id: 48, topic: 't5', q: 'Vùng trồng cây ăn quả lớn nhất ở nước ta là', opts: ['Trung du và miền núi phía Bắc.', 'Đồng bằng sông Hồng.', 'Đồng bằng sông Cửu Long.', 'Bắc Trung Bộ.'], ans: 2, exp: 'Đồng bằng sông Cửu Long là vùng trồng cây ăn quả lớn nhất.' },
+  { id: 49, topic: 't5', q: 'Chăn nuôi lợn và gia cầm ở nước ta tập trung chủ yếu tại các vùng có đặc điểm nào sau đây?', opts: ['Không gian rộng lớn.', 'Địa hình bằng phẳng.', 'Nguồn thức ăn dồi dào.', 'Lao động trình độ cao.'], ans: 2, exp: 'Tập trung ở vùng có nguồn thức ăn dồi dào và thị trường lớn.' },
+  { id: 50, topic: 't5', q: 'Loại cây công nghiệp được trồng chủ yếu trên đất ba dan và đất xám bạc màu trên phù sa cổ của nước ta là', opts: ['cao su.', 'cà phê.', 'chè.', 'hồ tiêu.'], ans: 0, exp: 'Cao su trồng rộng trên đất ba dan và đất xám bạc màu trên phù sa cổ.' },
+  {
+    id: 51, topic: 't5',
+    q: 'Cho biểu đồ: Số lượng bò và sản lượng thịt bò của nước ta, giai đoạn 2017 - 2024 (Nguồn: Cục Thống kê Việt Nam, năm 2024). Nhận xét nào sau đây đúng với biểu đồ trên?',
+    table: {
+      headers: ['Năm', '2017', '2021', '2023', '2024'],
+      rows: [
+        ['Số lượng bò (Nghìn con)', '6285.3', '6365.3', '6331.9', '6212.2'],
+        ['Sản lượng thịt bò (Nghìn tấn)', '394.1', '466.4', '489.6', '490.9']
+      ]
+    },
+    opts: ['Số lượng bò và sản lượng thịt bò tăng liên tục.', 'Số lượng bò và sản lượng thịt bò giảm liên tục.', 'Năm 2024 so với năm 2017, sản lượng thịt bò tăng hơn 1,2 lần.', 'Năm 2024 so với năm 2017, số lượng bò tăng 73,1 nghìn con.'],
+    ans: 2,
+    exp: 'Sản lượng thịt bò năm 2024 (490,9) so với năm 2017 (394,1) gấp ~1,25 lần (> 1,2 lần).'
+  },
+  { id: 52, topic: 't5', q: 'Nguồn thức ăn chủ yếu cho chăn nuôi lợn theo hướng sản xuất hàng hóa ở nước ta hiện nay là từ', opts: ['phụ phẩm thủy sản.', 'công nghiệp chế biến.', 'sản xuất thực phẩm.', 'sản xuất lương thực.'], ans: 1, exp: 'Thức ăn từ công nghiệp chế biến.' },
+  { id: 53, topic: 't5', q: 'Ngành thủy sản nước ta hiện nay đang phát triển mạnh mẽ theo xu hướng nào sau đây?', opts: ['Đẩy mạnh hoạt động nuôi trồng.', 'Chỉ tập trung khai thác ven bờ.', 'Ngừng hoàn toàn việc đánh bắt cá.', 'Giảm bớt các sản phẩm xuất khẩu.'], ans: 0, exp: 'Đẩy mạnh nuôi trồng kết hợp khai thác xa bờ.' },
+  { id: 54, topic: 't5', q: 'Biện pháp quan trọng nhất để bảo vệ tài nguyên rừng ở nước ta hiện nay là', opts: ['hạn chế tình trạng du cư.', 'trồng rừng trên đất trống, đồi trọc.', 'triển khai Luật Lâm nghiệp.', 'giao quyền sử dụng, bảo vệ rừng.'], ans: 3, exp: 'Giao quyền sử dụng, bảo vệ rừng gắn với người dân.' },
+  { id: 55, topic: 't5', q: 'Vùng nào sau đây có nhiều điều kiện thuận lợi nhất để nuôi trồng thuỷ sản?', opts: ['Đồng bằng sông Cửu Long.', 'Bắc Trung Bộ.', 'Nam Trung Bộ.', 'Trung du miền núi phía Bắc.'], ans: 0, exp: 'Đồng bằng sông Cửu Long có điều kiện thuận lợi nhất nuôi trồng thủy sản.' },
+  { id: 56, topic: 't5', q: 'Hoạt động nuôi trồng thủy sản nước ngọt ở nước ta phát triển thuận lợi dựa trên', opts: ['hệ thống sông ngòi, ao hồ.', 'các bãi triều và đầm phá.', 'các đảo và quần đảo xa bờ.', 'vũng vịnh nước sâu và kín gió.'], ans: 0, exp: 'Dựa trên sông ngòi, ao hồ.' },
+  { id: 57, topic: 't5', q: 'Yếu tố tự nhiên nào sau đây là quan trọng nhất ảnh hưởng đến sự phát triển và phân bố ngành đánh bắt thủy sản ở nước ta?', opts: ['Chế độ thủy văn.', 'Điều kiện khí hậu.', 'Địa hình đáy biển.', 'Nguồn lợi thủy sản.'], ans: 3, exp: 'Nguồn lợi thủy sản.' },
+  { id: 58, topic: 't5', q: 'Ý nghĩa chủ yếu của việc gắn các cơ sở chế biến lâm sản với các vùng nguyên liệu là', opts: ['nâng cao giá trị sản phẩm và giảm chi phí vận chuyển hàng hóa.', 'tận dụng tối đa nguồn lao động có trình độ cao ở các thành thị.', 'hạn chế hoàn toàn việc khai thác gỗ từ các khu rừng tự nhiên.', 'thay đổi nhanh chóng hướng chảy của các hệ thống sông lớn.'], ans: 0, exp: 'Nâng cao giá trị sản phẩm và giảm chi phí vận chuyển.' },
+  {
+    id: 59, topic: 't5',
+    q: 'Cho bảng số liệu: Sản lượng thủy sản khai thác và nuôi trồng của nước ta, giai đoạn 2015 - 2024 (Đơn vị: nghìn tấn) (Nguồn: Cục Thống kê Việt Nam, năm 2025). Theo bảng số liệu, nhận xét nào sau đây đúng về sự thay đổi sản lượng thủy sản khai thác và nuôi trồng của nước ta, giai đoạn 2015 - 2024?',
+    table: {
+      headers: ['Năm', '2015', '2017', '2019', '2020', '2024'],
+      rows: [
+        ['Khai thác', '3176,5', '3463,9', '3829,3', '3896,5', '3838,7'],
+        ['Nuôi trồng', '3550,7', '3938,7', '4592', '4739,2', '5817,6']
+      ]
+    },
+    opts: ['Khai thác tăng chậm hơn nuôi trồng.', 'Khai thác tăng nhanh hơn nuôi trồng.', 'Nuôi trồng tăng ít hơn khai thác.', 'Nuôi trồng tăng gấp 34 lần khai thác.'],
+    ans: 0,
+    exp: 'Nuôi trồng tăng nhanh và nhiều hơn khai thác.'
+  },
+  { id: 60, topic: 't5', q: 'Ưu thế nổi bật nhất của ngành nuôi trồng thủy sản so với đánh bắt thủy sản ở nước ta là', opts: ['ít phụ thuộc vào tự nhiên, lao động đông.', 'hiệu quả kinh tế cao, chủ động trong sảnxuất.', 'thu hút vốn nước ngoài, tự nhiên thuận lợi.', 'tiềm năng đồng đều ở các vùng, kĩ thuật tốt.'], ans: 1, exp: 'Hiệu quả kinh tế cao, chủ động trong sản xuất.' }
+];
+
+const TF_DATA = [
+  {
+    id: 61, topic: 't2',
+    intro: 'Cho bảng số liệu: Số dân và tỉ lệ gia tăng dân số tự nhiên của nước ta, giai đoạn 2015 - 2024 (Nguồn: Cục Thống kê Việt Nam, năm 2025)',
+    table: {
+      headers: ['Năm', '2015', '2018', '2020', '2024'],
+      rows: [
+        ['Dân số (triệu người)', '91,71', '94,67', '97,58', '101,3'],
+        ['Tỉ lệ gia tăng dân số (%)', '1,12', '1,17', '1,14', '0.79']
+      ]
+    },
+    items: [
+      { text: 'a) Dân số của nước ta tăng liên tục qua các năm, nhưng tỉ lệ gia tăng dân số lại có xu hướng giảm.', ans: true, exp: 'Dân số tăng liên tục, tỉ lệ gia tăng dân số xu hướng giảm.' },
+      { text: 'b) Mặc dù gia tăng dân số tự nhiên giảm nhưng dân số vẫn tăng do qui mô dân số nước ta lớn.', ans: true, exp: 'Quy mô dân số lớn nên số tăng thêm vẫn dương.' },
+      { text: 'c) Tỉ lệ gia tăng dân số tự nhiên giảm do thực hiện tốt chính sách dân số, nền kinh tế phát triển.', ans: true, exp: 'Chính sách dân số và phát triển kinh tế tác động giảm tỉ suất sinh.' },
+      { text: 'd) Biểu đồ đường là dạng biểu đồ thích hợp nhất để thể hiện số dân và tỉ lệ gia tăng dân số tự nhiên của nước ta, giai đoạn 2015 - 2024.', ans: false, exp: 'Hai đại lượng khác đơn vị dùng biểu đồ kết hợp cột và đường.' }
+    ]
+  },
+  {
+    id: 62, topic: 't2',
+    intro: 'Cho thông tin sau: Việt Nam là một trong các quốc gia có tốc độ già hóa dân số nhanh nhất trên thế giới. Đến năm 2036, Việt Nam bước vào thời kì dân số già, chuyển từ xã hội “ già hóa” sang xã hội “già”. Sự thay đổi này không chỉ do giảm tỉ lệ tử vong và tăng tuổi thọ, mà phần lớn là do giảm mạnh tỉ lệ sinh. Tỉ lệ sinh giảm trong những thập kỉ qua đã tác động rất lớn tới cơ cấu dân số của Việt Nam, làm đẩy nhanh tốc độ già hóa dân số.',
+    items: [
+      { text: 'a) Cơ cấu dân số theo nhóm tuổi của nước ta đang có sự biến đổi nhanh chóng chủ yếu do thực hiện chính sách dân số, tăng tuổi thọ.', ans: true, exp: 'Giảm sinh và tăng tuổi thọ làm biến đổi cơ cấu nhóm tuổi.' },
+      { text: 'b) Số lượng người già tăng cao mang đến nhiều thuận lợi cho phát triển các dịch vụ y tế, giải trí, ứng dụng công nghệ cao trong sản xuất.', ans: false, exp: 'Tạo nhiều thách thức về an sinh, y tế và lao động.' },
+      { text: 'c) Tuổi thọ tăng lên là kết quả chủ yếu của việc phát triển khoa học kĩ thuật ứng dụng vào trong chăm sóc sức khỏe cho người già.', ans: true, exp: 'Tiến bộ khoa học kĩ thuật và y tế nâng cao tuổi thọ.' },
+      { text: 'd) Nguyên nhân chủ yếu dẫn đến già hóa dân số ở nước ta hiện nay là kinh tế phát triển, chất lượng cuộc sống cao, tiến bộ của y học.', ans: true, exp: 'Kinh tế, chất lượng sống và y tế tiến bộ thúc đẩy già hóa dân số.' }
+    ]
+  },
+  {
+    id: 63, topic: 't2',
+    intro: 'Cho thông tin sau: Tác động của Cách mạng công nghiệp 4.0 làm cải tiến năng lực sản xuất thúc đẩy sự phát triển kinh tế theo xu hướng tăng cường ký kết các hiệp định... Xu thế này cũng ảnh hưởng không nhỏ đến nhu cầu lao động và yêu cầu về kỹ năng trình độ thay đổi nhanh chóng.',
+    items: [
+      { text: 'a) Cơ cấu lao động phân theo khu vực kinh tế ở nước ta có chuyển dịch chủ yếu do tác động của cách mạng khoa học kĩ thuật.', ans: false, exp: 'Gắn với quá trình công nghiệp hóa, hiện đại hóa và phát triển kinh tế.' },
+      { text: 'b) Trong quá trình phát triển của cách mạng công nghiệp 4.0, lao động nước ta có nhiều lợi thế để tiếp thu khoa học, công nghệ mới.', ans: true, exp: 'Lực lượng lao động trẻ, đông đảo là thuận lợi.' },
+      { text: 'c) Với sự phát triển nhanh chóng của thành tựu khoa học công nghệ hiện đại, nhiều lao động ở một số ngành nghề có nguy cơ mất việc làm có khả năng chuyển sang lĩnh vực sản xuất khác thuận lợi.', ans: false, exp: 'Chuyển đổi nghề gặp khó khăn nếu thiếu đào tạo lại.' },
+      { text: 'd) Người lao động cần chủ động nâng cao trình độ nhằm thích ứng với thị trường lao động đòi hỏi tay nghề cao, nhiều kĩ năng, khả năng thích ứng tốt.', ans: true, exp: 'Cần nâng cao trình độ, kỹ năng để thích ứng.' }
+    ]
+  },
+  {
+    id: 64, topic: 't3',
+    intro: 'Cho thông tin sau: Đô thị hoá là động lực phát triển kinh tế của cả nước và các địa phương. Năm 2024, mặc dù chỉ chiếm 38,4% số lao động đang làm việc của cả nước nhưng đô thị đóng góp tới 70% GDP, tạo nguồn thu chủ yếu cho ngân sách Nhà nước. Đô thị hoá cũng kéo theo sự chuyển dịch lao động nông nghiệp sang công nghiệp và dịch vụ.',
+    items: [
+      { text: 'a) Khu vực đô thị đóng góp phần lớn vào tổng sản phẩm trong nước (GDP) của Việt Nam hiện nay.', ans: true, exp: 'Đô thị đóng góp tới 70% GDP năm 2024.' },
+      { text: 'b) Đô thị hóa góp phần quan trọng vào việc làm thay đổi cơ cấu lao động theo ngành kinh tế.', ans: true, exp: 'Chuyển dịch lao động từ nông nghiệp sang công nghiệp, dịch vụ.' },
+      { text: 'c) Năng suất lao động tại khu vực đô thị thường cao hơn khu vực nông thôn do áp dụng tiến bộ kĩ thuật.', ans: true, exp: 'Áp dụng công nghệ, vốn, dịch vụ tạo năng suất cao hơn.' },
+      { text: 'd) Đô thị hóa nông thôn giúp lan tỏa lối sống thành thị, làm thay đổi bộ mặt văn hóa - xã hội ở các vùng quê.', ans: true, exp: 'Lan tỏa lối sống thành thị và thay đổi văn hóa - xã hội.' }
+    ]
+  },
+  {
+    id: 65, topic: 't4',
+    intro: 'Cho thông tin sau: Trên phạm vi cả nước, đã hình thành 6 vùng kinh tế - xã hội (theo tinh thần Nghị quyết số 60-NQ/TW ngày 12/4/2025 của Ban chấp hành Trung ương). Các hình thức lãnh thổ khác như khu kinh tế, khu kinh tế ven biển, khu kinh tế cửa khẩu, hành lang kinh tế,. được hình thành ở nhiều địa phương, góp phần thúc đẩy sự phát triển kinh tế - xã hội của cả nước.',
+    items: [
+      { text: 'a) Tổ chức lãnh thổ nền kinh tế nước ta thay đổi theo hướng tích cực.', ans: true, exp: 'Hình thành các vùng kinh tế - xã hội và khu kinh tế thúc đẩy phát triển.' },
+      { text: 'b) Một trong những mục đích của sự thay đổi tổ chức kinh tế theo lãnh thổ là nhằm tạo ra không gian phát triển mới.', ans: true, exp: 'Mở rộng không gian phát triển và liên kết vùng.' },
+      { text: 'c) Các vùng kinh tế thực hiện chuyên môn hóa sản xuất nhằm mang lại hiệu quả kinh tế cao và giải quyết việc làm.', ans: true, exp: 'Chuyên môn hóa sản xuất nâng cao hiệu quả kinh tế.' },
+      { text: 'd) Việc hình thành các vùng chuyên canh nông nghiệp thu hút vốn đầu tư lớn, chuyển dịch cơ cấu không gian sản xuất nông nghiệp.', ans: true, exp: 'Chuyển dịch không gian sản xuất nông nghiệp theo chuyên canh.' }
+    ]
+  },
+  {
+    id: 66, topic: 't5',
+    intro: 'Cho thông tin sau: Các loại cây ăn quả được trồng tập trung là cam, chuối, xoài, nhãn, vải thiều, chôm chôm, dứa, sầu riêng,. Trong đó, nhiều loại được phát triển thành các vùng đặc sản có chỉ dẫn địa lí (nhãn lồng Hưng Yên, vải thiều Lục Ngạn - Bắc Giang (nay là Bắc Ninh), bưởi Phúc Trạch - Hà Tĩnh, sầu riêng Cai Lậy - Tiền Giang (nay là Đồng Tháp),.). Các mô hình trồng cây ăn quả hữu cơ, VietGAP, công nghệ cao được áp dụng rộng rãi để nâng cao chất lượng và giá trị sản phẩm.',
+    items: [
+      { text: 'a) Diện tích cây ăn quả của nước ta có xu hướng giảm nhanh trong những năm gần đây.', ans: false, exp: 'Diện tích và sản lượng cây ăn quả tăng.' },
+      { text: 'b) Phát triển cây ăn quả thành các vùng chuyên canh nhằm khai thác hiệu quả thế mạnh, tạo nguồn hàng hóa đáp ứng nhu cầu của thị trường.', ans: true, exp: 'Phát triển vùng chuyên canh đáp ứng thị trường.' },
+      { text: 'c) Đẩy mạnh sản xuất cây ăn quả theo hướng hàng hóa góp phần phát huy thế mạnh nền nông nghiệp nhiệt đới ở nước ta.', ans: true, exp: 'Khai thác thế mạnh nông nghiệp nhiệt đới.' },
+      { text: 'd) Một số cây ăn quả nhiệt đới có giá trị xuất khẩu tăng nhanh trong thời gian gần đây chủ yếu do nhu cầu của thị trường, áp dụng khoa học kĩ thuật.', ans: true, exp: 'Nhu cầu thị trường và khoa học kĩ thuật nâng cao xuất khẩu.' }
+    ]
+  },
+  {
+    id: 67, topic: 't5',
+    intro: 'Cho đoạn thông tin sau: Năm 2024, sản lượng thủy sản nước ta đạt 9656,3 nghìn tấn. Sản lượng thủy sản nuôi trồng đạt 5817,6 nghìn tấn; trong đó sản lượng cá nuôi trồng đạt 3845,3 nghìn tấn; sản lượng tôm nuôi trồng đạt 1301,8 nghìn tấn. Khai thác thủy sản đạt 3838,7 nghìn tấn, trong sản lượng khai thác, thủy sản biển đạt 3642,9 nghìn tấn.',
+    items: [
+      { text: 'a) Năm 2024, sản lượng thủy sản khai thác nhỏ hơn sản lượng thủy sản nuôi trồng.', ans: true, exp: '3838,7 nghìn tấn < 5817,6 nghìn tấn.' },
+      { text: 'b) Trong sản lượng thủy sản nuôi trồng năm 2024, sản lượng cá nuôi chiếm dưới 60%.', ans: false, exp: '3845,3 / 5817,6 ≈ 66,1% (> 60%).' },
+      { text: 'c) Cơ cấu sản lượng thủy sản của nước ta có sự chuyển dịch theo hướng giảm dần tỉ trọng thủy sản nuôi trồng, tăng tỉ trọng thủy sản khai thác.', ans: false, exp: 'Xu hướng tăng tỉ trọng nuôi trồng, giảm tỉ trọng khai thác.' },
+      { text: 'd) Sản lượng thủy sản nước ta hiện nay tăng chủ yếu do đẩy mạnh đánh bắt xa bờ và nuôi trồng thủy sản, phát triển công nghiệp chế biến và dịch vụ.', ans: true, exp: 'Nuôi trồng, đánh bắt xa bờ, chế biến và dịch vụ thúc đẩy sản lượng.' }
+    ]
+  },
+  {
+    id: 68, topic: 't5',
+    intro: 'Cho bảng số liệu: Sản lượng thủy sản khai thác ở nước ta, giai đoạn 2010 - 2024 (Đơn vị: Nghìn tấn) (Nguồn: Cục Thống kê Việt Nam, năm 2025)',
+    table: {
+      headers: ['Năm', '2010', '2013', '2016', '2024'],
+      rows: [
+        ['Khai thác biển', '2220,0', '2607,0', '3035,9', '3642,9'],
+        ['Khai thác nội địa', '194,4', '196,8', '190,2', '195,8']
+      ]
+    },
+    items: [
+      { text: 'a) Sản lượng thủy sản khai thác biển, khai thác nội địa của nước ta có sự biến động từ năm 2010 đến 2024.', ans: true, exp: 'Các số liệu đều có biến động qua các năm.' },
+      { text: 'b) Sản lượng thủy sản khai thác biển tăng nhiều và tăng nhanh hơn so với thủy sản khai thác nội địa.', ans: true, exp: 'Khai thác biển tăng mạnh hơn khai thác nội địa.' },
+      { text: 'c) Tỉ trọng sản lượng thủy sản khai thác biển có xu hướng tăng lên và cao hơn thủy sản khai thác nội địa.', ans: true, exp: 'Tỉ trọng khai thác biển cao hơn và xu hướng tăng.' },
+      { text: 'd) Biểu đồ cột là dạng biểu đồ thích hợp nhất để thể hiện tốc độ tăng trưởng sản lượng thủy sản khai thác ở nước ta, giai đoạn 2010 - 2024.', ans: false, exp: 'Tốc độ tăng trưởng dùng biểu đồ đường.' }
+    ]
+  }
+];
+
+const SHORT_DATA = [
+  {
+    id: 69,
+    q: 'Cho bảng số liệu: Số dân của nước ta phân theo giới tính, giai đoạn 2010 - 2024 (Đơn vị: Triệu người) (Nguồn: Cục Thống kê Việt Nam, năm 2025). Căn cứ vào bảng số liệu trên, hãy cho biết tỉ số giới tính của nước ta năm 2024 tăng lên bao nhiêu % so với năm 2010 (làm tròn kết quả đến một chữ số thập phân).',
+    table: {
+      headers: ['Năm', '2010', '2015', '2020', '2024'],
+      rows: [
+        ['Nam', '43,1', '45,8', '48,6', '50,6'],
+        ['Nữ', '44,0', '46,4', '49,0', '50,8']
+      ]
+    },
+    unit: '% (1 chữ số thập phân)',
+    ans: ['1,7', '1.7'],
+    exp: 'Đáp án: 1,7%.'
+  },
+  {
+    id: 70,
+    q: 'Năm 2024, số dân nước ta là 101,3 triệu người, số dân Nữ là 50,8 triệu người. Hãy cho biết năm 2024, số dân Nữ chiếm bao nhiêu phần trăm trong tổng số dân nước ta (làm tròn kết quả đến một chữ số thập phân)',
+    unit: '% (1 chữ số thập phân)',
+    ans: ['50,1', '50.1'],
+    exp: 'Đáp án: 50,1%.'
+  },
+  {
+    id: 71,
+    q: 'Năm 2024, dân số nước ta là 101,3 triệu người, trong đó dân số nam là 50,6 triệu người. Hãy cho biết tỉ số giới tính nước ta là bao nhiêu nam/100 nữ? (làm tròn kết quả đến một chữ số thập phân)',
+    unit: 'nam/100 nữ (1 chữ số thập phân)',
+    ans: ['99,8', '99.8'],
+    exp: 'Đáp án: 99,8 nam/100 nữ.'
+  },
+  {
+    id: 72,
+    q: 'Cho bảng số liệu: Lao động từ 15 tuổi trở lên đang làm việc phân theo thành phần kinh tế ở nước ta, năm 2024 (Đơn vị: Nghìn người) (Nguồn: Cục Thống kê Việt Nam, năm 2025). Căn cứ vào bảng số liệu trên, hãy cho biết tỉ trọng lao động 15 tuổi trở lên đang làm việc trong khu vực ngoài Nhà nước năm 2024 của nước ta cao hơn khu vực Nhà nước bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).',
+    table: {
+      headers: ['Năm', '2024'],
+      rows: [
+        ['Tổng số', '51860,3'],
+        ['Kinh tế Nhà nước', '4018,8'],
+        ['Kinh tế ngoài Nhà nước', '42463,4'],
+        ['Kinh tế có vốn đầu tư nước ngoài', '5378,1']
+      ]
+    },
+    unit: '% (1 chữ số thập phân)',
+    ans: ['74,1', '74.1'],
+    exp: 'Đáp án: 74,1%.'
+  },
+  {
+    id: 73,
+    q: 'Năm 2024, lực lượng lao động của nước ta có 52942,3 nghìn người, trong đó tỉ lệ lao động chưa qua đào tạo là 71,6%. Hãy cho biết năm 2024, số lượng lao động đã qua đào tạo ở nước ta là bao nhiêu triệu người (làm tròn kết quả đến hàng đơn vị).',
+    unit: 'triệu người (hàng đơn vị)',
+    ans: ['15'],
+    exp: 'Đáp án: 15 triệu người.'
+  },
+  {
+    id: 74,
+    q: 'Năm 2024, số dân nước ta là 101,3 triệu người, số dân thành thị là 39,0 triệu người. Hãy cho biết tỷ lệ dân thành thị nước ta là bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).',
+    unit: '% (1 chữ số thập phân)',
+    ans: ['38,5', '38.5'],
+    exp: 'Đáp án: 38,5%.'
+  },
+  {
+    id: 75,
+    q: 'Năm 2024, số dân nước ta là 101,3 triệu người, tỷ lệ dân thành thị là 38,5%. Hãy cho biết số dân nông thôn nước ta năm 2024 là bao nhiêu triệu người (làm tròn kết quả đến một chữ số thập phân).',
+    unit: 'triệu người (1 chữ số thập phân)',
+    ans: ['62,3', '62.3'],
+    exp: 'Đáp án: 62,3 triệu người.'
+  },
+  {
+    id: 76,
+    q: 'Tổng GDP của nước ta năm 2010 và năm 2024 lần lượt là 2740023 tỷ đồng và 11510328,9 tỷ đồng. Hãy cho biết tổng GDP của nước ta năm 2024 gấp bao nhiêu lần năm 2010 (làm tròn kết quả đến một chữ số thập phân).',
+    unit: 'lần (1 chữ số thập phân)',
+    ans: ['4,2', '4.2'],
+    exp: 'Đáp án: 4,2 lần.'
+  },
+  {
+    id: 77,
+    q: 'Cho bảng số liệu: Tổng số dự án đầu tư trực tiếp của nước ngoài được cấp phép ở nước ta, thời kỳ 2010 - 2024 (Nguồn: Cục Thống kê Việt Nam, năm 2025). Căn cứ vào bảng số liệu trên, hãy cho biết tổng số dự án đầu tư trực tiếp nước ngoài được cấp phép ở nước ta năm 2024 tăng thêm bao nhiêu phần trăm so với năm 2010 (làm tròn kết quả đến hàng đơn vị).',
+    table: {
+      headers: ['Năm', '2010', '2015', '2018', '2024'],
+      rows: [
+        ['Số dự án', '1237', '2120', '3147', '3375']
+      ]
+    },
+    unit: '% (hàng đơn vị)',
+    ans: ['173'],
+    exp: 'Đáp án: 173%.'
+  },
+  {
+    id: 78,
+    q: 'Cho bảng số liệu: Diện tích gieo trồng và sản lượng lúa cả năm của nước ta, năm 2020 và năm 2024 (Nguồn: Cục Thống kê Việt Nam, năm 2024). Căn cứ vào bảng số liệu trên, hãy cho biết năng suất lúa của nước ta năm 2024 so với năm 2020 tăng thêm bao nhiêu tạ/ha? (làm tròn kết quả đến hai chữ số thập phân).',
+    table: {
+      headers: ['Năm', 'Tổng diện tích (Nghìn ha)', 'Tổng sản lượng (Nghìn tấn)'],
+      rows: [
+        ['2020', '7278,9', '42764,8'],
+        ['2024', '7130,0', '43462,6']
+      ]
+    },
+    unit: 'tạ/ha (2 chữ số thập phân)',
+    ans: ['2,21', '2.21'],
+    exp: 'Đáp án: 2,21 tạ/ha.'
+  },
+  {
+    id: 79,
+    q: 'Cho bảng số liệu: Sản lượng thủy sản nuôi trồng của nước ta, năm 2015 và năm 2024 (Đơn vị: Nghìn tấn) (Nguồn: Cục Thống kê Việt Nam, năm 2024). Căn cứ vào bảng số liệu trên, hãy cho biết sản lượng thủy sản nuôi trồng của nước ta năm 2024 gấp bao nhiêu lần năm 2015 (làm tròn kết quả đến một chữ số thập phân).',
+    table: {
+      headers: ['Năm', 'Cá nuôi', 'Tôm nuôi', 'Thủy sản khác'],
+      rows: [
+        ['2015', '2552,2', '635,6', '362,9'],
+        ['2024', '3845,3', '1301,8', '670,5']
+      ]
+    },
+    unit: 'lần (1 chữ số thập phân)',
+    ans: ['1,6', '1.6'],
+    exp: 'Đáp án: 1,6 lần.'
+  },
+  {
+    id: 80,
+    q: 'Cho bảng số liệu: Sản lượng gỗ khai thác của nước ta, năm 2020 và năm 2024 (Đơn vị: nghìn m³) (Nguồn: Cục Thống kê Việt Nam, năm 2024). Căn cứ vào bảng số liệu trên, hãy cho biết tốc độ tăng trưởng sản lượng gỗ khai thác của nước ta năm 2024 so với năm 2020 là bao nhiêu phần trăm (coi năm 2020=100%)? (làm tròn kết quả đến hàng đơn vị).',
+    table: {
+      headers: ['Năm', '2020', '2024'],
+      rows: [
+        ['Sản lượng', '17178,93', '23968,30']
+      ]
+    },
+    unit: '% (hàng đơn vị)',
+    ans: ['140'],
+    exp: 'Đáp án: 140%.'
+  }
+];
+
+let state = {
+  screen: 'home',
+  mode: 'mcq', // 'mcq' | 'tf' | 'short' | 'exam28'
+  topicId: 'all',
+  questions: [],
+  answers: {},
+  locked: {},
+  submitted: false
+};
+
+function setScreen(name) {
+  state.screen = name;
+  document.getElementById('view-home').classList.toggle('hidden', name !== 'home');
+  document.getElementById('view-lessons').classList.toggle('hidden', name !== 'lessons');
+  document.getElementById('view-quiz').classList.toggle('hidden', name !== 'quiz');
+  document.getElementById('btn-back').classList.toggle('hidden', name === 'home');
+  document.getElementById('bottom-bar').classList.toggle('hidden', name !== 'quiz');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  setScreen('home');
+}
+
+function goBack() {
+  if (state.screen === 'quiz' && (state.mode === 'mcq' || state.mode === 'tf')) {
+    openTopics(state.mode);
+  } else {
+    goHome();
+  }
+}
+
+function openTopics(mode) {
+  state.mode = mode;
+  document.getElementById('lesson-head').textContent =
+    mode === 'mcq' ? 'Trắc nghiệm ABCD • Chọn chủ đề' : 'Trắc nghiệm Đúng / Sai • Chọn chủ đề';
+
+  const list = document.getElementById('lesson-list');
+  list.innerHTML = '';
+
+  TOPICS.forEach(t => {
+    const count = mode === 'mcq'
+      ? (t.id === 'all' ? MCQ_DATA.length : MCQ_DATA.filter(q => q.topic === t.id).length)
+      : (t.id === 'all' ? TF_DATA.length : TF_DATA.filter(q => q.topic === t.id).length);
+    if (count === 0) return;
+
+    const row = document.createElement('div');
+    row.className = 'lesson-row';
+    row.innerHTML = `
+      <div>
+        <div class="lesson-code ${mode === 'tf' ? 'tf' : ''}">${t.code}</div>
+        <div class="lesson-name">${t.name}</div>
+      </div>
+      <div class="lesson-count">${mode === 'mcq' ? count + ' câu' : count + ' câu (' + count * 4 + ' ý)'}</div>
+    `;
+    row.onclick = () => startTopicMode(mode, t.id);
+    list.appendChild(row);
+  });
+
+  setScreen('lessons');
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startTopicMode(mode, topicId) {
+  state.mode = mode;
+  state.topicId = topicId;
+  state.answers = {};
+  state.locked = {};
+  state.submitted = false;
+
+  const tObj = TOPICS.find(t => t.id === topicId);
+  document.getElementById('quiz-head').textContent = `${tObj.code}: ${tObj.name}`;
+
+  if (mode === 'mcq') {
+    const pool = topicId === 'all' ? MCQ_DATA : MCQ_DATA.filter(q => q.topic === topicId);
+    state.questions = shuffle(pool).map(q => ({ type: 'mcq', data: q }));
+  } else {
+    const pool = topicId === 'all' ? TF_DATA : TF_DATA.filter(q => q.topic === topicId);
+    state.questions = shuffle(pool).map(q => ({ type: 'tf', data: q }));
+  }
+
+  renderQuiz();
+  setScreen('quiz');
+}
+
+function startShortPractice() {
+  state.mode = 'short';
+  state.topicId = null;
+  state.answers = {};
+  state.locked = {};
+  state.submitted = false;
+
+  document.getElementById('quiz-head').textContent = 'Trả lời ngắn (12 câu)';
+  state.questions = shuffle(SHORT_DATA).map(q => ({ type: 'short', data: q }));
+
+  renderQuiz();
+  setScreen('quiz');
+}
+
+// MỤC 4: 20 TRẮC NGHIỆM + 2 ĐÚNG/SAI + 6 TRẢ LỜI NGẮN = 28 CÂU
+function startExam28() {
+  state.mode = 'exam28';
+  state.topicId = null;
+  state.answers = {};
+  state.locked = {};
+  state.submitted = false;
+
+  document.getElementById('quiz-head').textContent = 'Mục 4 • Đề 28 câu (20 TN + 2 Đ/S + 6 TLN)';
+
+  const mc20 = shuffle(MCQ_DATA).slice(0, 20);
+  const tf2 = shuffle(TF_DATA).slice(0, 2);
+  const short6 = shuffle(SHORT_DATA).slice(0, 6);
+
+  state.questions = [
+    ...mc20.map(q => ({ type: 'mcq', data: q })),
+    ...tf2.map(q => ({ type: 'tf', data: q })),
+    ...short6.map(q => ({ type: 'short', data: q }))
+  ];
+
+  renderQuiz();
+  setScreen('quiz');
+}
+
+function resetCurrent() {
+  if (state.mode === 'exam28') startExam28();
+  else if (state.mode === 'short') startShortPractice();
+  else startTopicMode(state.mode, state.topicId);
+}
+
+function renderTableHtml(tbl) {
+  if (!tbl) return '';
+  const ths = tbl.headers.map(h => `<th>${h}</th>`).join('');
+  const trs = tbl.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+  return `<div class="doc-box"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+}
+
+function getTopicLabel(id) {
+  const f = TOPICS.find(t => t.id === id);
+  return f ? f.code : '';
+}
+
+function renderQuiz() {
+  const scoreArea = document.getElementById('score-area');
+  scoreArea.classList.add('hidden');
+  scoreArea.innerHTML = '';
+
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  let cMcq = 0, cTf = 0, cShort = 0;
+
+  state.questions.forEach((item, idx) => {
+    if (state.mode === 'exam28') {
+      if (idx === 0) {
+        const d = document.createElement('div');
+        d.className = 'part-divider';
+        d.textContent = 'Phần I • Trắc nghiệm nhiều lựa chọn (20 câu)';
+        container.appendChild(d);
+      } else if (idx === 20) {
+        const d = document.createElement('div');
+        d.className = 'part-divider';
+        d.textContent = 'Phần II • Trắc nghiệm Đúng / Sai (2 câu)';
+        container.appendChild(d);
+      } else if (idx === 22) {
+        const d = document.createElement('div');
+        d.className = 'part-divider';
+        d.textContent = 'Phần III • Trả lời ngắn (6 câu)';
+        container.appendChild(d);
+      }
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+
+    if (item.type === 'mcq') {
+      cMcq++;
+      const q = item.data;
+      const letters = ['A', 'B', 'C', 'D'];
+      const optsHtml = q.opts.map((o, i) => `
+        <div class="opt-item" id="opt_${idx}_${i}" onclick="onSelectMcq(${idx}, ${i})">
+          <div class="opt-key">${letters[i]}</div>
+          <div>${o}</div>
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-badge">${getTopicLabel(q.topic)}</span>
+          <span class="q-status" id="qstat_${idx}"></span>
+        </div>
+        <div class="q-title">Câu ${cMcq}. ${q.q}</div>
+        ${renderTableHtml(q.table)}
+        <div class="opts">${optsHtml}</div>
+        <div class="exp-box hidden" id="exp_${idx}">${q.exp}</div>
+      `;
+    } else if (item.type === 'tf') {
+      cTf++;
+      const q = item.data;
+      const itemsHtml = q.items.map((sub, sIdx) => `
+        <div class="tf-item">
+          <div class="tf-text">${sub.text}</div>
+          <div class="tf-controls">
+            <button type="button" class="tf-btn" id="tfbtn_${idx}_${sIdx}_1" onclick="onSelectTf(${idx}, ${sIdx}, true)">Đúng</button>
+            <button type="button" class="tf-btn" id="tfbtn_${idx}_${sIdx}_0" onclick="onSelectTf(${idx}, ${sIdx}, false)">Sai</button>
+            <span class="tf-msg hidden" id="tfmsg_${idx}_${sIdx}"></span>
+          </div>
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-badge">${getTopicLabel(q.topic)} • 4 ý</span>
+          <span style="font-size:0.8rem;color:var(--text-2);font-weight:600">Câu ${cTf}</span>
+        </div>
+        <div class="q-title">Câu ${cTf}. ${q.intro}</div>
+        ${renderTableHtml(q.table)}
+        <div>${itemsHtml}</div>
+      `;
+    } else {
+      cShort++;
+      const q = item.data;
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-badge">Trả lời ngắn • ${q.unit}</span>
+          <span class="q-status" id="sstat_${idx}"></span>
+        </div>
+        <div class="q-title">Câu ${cShort}. ${q.q}</div>
+        ${renderTableHtml(q.table)}
+        <div class="short-wrap">
+          <input type="text" class="short-input" id="sinput_${idx}" placeholder="Nhập kết quả..." oninput="onInputShort(${idx}, this.value)" />
+          <button type="button" class="btn-check-short" id="scheck_${idx}" onclick="checkOneShort(${idx})">Kiểm tra</button>
+        </div>
+        <div class="exp-box hidden" id="sexp_${idx}">${q.exp}</div>
+      `;
+    }
+
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function onSelectMcq(idx, optIdx) {
+  if (state.mode === 'mcq') {
+    if (state.locked[idx]) return;
+    state.locked[idx] = true;
+    state.answers[idx] = optIdx;
+
+    const correctAns = state.questions[idx].data.ans;
+    const isRight = optIdx === correctAns;
+
+    for (let i = 0; i < 4; i++) {
+      const el = document.getElementById(`opt_${idx}_${i}`);
+      el.classList.add('locked');
+      if (i === correctAns) el.classList.add('is-correct');
+      else if (i === optIdx) el.classList.add('is-wrong');
+      else el.classList.add('dimmed');
+    }
+
+    const stat = document.getElementById(`qstat_${idx}`);
+    stat.className = 'q-status ' + (isRight ? 'ok' : 'err');
+    stat.textContent = isRight ? '✓ Đúng' : '✗ Sai';
+
+    const exp = document.getElementById(`exp_${idx}`);
+    if (exp) exp.classList.remove('hidden');
+
+    updateProgress();
+  } else {
+    if (state.submitted) return;
+    state.answers[idx] = optIdx;
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(`opt_${idx}_${i}`).classList.toggle('exam-picked', i === optIdx);
+    }
+    updateProgress();
+  }
+}
+
+function onSelectTf(idx, sIdx, val) {
+  const lockKey = `${idx}_${sIdx}`;
+  if (state.mode === 'tf') {
+    if (state.locked[lockKey]) return;
+    state.locked[lockKey] = true;
+    if (!state.answers[idx]) state.answers[idx] = {};
+    state.answers[idx][sIdx] = val;
+
+    const correctVal = state.questions[idx].data.items[sIdx].ans;
+    const isRight = val === correctVal;
+
+    const bTrue = document.getElementById(`tfbtn_${idx}_${sIdx}_1`);
+    const bFalse = document.getElementById(`tfbtn_${idx}_${sIdx}_0`);
+    const msg = document.getElementById(`tfmsg_${idx}_${sIdx}`);
+
+    bTrue.classList.add('locked');
+    bFalse.classList.add('locked');
+
+    if (correctVal === true) bTrue.classList.add('res-ok');
+    else if (val === true) bTrue.classList.add('res-err');
+
+    if (correctVal === false) bFalse.classList.add('res-ok');
+    else if (val === false) bFalse.classList.add('res-err');
+
+    msg.classList.remove('hidden');
+    if (isRight) {
+      msg.className = 'tf-msg ok';
+      msg.textContent = '✓ Chính xác';
+    } else {
+      msg.className = 'tf-msg err';
+      msg.textContent = `✗ Đáp án: ${correctVal ? 'Đúng' : 'Sai'}`;
+    }
+
+    updateProgress();
+  } else {
+    if (state.submitted) return;
+    if (!state.answers[idx]) state.answers[idx] = {};
+    state.answers[idx][sIdx] = val;
+
+    document.getElementById(`tfbtn_${idx}_${sIdx}_1`).className = 'tf-btn' + (val === true ? ' exam-sel-t' : '');
+    document.getElementById(`tfbtn_${idx}_${sIdx}_0`).className = 'tf-btn' + (val === false ? ' exam-sel-f' : '');
+    updateProgress();
+  }
+}
+
+function normalizeNumStr(v) {
+  return String(v || '').trim().replace(/\s+/g, '');
+}
+
+function onInputShort(idx, val) {
+  if (state.submitted || state.locked[`s_${idx}`]) return;
+  state.answers[idx] = val;
+  updateProgress();
+}
+
+function checkOneShort(idx) {
+  if (state.submitted || state.locked[`s_${idx}`]) return;
+  const inp = document.getElementById(`sinput_${idx}`);
+  const btn = document.getElementById(`scheck_${idx}`);
+  const stat = document.getElementById(`sstat_${idx}`);
+  const exp = document.getElementById(`sexp_${idx}`);
+
+  const raw = normalizeNumStr(inp.value);
+  state.answers[idx] = inp.value;
+  state.locked[`s_${idx}`] = true;
+
+  const isOk = state.questions[idx].data.ans.includes(raw);
+  inp.readOnly = true;
+  btn.disabled = true;
+  inp.classList.add(isOk ? 'res-ok' : 'res-err');
+  stat.className = 'q-status ' + (isOk ? 'ok' : 'err');
+  stat.textContent = isOk ? '✓ Đúng' : '✗ Chưa đúng';
+  if (exp) exp.classList.remove('hidden');
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const el = document.getElementById('progress-text');
+
+  if (state.mode === 'mcq') {
+    const done = Object.keys(state.locked).length;
+    let right = 0;
+    state.questions.forEach((item, idx) => {
+      if (state.locked[idx] && state.answers[idx] === item.data.ans) right++;
+    });
+    el.textContent = `Đã làm: ${done}/${state.questions.length} • Đúng: ${right}`;
+  } else if (state.mode === 'tf') {
+    const totalSub = state.questions.length * 4;
+    const doneSub = Object.keys(state.locked).length;
+    let rightSub = 0;
+    state.questions.forEach((item, idx) => {
+      item.data.items.forEach((sub, sIdx) => {
+        if (state.locked[`${idx}_${sIdx}`] && state.answers[idx][sIdx] === sub.ans) rightSub++;
+      });
+    });
+    el.textContent = `Đã làm: ${doneSub}/${totalSub} ý • Đúng: ${rightSub}`;
+  } else if (state.mode === 'short') {
+    const done = state.questions.filter((_, idx) => state.locked[`s_${idx}`] || normalizeNumStr(state.answers[idx]) !== '').length;
+    el.textContent = `Đã nhập: ${done}/${state.questions.length} câu`;
+  } else {
+    let done = 0;
+    state.questions.forEach((item, idx) => {
+      if (item.type === 'mcq' && state.answers[idx] !== undefined) done++;
+      else if (item.type === 'tf' && state.answers[idx] && Object.keys(state.answers[idx]).length === 4) done++;
+      else if (item.type === 'short' && normalizeNumStr(state.answers[idx]) !== '') done++;
+    });
+    el.textContent = `Đã làm: ${done}/${state.questions.length} câu`;
+  }
+}
+
+function submitQuiz() {
+  if (state.submitted) return;
+  state.submitted = true;
+
+  if (state.mode === 'mcq') {
+    const total = state.questions.length;
+    let right = 0;
+    state.questions.forEach((item, idx) => {
+      const ans = item.data.ans;
+      const picked = state.answers[idx];
+      if (picked === ans) right++;
+      state.locked[idx] = true;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`opt_${idx}_${i}`);
+        el.classList.add('locked');
+        if (i === ans) el.classList.add('is-correct');
+        else if (i === picked) el.classList.add('is-wrong');
+        else el.classList.add('dimmed');
+      }
+      const stat = document.getElementById(`qstat_${idx}`);
+      stat.className = 'q-status ' + (picked === ans ? 'ok' : 'err');
+      stat.textContent = picked === ans ? '✓ Đúng' : (picked === undefined ? '• Chưa chọn' : '✗ Sai');
+      const exp = document.getElementById(`exp_${idx}`);
+      if (exp) exp.classList.remove('hidden');
+    });
+
+    const score = ((right / total) * 10).toFixed(2);
+    const area = document.getElementById('score-area');
+    area.classList.remove('hidden');
+    area.innerHTML = `<div class="score-box"><div class="score-big">${score} / 10 điểm</div><div class="score-sub">Đúng ${right}/${total} câu trắc nghiệm</div></div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if (state.mode === 'tf') {
+    const totalSub = state.questions.length * 4;
+    let rightSub = 0;
+    state.questions.forEach((item, idx) => {
+      const ansObj = state.answers[idx] || {};
+      item.data.items.forEach((sub, sIdx) => {
+        state.locked[`${idx}_${sIdx}`] = true;
+        const uVal = ansObj[sIdx];
+        const ok = uVal === sub.ans;
+        if (ok) rightSub++;
+
+        const bTrue = document.getElementById(`tfbtn_${idx}_${sIdx}_1`);
+        const bFalse = document.getElementById(`tfbtn_${idx}_${sIdx}_0`);
+        const msg = document.getElementById(`tfmsg_${idx}_${sIdx}`);
+
+        bTrue.className = 'tf-btn locked' + (sub.ans === true ? ' res-ok' : (uVal === true ? ' res-err' : ''));
+        bFalse.className = 'tf-btn locked' + (sub.ans === false ? ' res-ok' : (uVal === false ? ' res-err' : ''));
+
+        msg.classList.remove('hidden');
+        if (ok) {
+          msg.className = 'tf-msg ok';
+          msg.textContent = '✓ Chính xác';
+        } else {
+          msg.className = 'tf-msg err';
+          msg.textContent = `✗ Đáp án: ${sub.ans ? 'Đúng' : 'Sai'}`;
+        }
+      });
+    });
+
+    const score = ((rightSub / totalSub) * 10).toFixed(2);
+    const area = document.getElementById('score-area');
+    area.classList.remove('hidden');
+    area.innerHTML = `<div class="score-box"><div class="score-big">${score} / 10 điểm</div><div class="score-sub">Đúng ${rightSub}/${totalSub} nhận định Đúng / Sai</div></div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if (state.mode === 'short') {
+    const total = state.questions.length;
+    let right = 0;
+    state.questions.forEach((item, idx) => {
+      state.locked[`s_${idx}`] = true;
+      const inp = document.getElementById(`sinput_${idx}`);
+      const btn = document.getElementById(`scheck_${idx}`);
+      const stat = document.getElementById(`sstat_${idx}`);
+      const exp = document.getElementById(`sexp_${idx}`);
+
+      const raw = normalizeNumStr(inp.value);
+      const isOk = item.data.ans.includes(raw);
+      if (isOk) right++;
+
+      inp.readOnly = true;
+      btn.disabled = true;
+      inp.classList.add(isOk ? 'res-ok' : 'res-err');
+      stat.className = 'q-status ' + (isOk ? 'ok' : 'err');
+      stat.textContent = isOk ? '✓ Đúng' : '✗ Chưa đúng';
+      if (exp) exp.classList.remove('hidden');
+    });
+
+    const score = ((right / total) * 10).toFixed(2);
+    const area = document.getElementById('score-area');
+    area.classList.remove('hidden');
+    area.innerHTML = `<div class="score-box"><div class="score-big">${score} / 10 điểm</div><div class="score-sub">Đúng ${right}/${total} câu trả lời ngắn</div></div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  // MỤC 4: CHẤM ĐỀ 28 CÂU (20 TN + 2 Đ/S + 6 TLN)
+  let c1 = 0, c2 = 0, t2 = 0, c3 = 0;
+
+  state.questions.forEach((item, idx) => {
+    if (item.type === 'mcq') {
+      const ans = item.data.ans;
+      const picked = state.answers[idx];
+      if (picked === ans) c1++;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`opt_${idx}_${i}`);
+        el.classList.remove('exam-picked');
+        el.classList.add('locked');
+        if (i === ans) el.classList.add('is-correct');
+        else if (i === picked) el.classList.add('is-wrong');
+        else el.classList.add('dimmed');
+      }
+      const stat = document.getElementById(`qstat_${idx}`);
+      stat.className = 'q-status ' + (picked === ans ? 'ok' : 'err');
+      stat.textContent = picked === ans ? '✓ Đúng' : '✗ Sai';
+      const exp = document.getElementById(`exp_${idx}`);
+      if (exp) exp.classList.remove('hidden');
+    } else if (item.type === 'tf') {
+      const ansObj = state.answers[idx] || {};
+      item.data.items.forEach((sub, sIdx) => {
+        t2++;
+        const uVal = ansObj[sIdx];
+        const ok = uVal === sub.ans;
+        if (ok) c2++;
+
+        const bTrue = document.getElementById(`tfbtn_${idx}_${sIdx}_1`);
+        const bFalse = document.getElementById(`tfbtn_${idx}_${sIdx}_0`);
+        const msg = document.getElementById(`tfmsg_${idx}_${sIdx}`);
+
+        bTrue.className = 'tf-btn locked' + (sub.ans === true ? ' res-ok' : (uVal === true ? ' res-err' : ''));
+        bFalse.className = 'tf-btn locked' + (sub.ans === false ? ' res-ok' : (uVal === false ? ' res-err' : ''));
+
+        msg.classList.remove('hidden');
+        if (ok) {
+          msg.className = 'tf-msg ok';
+          msg.textContent = '✓ Chính xác';
+        } else {
+          msg.className = 'tf-msg err';
+          msg.textContent = `✗ Đáp án: ${sub.ans ? 'Đúng' : 'Sai'}`;
+        }
+      });
+    } else {
+      const inp = document.getElementById(`sinput_${idx}`);
+      const btn = document.getElementById(`scheck_${idx}`);
+      const stat = document.getElementById(`sstat_${idx}`);
+      const exp = document.getElementById(`sexp_${idx}`);
+
+      const raw = normalizeNumStr(inp.value);
+      const isOk = item.data.ans.includes(raw);
+      if (isOk) c3++;
+
+      inp.readOnly = true;
+      btn.disabled = true;
+      inp.classList.add(isOk ? 'res-ok' : 'res-err');
+      stat.className = 'q-status ' + (isOk ? 'ok' : 'err');
+      stat.textContent = isOk ? '✓ Đúng' : '✗ Chưa đúng';
+      if (exp) exp.classList.remove('hidden');
+    }
+  });
+
+  const totalRight = c1 + c2 + c3;
+  const totalItems = 20 + t2 + 6;
+  const score = ((totalRight / totalItems) * 10).toFixed(2);
+
+  const area = document.getElementById('score-area');
+  area.classList.remove('hidden');
+  area.innerHTML = `
+    <div class="score-box">
+      <div class="score-big">${score} / 10 điểm</div>
+      <div class="score-sub">TN: ${c1}/20 câu • Đúng/Sai: ${c2}/${t2} ý • Trả lời ngắn: ${c3}/6 câu</div>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
