@@ -1,0 +1,219 @@
+-- Run once in Supabase: SQL Editor -> New query -> Run
+create extension if not exists pgcrypto;
+
+create table if not exists app_accounts (
+  username text primary key,
+  password_hash text not null,
+  is_admin boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists app_devices (
+  username text not null references app_accounts(username) on delete cascade,
+  device_id text not null,
+  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  created_at timestamptz not null default now(),
+  approved_at timestamptz,
+  primary key (username, device_id)
+);
+
+create table if not exists app_answer_overrides (
+  subject text not null,
+  question_id text not null,
+  answer text not null,
+  explanation text,
+  updated_at timestamptz not null default now(),
+  primary key (subject, question_id)
+);
+
+create or replace function setup_initial_admin(p_username text, p_password text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+begin
+  if exists (select 1 from app_accounts) then
+    return jsonb_build_object('status', 'already_setup');
+  end;
+  insert into app_accounts(username, password_hash, is_admin)
+  values (btrim(lower(p_username)), crypt(p_password, gen_salt('bf')), true);
+  return jsonb_build_object('status', 'ok');
+end;
+$$;
+
+create or replace function login_account(p_username text, p_password text, p_device_id text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  account app_accounts%rowtype;
+  device app_devices%rowtype;
+begin
+  select * into account
+  from app_accounts
+  where username = btrim(lower(p_username));
+
+  if account.username is null or account.password_hash <> crypt(p_password, account.password_hash) then
+    return jsonb_build_object('status', 'invalid');
+  end if;
+
+  select * into device
+  from app_devices
+  where username = account.username and device_id = p_device_id;
+
+  if device.username is null then
+    insert into app_devices(username, device_id, status)
+    values (account.username, p_device_id, 'pending');
+    return jsonb_build_object('status', 'pending', 'is_admin', account.is_admin);
+  end if;
+
+  if device.status = 'approved' then
+    return jsonb_build_object('status', 'ok', 'is_admin', account.is_admin);
+  end if;
+  if device.status = 'rejected' then
+    return jsonb_build_object('status', 'rejected');
+  end if;
+  return jsonb_build_object('status', 'pending', 'is_admin', account.is_admin);
+end;
+$$;
+
+create or replace function admin_create_account(p_admin_username text, p_admin_password text, p_username text, p_password text, p_is_admin boolean default false)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  admin app_accounts%rowtype;
+begin
+  select * into admin
+  from app_accounts
+  where username = btrim(lower(p_admin_username));
+  if admin.username is null or not admin.is_admin or admin.password_hash <> crypt(p_admin_password, admin.password_hash) then
+    return jsonb_build_object('status', 'invalid_admin');
+  end if;
+
+  insert into app_accounts(username, password_hash, is_admin)
+  values (btrim(lower(p_username)), crypt(p_password, gen_salt('bf')), coalesce(p_is_admin, false))
+  on conflict (username) do update
+    set password_hash = excluded.password_hash,
+        is_admin = excluded.is_admin;
+
+  return jsonb_build_object('status', 'ok');
+end;
+$$;
+
+create or replace function admin_list_pending_devices(p_admin_username text, p_admin_password text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  admin app_accounts%rowtype;
+begin
+  select * into admin
+  from app_accounts
+  where username = btrim(lower(p_admin_username));
+  if admin.username is null or not admin.is_admin or admin.password_hash <> crypt(p_admin_password, admin.password_hash) then
+    return jsonb_build_object('status', 'invalid_admin');
+  end if;
+
+  return coalesce(
+    (select jsonb_agg(jsonb_build_object('username', username, 'device_id', device_id, 'created_at', created_at))
+     from app_devices where status = 'pending'),
+    '[]'::jsonb
+  );
+end;
+$$;
+
+create or replace function admin_set_device_status(p_admin_username text, p_admin_password text, p_username text, p_device_id text, p_status text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  admin app_accounts%rowtype;
+begin
+  select * into admin
+  from app_accounts
+  where username = btrim(lower(p_admin_username));
+  if admin.username is null or not admin.is_admin or admin.password_hash <> crypt(p_admin_password, admin.password_hash) then
+    return jsonb_build_object('status', 'invalid_admin');
+  end if;
+  if p_status not in ('approved', 'rejected') then
+    return jsonb_build_object('status', 'invalid_status');
+  end if;
+
+  update app_devices
+  set status = p_status,
+      approved_at = case when p_status = 'approved' then now() else null end
+  where username = btrim(lower(p_username)) and device_id = p_device_id;
+
+  return jsonb_build_object('status', 'ok');
+end;
+$$;
+
+create or replace function admin_set_answer_override(p_admin_username text, p_admin_password text, p_subject text, p_question_id text, p_answer text, p_explanation text default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  admin app_accounts%rowtype;
+begin
+  select * into admin
+  from app_accounts
+  where username = btrim(lower(p_admin_username));
+  if admin.username is null or not admin.is_admin or admin.password_hash <> crypt(p_admin_password, admin.password_hash) then
+    return jsonb_build_object('status', 'invalid_admin');
+  end if;
+
+  insert into app_answer_overrides(subject, question_id, answer, explanation, updated_at)
+  values (btrim(lower(p_subject)), btrim(p_question_id), btrim(p_answer), p_explanation, now())
+  on conflict (subject, question_id) do update
+    set answer = excluded.answer,
+        explanation = excluded.explanation,
+        updated_at = now();
+
+  return jsonb_build_object('status', 'ok');
+end;
+$$;
+
+create or replace function get_answer_overrides(p_username text, p_password text, p_device_id text, p_subject text default null)
+returns table(subject text, question_id text, answer text, explanation text)
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  login_result jsonb;
+begin
+  login_result := login_account(p_username, p_password, p_device_id);
+  if login_result->>'status' <> 'ok' then
+    return;
+  end if;
+
+  return query
+  select o.subject, o.question_id, o.answer, o.explanation
+  from app_answer_overrides o
+  where (p_subject is null or o.subject = btrim(lower(p_subject)));
+end;
+$$;
+
+revoke all on function setup_initial_admin(text, text) from public;
+grant execute on function setup_initial_admin(text, text) to anon, authenticated;
+grant execute on function login_account(text, text, text) to anon, authenticated;
+grant execute on function admin_create_account(text, text, text, text, boolean) to anon, authenticated;
+grant execute on function admin_list_pending_devices(text, text) to anon, authenticated;
+grant execute on function admin_set_device_status(text, text, text, text, text) to anon, authenticated;
+grant execute on function admin_set_answer_override(text, text, text, text, text, text) to anon, authenticated;
+grant execute on function get_answer_overrides(text, text, text, text) to anon, authenticated;
+
+-- After the script runs, create Lam Thao once by replacing YOUR_NEW_PASSWORD:
+-- select setup_initial_admin('lamthao', 'YOUR_NEW_PASSWORD');

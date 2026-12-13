@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Trang quản trị - Ôn tập 12</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f7fb; color: #181c2e; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .top h1 { margin: 0; font-size: 1.25rem; }
+  .card { background: #fff; border: 1px solid #e4e7f0; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .card h2 { margin: 0 0 12px; font-size: 1rem; }
+  .grid { display: grid; gap: 10px; }
+  label { display: grid; gap: 5px; font-size: 0.82rem; font-weight: 700; }
+  input, select, textarea, button { font: inherit; }
+  input, select, textarea { width: 100%; border: 1px solid #dfe4ee; border-radius: 9px; padding: 10px; background: #fff; }
+  textarea { min-height: 92px; resize: vertical; }
+  button { border: 0; border-radius: 9px; padding: 9px 12px; font-weight: 700; cursor: pointer; }
+  .primary { background: #4f46e5; color: #fff; }
+  .light { background: #f1f3f9; color: #181c2e; }
+  .danger { background: #fff1f2; color: #be123c; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .message { min-height: 21px; color: #5a627a; font-size: 0.82rem; }
+  .hidden { display: none !important; }
+  .device { display: grid; gap: 8px; border-top: 1px solid #e4e7f0; padding: 10px 0; }
+  .device:first-child { border-top: 0; }
+  .device code { font-size: 0.75rem; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Quản trị ôn tập</h1>
+    <button class="light" onclick="location.href='index.html'">Trang chủ</button>
+  </div>
+
+  <div id="login-card" class="card">
+    <h2>Đăng nhập quản trị</h2>
+    <div class="grid">
+      <label>Tài khoản<input id="username" autocomplete="username"></label>
+      <label>Mật khẩu<input id="password" type="password" autocomplete="current-password"></label>
+      <button class="primary" onclick="loginAdmin()">Đăng nhập</button>
+      <div id="login-message" class="message"></div>
+    </div>
+  </div>
+
+  <div id="admin-content" class="hidden">
+    <div class="card">
+      <h2>Tạo tài khoản hoặc đổi mật khẩu</h2>
+      <div class="grid">
+        <label>Tên tài khoản<input id="new-username"></label>
+        <label>Mật khẩu mới<input id="new-password" type="password"></label>
+        <label><input id="new-is-admin" type="checkbox"> Tài khoản quản trị</label>
+        <button class="primary" onclick="createAccount()">Lưu tài khoản</button>
+        <div id="account-message" class="message"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Thiết bị chờ duyệt</h2>
+      <div id="pending-list"></div>
+      <button class="light" onclick="loadPending()">Tải lại</button>
+    </div>
+
+    <div class="card">
+      <h2>Sửa đáp án cố định</h2>
+      <div class="grid">
+        <label>Môn
+          <select id="subject">
+            <option value="history">Lịch sử</option>
+            <option value="chemistry">Hóa học</option>
+            <option value="math">Toán</option>
+            <option value="literature">Ngữ văn</option>
+            <option value="geography">Địa lí</option>
+            <option value="informatics">Tin học</option>
+          </select>
+        </label>
+        <label>Question ID
+          <input id="question-id" placeholder="mcq: Nội dung câu hỏi hoặc tf: Tư liệu:: Ý">
+        </label>
+        <label>Đáp án mới
+          <input id="answer" placeholder="A, B, C, D hoặc Đúng/Sai">
+        </label>
+        <label>Lời giải hoặc ghi chú<textarea id="explanation"></textarea></label>
+        <button class="primary" onclick="setOverride()">Lưu đáp án</button>
+        <div id="override-message" class="message"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://lxdmfxenzaugqbucakkp.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zhIjUReD_97UE-ECU67mKQ_jWOg1hTk';
+let auth = null;
+
+function getDeviceId() {
+  let id = localStorage.getItem('study_device_id');
+  if (!id) {
+    id = crypto.randomUUID ? crypto.randomUUID() : `device-${Date.now()}-${Math.random()}`;
+    localStorage.setItem('study_device_id', id);
+  }
+  return id;
+}
+
+async function rpc(name, body) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Lỗi máy chủ');
+  return data;
+}
+
+async function loginAdmin() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const msg = document.getElementById('login-message');
+  try {
+    const result = await rpc('login_account', { p_username: username, p_password: password, p_device_id: getDeviceId() });
+    if (result.status !== 'ok' || !result.is_admin) throw new Error(result.status === 'pending' ? 'Thiết bị đang chờ duyệt.' : 'Tài khoản không có quyền quản trị.');
+    auth = { username, password };
+    document.getElementById('login-card').classList.add('hidden');
+    document.getElementById('admin-content').classList.remove('hidden');
+    await loadPending();
+  } catch (error) {
+    msg.textContent = error.message;
+  }
+}
+
+async function createAccount() {
+  if (!auth) return;
+  const msg = document.getElementById('account-message');
+  try {
+    const result = await rpc('admin_create_account', {
+      p_admin_username: auth.username,
+      p_admin_password: auth.password,
+      p_username: document.getElementById('new-username').value,
+      p_password: document.getElementById('new-password').value,
+      p_is_admin: document.getElementById('new-is-admin').checked
+    });
+    msg.textContent = result.status === 'ok' ? 'Đã lưu tài khoản.' : 'Không thể lưu tài khoản.';
+  } catch (error) { msg.textContent = error.message; }
+}
+
+async function loadPending() {
+  if (!auth) return;
+  const list = document.getElementById('pending-list');
+  const result = await rpc('admin_list_pending_devices', {
+    p_admin_username: auth.username,
+    p_admin_password: auth.password
+  });
+  const rows = Array.isArray(result) ? result : [];
+  list.innerHTML = rows.length ? rows.map(row => `
+    <div class="device">
+      <strong>${row.username}</strong>
+      <code>${row.device_id}</code>
+      <div class="row">
+        <button class="primary" onclick="setDeviceStatus('${row.username}','${row.device_id}','approved')">Duyệt</button>
+        <button class="danger" onclick="setDeviceStatus('${row.username}','${row.device_id}','rejected')">Từ chối</button>
+      </div>
+    </div>
+  `).join('') : '<div class="message">Không có thiết bị chờ duyệt.</div>';
+}
+
+async function setDeviceStatus(username, deviceId, status) {
+  await rpc('admin_set_device_status', {
+    p_admin_username: auth.username,
+    p_admin_password: auth.password,
+    p_username: username,
+    p_device_id: deviceId,
+    p_status: status
+  });
+  await loadPending();
+}
+
+async function setOverride() {
+  if (!auth) return;
+  const msg = document.getElementById('override-message');
+  try {
+    const result = await rpc('admin_set_answer_override', {
+      p_admin_username: auth.username,
+      p_admin_password: auth.password,
+      p_subject: document.getElementById('subject').value,
+      p_question_id: document.getElementById('question-id').value,
+      p_answer: document.getElementById('answer').value,
+      p_explanation: document.getElementById('explanation').value
+    });
+    msg.textContent = result.status === 'ok' ? 'Đã lưu đáp án.' : 'Không thể lưu đáp án.';
+  } catch (error) { msg.textContent = error.message; }
+}
+</script>
+</body>
+</html>
