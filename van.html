@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ôn Đọc Hiểu Ngữ Văn 12 - GDPT 2018</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
+
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-sub: #f1f3f9;
+    --border: #e2e6f0;
+    --text: #181c2e;
+    --text-2: #525b75;
+    --primary: #4f46e5;
+    --primary-soft: #eef2ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --green-border: #6ee7b7;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --amber-border: #fcd34d;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --rose-border: #fda4af;
+    --shadow-sm: 0 2px 8px rgba(24, 28, 46, 0.04);
+    --shadow-md: 0 8px 24px rgba(24, 28, 46, 0.07);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+    padding-bottom: 86px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(246, 247, 251, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .btn-back {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 13px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    font-family: inherit;
+  }
+  .btn-back:active { transform: scale(0.97); }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+
+  /* MÀN HÌNH CHÍNH */
+  .home-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .mode-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .mode-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+  }
+  .mode-tile:active { transform: scale(0.985); }
+
+  .tile-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .ic-1 { background: #eef2ff; color: #4f46e5; }
+  .ic-2 { background: #ecfdf5; color: #059669; }
+  .ic-3 { background: #fffbeb; color: #d97706; }
+  .ic-4 { background: #fff1f2; color: #e11d48; }
+
+  .tile-info { flex: 1; }
+  .tile-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .tile-sub {
+    font-size: 0.86rem;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+  .tile-arrow {
+    color: #94a3b8;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  /* DANH SÁCH ĐỀ */
+  .page-head {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lesson-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .lesson-row:hover { border-color: var(--primary); }
+  .lesson-row:active { transform: scale(0.99); }
+  .lesson-code {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 2px;
+  }
+  .lesson-name {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .lesson-count {
+    background: var(--surface-sub);
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* KHUNG ĐỀ THI ĐỌC HIỂU */
+  .paper-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .paper-header {
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .paper-part {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.06rem;
+    color: #1d4ed8;
+  }
+  .paper-score-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .passage-intro {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .passage-body {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.02rem;
+    line-height: 1.82;
+    color: #1e293b;
+    background: #fafbfe;
+    border: 1px solid var(--border);
+    border-left: 4px solid #1d4ed8;
+    border-radius: 12px;
+    padding: 16px 18px;
+    text-align: justify;
+  }
+  .passage-body p {
+    margin-bottom: 10px;
+    text-indent: 1.5em;
+  }
+  .passage-body p:last-child {
+    margin-bottom: 0;
+  }
+  .passage-body.poem {
+    text-align: left;
+    padding-left: 24px;
+  }
+  .passage-body.poem p {
+    text-indent: 0;
+    margin-bottom: 12px;
+  }
+  .passage-source {
+    margin-top: 12px;
+    text-align: right;
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--text-2);
+  }
+
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.88rem;
+  }
+  .info-table th, .info-table td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .info-table th {
+    background: #eef2ff;
+    color: #1e3a8a;
+    font-weight: 700;
+  }
+
+  /* CÂU HỎI ĐỌC HIỂU */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .q-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .q-prompt {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.03rem;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .q-num {
+    font-weight: 700;
+    color: #1d4ed8;
+  }
+  .q-pts {
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--surface-sub);
+    color: var(--text-2);
+    padding: 3px 9px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .q-pts.graded-ok { background: var(--green-soft); color: var(--green); }
+  .q-pts.graded-mid { background: var(--amber-soft); color: var(--amber); }
+  .q-pts.graded-low { background: var(--rose-soft); color: var(--rose); }
+
+  .ans-input {
+    width: 100%;
+    min-height: 92px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--text);
+    background: #fcfdff;
+    resize: vertical;
+    transition: border-color 0.15s;
+  }
+  .ans-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #ffffff;
+  }
+  .ans-input:disabled {
+    background: #f8fafc;
+    color: #334155;
+  }
+
+  .q-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--text-2);
+  }
+
+  /* KHỐI KẾT QUẢ CHẤM ĐIỂM TỰ ĐỘNG */
+  .grade-feedback {
+    margin-top: 14px;
+    border-radius: 13px;
+    padding: 14px 16px;
+    font-size: 0.91rem;
+    line-height: 1.6;
+  }
+  .grade-feedback.ok {
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    color: #064e3b;
+  }
+  .grade-feedback.mid {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    color: #78350f;
+  }
+  .grade-feedback.low {
+    background: var(--rose-soft);
+    border: 1px solid var(--rose-border);
+    color: #881337;
+  }
+  .fb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+  .fb-list {
+    padding-left: 18px;
+    margin-bottom: 10px;
+  }
+  .fb-list li {
+    margin-bottom: 4px;
+  }
+  .fb-sample {
+    border-top: 1px dashed rgba(0, 0, 0, 0.15);
+    padding-top: 10px;
+    margin-top: 8px;
+    color: #1e293b;
+  }
+  .fb-sample-title {
+    font-weight: 800;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 5px;
+    color: #0f172a;
+  }
+  .fb-sample ul {
+    padding-left: 18px;
+  }
+
+  /* TỔNG ĐIỂM */
+  .score-box {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .score-big {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .score-rank {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .score-sub {
+    font-size: 0.88rem;
+    color: var(--text-2);
+    margin-top: 8px;
+  }
+
+  /* THANH CÔNG CỤ DƯỚI */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 9px 16px;
+    z-index: 40;
+  }
+  .bottom-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .timer-tag {
+    background: var(--rose-soft);
+    color: var(--rose);
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-btns { display: flex; gap: 8px; }
+  .btn-act {
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-light {
+    background: var(--surface-sub);
+    color: var(--text);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-act:active { transform: scale(0.97); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="btn-home">
+      <span>Ngữ Văn 12</span>
+      <span class="brand-badge">Đọc hiểu 10đ</span>
+    </div>
+    <button class="btn-back hidden" id="btn-back">← Quay lại</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- MÀN HÌNH 1 -->
+  <div id="view-home" class="home-stack">
+    <div class="mode-tile" id="tile-vh">
+      <div class="tile-icon ic-1">VH</div>
+      <div class="tile-info">
+        <div class="tile-title">Văn bản Văn học</div>
+        <div class="tile-sub">Thơ tự do, truyện ngắn, tùy bút ngoài SGK • 5 câu (mỗi câu 2,0 điểm), chấm tự động theo ý & cấu trúc.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" id="tile-nl">
+      <div class="tile-icon ic-2">NL</div>
+      <div class="tile-info">
+        <div class="tile-title">Văn bản Nghị luận</div>
+        <div class="tile-sub">Nghị luận xã hội & nghị luận văn học • Chấm điểm tự động theo luận điểm, lập luận và độ chuẩn xác.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" id="tile-tt">
+      <div class="tile-icon ic-3">TT</div>
+      <div class="tile-info">
+        <div class="tile-title">Văn bản Thông tin</div>
+        <div class="tile-sub">Văn bản thuyết minh tổng hợp có số liệu, bảng biểu • 5 câu Đọc hiểu chấm tự động 10 điểm.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" id="tile-exam">
+      <div class="tile-icon ic-4">30'</div>
+      <div class="tile-info">
+        <div class="tile-title">Kiểm tra Đọc hiểu 30 phút (Đề ngẫu nhiên)</div>
+        <div class="tile-sub">Ngữ liệu chọn lọc mới + bốc ngẫu nhiên 5 câu hỏi khác nhau, tự động chấm và trừ điểm chi tiết từng lỗi.</div>
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: DANH SÁCH ĐỀ -->
+  <div id="view-lessons" class="hidden">
+    <div class="page-head" id="lesson-head">Chọn đề Đọc hiểu</div>
+    <div class="lesson-list" id="lesson-list"></div>
+  </div>
+
+  <!-- MÀN HÌNH 3: LÀM BÀI ĐỌC HIỂU -->
+  <div id="view-quiz" class="hidden">
+    <div class="page-head" id="quiz-head">Đề Đọc hiểu</div>
+    <div id="score-area" class="hidden"></div>
+    <div id="passage-area"></div>
+    <div id="questions-area"></div>
+  </div>
+</main>
+
+<!-- THANH CÔNG CỤ DƯỚI -->
+<div class="bottom-bar hidden" id="bottom-bar">
+  <div class="bottom-inner">
+    <div class="stat-pill">
+      <span class="timer-tag hidden" id="timer-box">30:00</span>
+      <span id="progress-text">Đã viết: 0/5 câu</span>
+    </div>
+    <div class="bar-btns">
+      <button class="btn-act btn-light" id="btn-reset">Làm lại / Đổi đề</button>
+      <button class="btn-act btn-primary" id="btn-submit">Nộp bài & Chấm điểm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Mỗi câu hỏi đều có cấu trúc chấm điểm tự động chuẩn 2,0 điểm/câu (Tổng 5 câu = 10,0 điểm):
+// - qType: 'ident' (Nhận biết 2 ý / cấu trúc), 'detail' (Trích dẫn/Nêu ý trong văn bản), 'device' (Biện pháp tu từ / Giải thích hình ảnh), 'insight' (Nhận xét/Thông điệp), 'para' (Viết đoạn 5-7 dòng)
+// - criteria: danh sách các ý chấm (mỗi ý có điểm tối đa, tên tiêu chí và các cụm từ khóa đồng nghĩa)
+// - relevanceKeywords: các từ khóa cốt lõi gắn với ngữ liệu để phát hiện bài viết mông lung / lạc đề
+
+const PRACTICE_PASSAGES = [
+  // 1. VĂN BẢN VĂN HỌC
+  {
+    id: 'vh1',
+    category: 'vh',
+    code: 'Đề 1 • Thơ tự do',
+    title: 'Đất nước ở trong tim – Chu Ngọc Thanh',
+    intro: 'Đọc đoạn trích sau và thực hiện các yêu cầu:',
+    isPoem: true,
+    passage: `<p>Đất nước mình bé nhỏ vậy thôi em<br>Nhưng làm được những điều phi thường lắm<br>Bởi hai tiếng nhân văn được cất vào sâu thẳm<br>Bởi vẫn giữ vẹn nguyên hai tiếng đồng bào.</p>
+<p>Em thấy không? Trong nỗi nhọc nhằn, vất vả, gian lao<br>Khi dịch bệnh hiểm nguy đang ngày càng lan rộng<br>Cả đất nước mình cùng đồng lòng ra trận<br>Trên dưới một lòng chống dịch thoát nguy.</p>
+<p>Vẫn có những người lặng lẽ cho đi<br>Đem yêu thương đặt vào nơi nhân ái<br>Đem niềm tin thắp lên ngọn lửa hồng ấm lại<br>Xua tan đi bao u ám, muộn phiền.</p>`,
+    source: '(Trích <i>Đất nước ở trong tim</i>, Chu Ngọc Thanh, Báo Văn nghệ)',
+    relevanceKeywords: ['đất nước', 'nhân văn', 'đồng bào', 'dịch', 'yêu thương', 'nhân ái', 'niềm tin', 'tự do', 'biểu cảm', 'điệp'],
+    questions: [
+      {
+        qType: 'ident',
+        q: 'Xác định thể thơ và phương thức biểu đạt chính của đoạn trích trên.',
+        criteria: [
+          { label: 'Xác định đúng thể thơ: Tự do', pts: 1.0, keys: ['tự do', 'thơ tự do'], antiKeys: ['lục bát', 'song thất', 'bảy chữ', 'tám chữ', 'năm chữ', 'ngũ ngôn', 'thất ngôn'] },
+          { label: 'Xác định đúng phương thức biểu đạt chính: Biểu cảm', pts: 1.0, keys: ['biểu cảm'], antiKeys: ['tự sự', 'nghị luận', 'thuyết minh', 'hành chính'] }
+        ],
+        rubric: [
+          '<b>Thể thơ:</b> Tự do (1,0 điểm).',
+          '<b>Phương thức biểu đạt chính:</b> Biểu cảm (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'detail',
+        q: 'Chỉ ra những từ ngữ, hình ảnh thể hiện vẻ đẹp của con người Việt Nam trong khổ thơ thứ nhất.',
+        criteria: [
+          { label: 'Chỉ ra ý: làm được những điều phi thường', pts: 0.75, keys: ['phi thường', 'điều phi thường'] },
+          { label: 'Chỉ ra ý: hai tiếng nhân văn (cất vào sâu thẳm)', pts: 0.75, keys: ['nhân văn', 'sâu thẳm'] },
+          { label: 'Chỉ ra ý: giữ vẹn nguyên hai tiếng đồng bào', pts: 0.5, keys: ['đồng bào', 'vẹn nguyên'] }
+        ],
+        rubric: [
+          '<i>“làm được những điều phi thường lắm”</i> (0,75 điểm).',
+          '<i>“hai tiếng nhân văn được cất vào sâu thẳm”</i> (0,75 điểm).',
+          '<i>“vẫn giữ vẹn nguyên hai tiếng đồng bào”</i> (0,5 điểm).'
+        ]
+      },
+      {
+        qType: 'device',
+        q: 'Nêu hiệu quả nghệ thuật của biện pháp tu từ điệp ngữ được sử dụng trong hai dòng thơ: <i>“Đem yêu thương đặt vào nơi nhân ái / Đem niềm tin thắp lên ngọn lửa hồng ấm lại”</i>.',
+        criteria: [
+          { label: 'Chỉ ra đúng biện pháp tu từ điệp ngữ (“Đem...” / lặp cấu trúc)', pts: 0.5, keys: ['điệp ngữ', 'điệp từ', 'điệp cấu trúc', 'từ đem', 'chữ đem'] },
+          { label: 'Nêu tác dụng nghệ thuật (tạo nhịp điệu, tăng tính nhạc, nhấn mạnh)', pts: 0.5, keys: ['nhịp điệu', 'nhạc tính', 'nhấn mạnh', 'sinh động', 'tha thiết', 'hài hòa'] },
+          { label: 'Nêu tác dụng nội dung (sẻ chia yêu thương, lan tỏa niềm tin hi vọng)', pts: 1.0, keys: ['yêu thương', 'sẻ chia', 'chia sẻ', 'niềm tin', 'hi vọng', 'lan tỏa', 'nhân ái', 'cộng đồng'] }
+        ],
+        rubric: [
+          '<b>Biện pháp tu từ:</b> Điệp ngữ <i>“Đem...”</i> (kết hợp điệp cấu trúc ở đầu hai dòng thơ) (0,5 điểm).',
+          '<b>Tác dụng nghệ thuật:</b> Tạo nhịp điệu tha thiết, trầm ấm, giàu nhạc tính cho lời thơ (0,5 điểm).',
+          '<b>Tác dụng nội dung:</b> Nhấn mạnh tinh thần chủ động sẻ chia yêu thương và lan tỏa niềm tin, hi vọng của những con người thầm lặng giữa gian nan (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'insight',
+        q: 'Nhận xét tình cảm, cảm xúc của nhân vật trữ tình được thể hiện trong đoạn trích.',
+        criteria: [
+          { label: 'Niềm tự hào, yêu mến trước tinh thần đoàn kết, nhân ái của đất nước', pts: 1.0, keys: ['tự hào', 'yêu mến', 'yêu nước', 'đoàn kết', 'nhân ái', 'đồng lòng', 'phi thường'] },
+          { label: 'Sự trân trọng, biết ơn những con người lặng lẽ hi sinh, sẻ chia', pts: 1.0, keys: ['trân trọng', 'biết ơn', 'cảm phục', 'ngợi ca', 'lặng lẽ', 'hi sinh', 'cống hiến', 'sẻ chia'] }
+        ],
+        rubric: [
+          'Bày tỏ niềm tự hào sâu sắc trước tầm vóc tinh thần phi thường của một đất nước tuy nhỏ bé nhưng giàu lòng nhân ái, đoàn kết (1,0 điểm).',
+          'Thể hiện sự trân trọng, biết ơn những con người bình dị đã lặng lẽ hi sinh, cống hiến vì cộng đồng trong thời khắc hiểm nguy (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'para',
+        q: 'Từ ý nghĩa của hai tiếng <i>“đồng bào”</i> được gợi ra trong đoạn trích, anh/chị hãy viết đoạn văn (khoảng 5 – 7 dòng) trình bày thông điệp có ý nghĩa nhất đối với bản thân.',
+        criteria: [
+          { label: 'Nêu rõ thông điệp cốt lõi (tinh thần đoàn kết, yêu thương, sẻ chia đồng bào)', pts: 0.75, keys: ['thông điệp', 'đoàn kết', 'đồng bào', 'yêu thương', 'sẻ chia', 'nhân ái', 'tương thân tương ái'] },
+          { label: 'Lí giải ý nghĩa đối với bản thân & liên hệ hành động cụ thể', pts: 0.75, keys: ['bản thân', 'mỗi người', 'cộng đồng', 'giúp đỡ', 'trách nhiệm', 'khó khăn', 'vượt qua', 'ý nghĩa'] }
+        ],
+        rubric: [
+          '<b>Hình thức (0,5 điểm):</b> Viết đúng hình thức đoạn văn 5 – 7 dòng, diễn đạt mạch lạc, không mắc lỗi chính tả.',
+          '<b>Nội dung (1,5 điểm):</b> Nêu rõ thông điệp rút ra (tinh thần đoàn kết, lòng nhân ái, sẻ chia với đồng bào khi gặp khó khăn) (0,75đ) và lí giải thuyết phục ý nghĩa đối với bản thân (0,75đ).'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'vh2',
+    category: 'vh',
+    code: 'Đề 2 • Truyện ngắn hiện đại',
+    title: 'Chiếc lược ngà – Nguyễn Quang Sáng',
+    intro: 'Đọc đoạn trích sau và thực hiện các yêu cầu:',
+    isPoem: false,
+    passage: `<p>Trong giờ phút cuối cùng, không còn đủ sức trăng trối lại điều gì, hình như chỉ có tình cha con là không thể chết được, anh đưa tay vào túi, móc cây lược, đưa cho tôi và nhìn tôi một hồi lâu. Tôi không đủ lời lẽ để tả lại cái nhìn ấy, chỉ biết rằng, cho đến bây giờ, thỉnh thoảng tôi cứ nhớ lại đôi mắt của anh.</p>
+<p>– Tôi sẽ mang về trao tận tay cho cháu.</p>
+<p>Tôi cúi xuống gần anh và khẽ nói. Đến lúc ấy, anh mới nhắm mắt đi xuôi.</p>`,
+    source: '(Trích <i>Chiếc lược ngà</i>, Nguyễn Quang Sáng, NXB Văn học, 2015)',
+    relevanceKeywords: ['cha con', 'phụ tử', 'cây lược', 'chiếc lược', 'ngôi thứ nhất', 'nhân vật tôi', 'bác ba', 'anh sáu', 'nhắm mắt', 'kỉ vật'],
+    questions: [
+      {
+        qType: 'ident',
+        q: 'Xác định ngôi kể và điểm nhìn trần thuật trong đoạn trích trên.',
+        criteria: [
+          { label: 'Xác định đúng ngôi kể: Ngôi thứ nhất (nhân vật “tôi”)', pts: 1.0, keys: ['ngôi thứ nhất', 'thứ nhất', 'nhân vật tôi', 'xưng tôi'], antiKeys: ['ngôi thứ ba', 'thứ ba'] },
+          { label: 'Xác định điểm nhìn trần thuật: Từ người kể chuyện chứng kiến trực tiếp', pts: 1.0, keys: ['điểm nhìn', 'người kể chuyện', 'chứng kiến', 'đồng đội', 'bác ba', 'trực tiếp'] }
+        ],
+        rubric: [
+          '<b>Ngôi kể:</b> Ngôi thứ nhất (nhân vật “tôi” – bác Ba, người đồng đội của anh Sáu) (1,0 điểm).',
+          '<b>Điểm nhìn trần thuật:</b> Điểm nhìn của người kể chuyện ngôi thứ nhất trực tiếp chứng kiến giây phút hi sinh của anh Sáu (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'detail',
+        q: 'Chi tiết nào trong đoạn trích cho thấy tình phụ tử thiêng liêng đã chiến thắng cả ranh giới của sự sống và cái chết?',
+        criteria: [
+          { label: 'Chi tiết anh Sáu đưa tay vào túi móc cây lược trao cho bạn và nhìn hồi lâu', pts: 1.0, keys: ['móc cây lược', 'đưa tay vào túi', 'trao cho tôi', 'cây lược', 'nhìn tôi'] },
+          { label: 'Chi tiết chỉ khi nghe lời hứa trao tận tay cho con mới nhắm mắt đi xuôi', pts: 1.0, keys: ['nhắm mắt', 'trao tận tay', 'lời hứa', 'khẽ nói', 'yên lòng'] }
+        ],
+        rubric: [
+          'Dù không còn đủ sức trăng trối điều gì, anh Sáu vẫn cố đưa tay vào túi móc cây lược trao cho đồng đội và nhìn bạn một hồi lâu (1,0 điểm).',
+          'Chỉ khi nghe lời hứa sẽ mang về trao tận tay cho con gái, anh mới yên lòng nhắm mắt đi xuôi (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'device',
+        q: 'Phân tích tác dụng của việc lựa chọn người kể chuyện ngôi thứ nhất (nhân vật “tôi”) trong đoạn trích.',
+        criteria: [
+          { label: 'Tăng tính chân thực, khách quan, đáng tin cậy cho câu chuyện', pts: 1.0, keys: ['chân thực', 'khách quan', 'tin cậy', 'chứng kiến', 'sống động'] },
+          { label: 'Giúp bộc lộ trực tiếp cảm xúc xúc động, đồng cảm sâu sắc với nhân vật', pts: 1.0, keys: ['cảm xúc', 'xúc động', 'đồng cảm', 'thấu hiểu', 'tâm trạng', 'tình cảm'] }
+        ],
+        rubric: [
+          'Giúp câu chuyện hiện lên chân thực, đáng tin cậy như lời chứng kiến trực tiếp từ chiến trường khốc liệt (1,0 điểm).',
+          'Tạo điều kiện bộc lộ trực tiếp niềm xúc động nghẹn ngào, sự thấu hiểu sâu sắc tình cha con cao đẹp, qua đó chạm tới trái tim người đọc (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'insight',
+        q: 'Qua hành động trao cây lược của nhân vật người cha, anh/chị cảm nhận được vẻ đẹp gì trong tâm hồn con người Việt Nam thời kháng chiến?',
+        criteria: [
+          { label: 'Tình phụ tử (tình cảm gia đình) thiêng liêng, sâu nặng vượt lên bom đạn', pts: 1.0, keys: ['tình phụ tử', 'tình cha con', 'gia đình', 'thiêng liêng', 'sâu nặng', 'chiến tranh'] },
+          { label: 'Tình đồng đội, đồng chí gắn bó keo sơn, trọn vẹn niềm tin', pts: 1.0, keys: ['đồng đội', 'đồng chí', 'gắn bó', 'niềm tin', 'trách nhiệm', 'gửi gắm'] }
+        ],
+        rubric: [
+          'Vẻ đẹp của tình phụ tử sâu nặng, thiêng liêng, bất diệt trước sự tàn khốc của chiến tranh (1,0 điểm).',
+          'Sự hòa quyện giữa tình cảm gia đình với tình đồng đội, đồng chí keo sơn – nơi những người lính gửi gắm trọn vẹn niềm tin và trách nhiệm cho nhau (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'para',
+        q: 'Từ câu chuyện về kỉ vật chiếc lược ngà, anh/chị hãy viết đoạn văn (khoảng 5 – 7 dòng) bày tỏ suy nghĩ về giá trị của những kỉ vật gia đình trong đời sống tinh thần của mỗi người.',
+        criteria: [
+          { label: 'Nêu rõ giá trị tinh thần của kỉ vật (lưu giữ kí ức, tình cảm gia đình)', pts: 0.75, keys: ['kỉ vật', 'kí ức', 'kỷ niệm', 'tình cảm', 'gia đình', 'tinh thần', 'thiêng liêng'] },
+          { label: 'Phân tích ý nghĩa kết nối các thế hệ & nhắc nhở trân trọng cội nguồn', pts: 0.75, keys: ['thế hệ', 'cội nguồn', 'trân trọng', 'gìn giữ', 'gắn kết', 'yêu thương'] }
+        ],
+        rubric: [
+          '<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn gọn 5 – 7 dòng, lập luận rõ ràng, mạch lạc.',
+          '<b>Nội dung (1,5 điểm):</b> Khẳng định kỉ vật gia đình mang giá trị tinh thần vô giá, là nơi lưu giữ kí ức yêu thương (0,75đ), kết nối các thế hệ và nhắc nhở mỗi người biết trân trọng cội nguồn, tình thân (0,75đ).'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'vh3',
+    category: 'vh',
+    code: 'Đề 3 • Tùy bút / Kí văn học',
+    title: 'Mùa xuân của tôi – Vũ Bằng',
+    intro: 'Đọc đoạn trích sau và thực hiện các yêu cầu:',
+    isPoem: false,
+    passage: `<p>Tự nhiên như thế: ai cũng chuộng mùa xuân. Mà tháng giêng là tháng đầu của mùa xuân, người ta càng trìu mến, không có gì lạ hết. Ai bảo được non đừng thương nước, bướm đừng thương hoa, trăng đừng thương gió; ai cấm được trai thương gái, ai cấm được mẹ yêu con; ai cấm được cô gái còn son nhớ chồng thì mới hết được người mê luyến mùa xuân.</p>
+<p>Ới người em gái xõa tóc bên cửa sổ! Em yêu mùa xuân có phải vì nghe thấy rạo rực nhựa sống trong cành mai, gốc đào, chồi mận ở ngoài vườn? Chàng trai kia yêu mùa xuân, phải chăng là tại lúc đôi mùa giao tiễn nhau, chàng tưởng như nghe thấy đồi núi chuyển mình, sông hồ rung động trong cuộc đổi thay thường xuyên của cuộc đời?</p>`,
+    source: '(Trích <i>Thương nhớ mười hai</i>, Vũ Bằng, NXB Văn học, 2016)',
+    relevanceKeywords: ['mùa xuân', 'tùy bút', 'tháng giêng', 'non', 'nước', 'bướm', 'hoa', 'thiên nhiên', 'trữ tình', 'điệp', 'cái tôi'],
+    questions: [
+      {
+        qType: 'ident',
+        q: 'Xác định thể loại và đề tài của đoạn trích trên.',
+        criteria: [
+          { label: 'Xác định đúng thể loại: Tùy bút (hoặc kí)', pts: 1.0, keys: ['tùy bút', 'kí'], antiKeys: ['truyện ngắn', 'tiểu thuyết', 'thơ'] },
+          { label: 'Xác định đúng đề tài: Tình yêu mùa xuân / nỗi nhớ quê hương', pts: 1.0, keys: ['mùa xuân', 'quê hương', 'thiên nhiên', 'tháng giêng'] }
+        ],
+        rubric: [
+          '<b>Thể loại:</b> Tùy bút (1,0 điểm).',
+          '<b>Đề tài:</b> Tình yêu mùa xuân và nỗi nhớ quê hương đất Bắc (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'detail',
+        q: 'Theo tác giả, vì sao con người lại “mê luyến mùa xuân” như một lẽ tự nhiên?',
+        criteria: [
+          { label: 'Nêu được quy luật tự nhiên của vạn vật (non thương nước, bướm thương hoa, trăng thương gió)', pts: 1.0, keys: ['non thương nước', 'bướm thương hoa', 'trăng thương gió', 'quy luật', 'tự nhiên'] },
+          { label: 'Nêu được tình cảm tự nhiên của con người (trai thương gái, mẹ yêu con, cô gái nhớ chồng)', pts: 1.0, keys: ['trai thương gái', 'mẹ yêu con', 'nhớ chồng', 'tình cảm'] }
+        ],
+        rubric: [
+          'Vì tình yêu mùa xuân giống như quy luật tự nhiên muôn đời của tạo vật (non thương nước, bướm thương hoa, trăng thương gió) (1,0 điểm).',
+          'Và cũng tự nhiên như tình cảm gắn bó máu thịt của con người (trai thương gái, mẹ yêu con, cô gái còn son nhớ chồng) (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'device',
+        q: 'Chỉ ra và nêu tác dụng của biện pháp tu từ được sử dụng trong câu văn: <i>“Ai bảo được non đừng thương nước, bướm đừng thương hoa, trăng đừng thương gió; ai cấm được trai thương gái, ai cấm được mẹ yêu con; ai cấm được cô gái còn son nhớ chồng thì mới hết được người mê luyến mùa xuân.”</i>',
+        criteria: [
+          { label: 'Chỉ ra biện pháp tu từ (điệp cấu trúc / liệt kê / câu hỏi tu từ)', pts: 0.5, keys: ['điệp', 'liệt kê', 'câu hỏi tu từ', 'ai bảo', 'ai cấm'] },
+          { label: 'Nêu tác dụng nghệ thuật (tạo nhịp điệu dạt dào, giàu chất thơ, tăng sức biểu cảm)', pts: 0.5, keys: ['nhịp điệu', 'chất thơ', 'biểu cảm', 'tha thiết', 'sinh động', 'nhấn mạnh'] },
+          { label: 'Nêu tác dụng nội dung (khẳng định tình yêu mùa xuân là quy luật tất yếu không thể ngăn cản)', pts: 1.0, keys: ['tất yếu', 'tự nhiên', 'không thể ngăn cản', 'mê luyến', 'mùa xuân', 'quy luật'] }
+        ],
+        rubric: [
+          '<b>Biện pháp tu từ:</b> Điệp cấu trúc (<i>“Ai bảo được...”, “ai cấm được...”</i>), liệt kê và câu hỏi tu từ (0,5 điểm).',
+          '<b>Tác dụng nghệ thuật:</b> Tạo giọng văn dạt dào cảm xúc, thiết tha, giàu chất thơ (0,5 điểm).',
+          '<b>Tác dụng nội dung:</b> Khẳng định tình yêu mùa xuân của con người là điều tất yếu, tự nhiên không gì có thể ngăn cản (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'insight',
+        q: 'Nhận xét chất trữ tình và cái “tôi” tác giả thể hiện qua đoạn trích.',
+        criteria: [
+          { label: 'Chất trữ tình: ngôn ngữ giàu nhạc điệu, cảm xúc tha thiết, hòa quyện thiên nhiên và con người', pts: 1.0, keys: ['trữ tình', 'nhạc điệu', 'cảm xúc', 'tha thiết', 'tinh tế', 'hòa quyện', 'cảnh sắc'] },
+          { label: 'Cái “tôi” tác giả: nhạy cảm, tài hoa, tha thiết yêu thiên nhiên, yêu đời và quê hương', pts: 1.0, keys: ['cái tôi', 'nhạy cảm', 'tài hoa', 'yêu thiên nhiên', 'yêu cuộc sống', 'quê hương', 'nặng lòng'] }
+        ],
+        rubric: [
+          'Chất trữ tình thấm đẫm qua ngôn từ giàu nhạc điệu, cách xưng hô thân mật và sự hòa quyện tinh tế giữa cảnh sắc thiên nhiên với tâm trạng con người (1,0 điểm).',
+          'Cái “tôi” tác giả hiện lên nhạy cảm, tài hoa, tha thiết yêu thiên nhiên, yêu sự sống và nặng lòng với quê hương xứ sở (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'para',
+        q: 'Đoạn trích gợi lên cảm nhận về sự giao hòa giữa thiên nhiên và tâm hồn con người. Theo anh/chị, việc biết rung động trước vẻ đẹp của thiên nhiên có ý nghĩa như thế nào đối với giới trẻ hiện nay? (Trình bày đoạn văn 5 – 7 dòng).',
+        criteria: [
+          { label: 'Phân tích ý nghĩa đối với tâm hồn (cân bằng cảm xúc, giải tỏa áp lực, nuôi dưỡng lòng nhân ái)', pts: 0.75, keys: ['tâm hồn', 'cảm xúc', 'cân bằng', 'áp lực', 'thư thái', 'nhân ái', 'tinh tế'] },
+          { label: 'Liên hệ nhận thức & hành động bảo vệ thiên nhiên, môi trường sống', pts: 0.75, keys: ['bảo vệ', 'môi trường', 'thiên nhiên', 'trân trọng', 'giới trẻ', 'ý thức', 'sống xanh'] }
+        ],
+        rubric: [
+          '<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn gọn 5 – 7 dòng, lập luận chặt chẽ, đúng chính tả.',
+          '<b>Nội dung (1,5 điểm):</b> Nêu bật ý nghĩa: giúp cân bằng cảm xúc, giải tỏa áp lực nhịp sống hiện đại, nuôi dưỡng tâm hồn tinh tế (0,75đ) và nâng cao ý thức trân trọng, bảo vệ môi trường thiên nhiên (0,75đ).'
+        ]
+      }
+    ]
+  },
+
+  // 2. VĂN BẢN NGHỊ LUẬN
+  {
+    id: 'nl1',
+    category: 'nl',
+    code: 'Đề 4 • Nghị luận xã hội',
+    title: 'Bản lĩnh của người trẻ trước áp lực đồng trang lứa',
+    intro: 'Đọc văn bản sau và thực hiện các yêu cầu:',
+    isPoem: false,
+    passage: `<p>Trong thời đại mạng xã hội kết nối không khoảng cách, người trẻ dễ dàng nhìn thấy thành công rực rỡ của bạn bè cùng trang lứa: một học bổng danh giá, một dự án khởi nghiệp sớm hay những chuyến du lịch xa hoa. Từ đó, “áp lực đồng trang lứa” (peer pressure) âm thầm nảy sinh, khiến không ít người rơi vào vòng xoáy tự ti, lo âu và vội vã chạy theo những thước đo không thuộc về mình.</p>
+<p>Thực chất, mỗi con người là một bản thể độc lập với xuất phát điểm, năng lực và nhịp độ phát triển khác nhau. Loài hoa hướng dương rực rỡ dưới nắng trưa, nhưng hoa quỳnh lại chọn đêm khuya để tỏa hương thầm lặng. Nếu chỉ mải miết so sánh bước chạy của mình với đường đua của người khác, ta sẽ đánh mất niềm vui trên chính hành trình trưởng thành của bản thân. Áp lực đồng trang lứa chỉ thực sự trở thành động lực tích cực khi người trẻ biết chuyển hóa sự ngưỡng mộ thành tinh thần học hỏi, đồng thời giữ vững sự tỉnh táo để nhận diện giá trị cốt lõi của chính mình.</p>`,
+    source: '(Theo <i>Tạp chí Tâm lí học và Đời sống</i>, số tháng 10/2025)',
+    relevanceKeywords: ['áp lực', 'đồng trang lứa', 'người trẻ', 'mạng xã hội', 'tự ti', 'hướng dương', 'hoa quỳnh', 'trưởng thành', 'bản thân', 'động lực'],
+    questions: [
+      {
+        qType: 'detail',
+        q: 'Xác định luận đề của văn bản trên.',
+        criteria: [
+          { label: 'Nêu trúng đối tượng: Áp lực đồng trang lứa của người trẻ', pts: 1.0, keys: ['áp lực đồng trang lứa', 'đồng trang lứa', 'người trẻ', 'giới trẻ'] },
+          { label: 'Nêu trúng khía cạnh bàn luận: Cách nhận diện, thái độ ứng xử / chuyển hóa thành động lực', pts: 1.0, keys: ['nhận diện', 'thái độ', 'bản lĩnh', 'ứng xử', 'vượt qua', 'động lực', 'giá trị'] }
+        ],
+        rubric: [
+          '<b>Luận đề của văn bản:</b> Cách nhận diện và thái độ, bản lĩnh của người trẻ trước áp lực đồng trang lứa trong thời đại ngày nay (2,0 điểm).'
+        ]
+      },
+      {
+        qType: 'detail',
+        q: 'Theo đoạn trích, vì sao người trẻ dễ rơi vào trạng thái tự ti, lo âu trước thành công của bạn bè?',
+        criteria: [
+          { label: 'Do mạng xã hội kết nối khiến dễ thấy thành công rực rỡ của bạn bè', pts: 1.0, keys: ['mạng xã hội', 'thành công', 'bạn bè', 'nhìn thấy'] },
+          { label: 'Do tâm lí so sánh và vội vã chạy theo thước đo không thuộc về mình', pts: 1.0, keys: ['so sánh', 'thước đo', 'chạy theo', 'không thuộc về mình'] }
+        ],
+        rubric: [
+          'Vì mạng xã hội kết nối không khoảng cách khiến người trẻ dễ dàng nhìn thấy thành công rực rỡ của bạn bè cùng trang lứa (1,0 điểm).',
+          'Từ đó nảy sinh tâm lí so sánh và vội vã chạy theo những thước đo không thuộc về mình (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'device',
+        q: 'Phân tích tác dụng của việc sử dụng hình ảnh so sánh tương phản giữa <i>“hoa hướng dương”</i> và <i>“hoa quỳnh”</i> trong đoạn văn thứ hai.',
+        criteria: [
+          { label: 'Tác dụng diễn đạt: Giúp lí lẽ sinh động, giàu sức gợi hình, thuyết phục', pts: 1.0, keys: ['sinh động', 'gợi hình', 'thuyết phục', 'hấp dẫn', 'tương phản', 'đối lập'] },
+          { label: 'Tác dụng nội dung: Khẳng định mỗi cá nhân có thế mạnh, thời điểm tỏa sáng riêng', pts: 1.0, keys: ['tỏa sáng', 'thời điểm', 'giá trị riêng', 'khác nhau', 'độc lập', 'thế mạnh', 'khuôn mẫu'] }
+        ],
+        rubric: [
+          'Giúp lí lẽ nghị luận trở nên sinh động, giàu sức gợi hình, tránh sự khô khan giáo điều (1,0 điểm).',
+          'Làm sáng tỏ chân lí: mỗi cá nhân đều có thế mạnh, thời điểm tỏa sáng và giá trị riêng biệt; thành công không có một khuôn mẫu chung duy nhất (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'insight',
+        q: 'Anh/Chị hiểu như thế nào về nhận định: <i>“Nếu chỉ mải miết so sánh bước chạy của mình với đường đua của người khác, ta sẽ đánh mất niềm vui trên chính hành trình trưởng thành của bản thân”</i>?',
+        criteria: [
+          { label: 'Việc so sánh khập khiễng khiến ta tự ti, bỏ qua giá trị và tiến bộ của riêng mình', pts: 1.0, keys: ['so sánh', 'tự ti', 'tiến bộ', 'giá trị', 'riêng mình', 'đánh mất'] },
+          { label: 'Trưởng thành là hành trình riêng; biết trân trọng bản thân mới tìm thấy hạnh phúc', pts: 1.0, keys: ['trưởng thành', 'hành trình', 'trân trọng', 'hạnh phúc', 'niềm vui', 'hoàn thiện'] }
+        ],
+        rubric: [
+          'Khi quá chú tâm vào thành tích và lộ trình của người khác, con người dễ tự ti và bỏ qua những tiến bộ ý nghĩa của chính mình (1,0 điểm).',
+          'Trưởng thành là quá trình tự hoàn thiện bền bỉ; chỉ khi biết trân trọng hành trình riêng, mỗi người mới tìm thấy niềm vui và sự vững vàng nội tại (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'para',
+        q: 'Anh/Chị có đồng tình với quan điểm: <i>“Áp lực đồng trang lứa có thể trở thành động lực tích cực”</i> không? Vì sao? (Viết đoạn văn khoảng 5 – 7 dòng).',
+        criteria: [
+          { label: 'Bày tỏ rõ ràng quan điểm (đồng tình / đồng tình có điều kiện)', pts: 0.5, keys: ['đồng tình', 'tán thành', 'nhất trí', 'đúng đắn', 'không đồng tình'] },
+          { label: 'Lí giải thuyết phục cách biến áp lực thành động lực học hỏi, bứt phá bản thân', pts: 1.0, keys: ['học hỏi', 'động lực', 'cố gắng', 'nỗ lực', 'bứt phá', 'hoàn thiện', 'tích cực', 'tỉnh táo'] }
+        ],
+        rubric: [
+          '<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn 5 – 7 dòng, diễn đạt rành mạch, chuẩn chính tả.',
+          '<b>Nội dung (1,5 điểm):</b> Nêu rõ quan điểm cá nhân (0,5đ) và lí giải thuyết phục: khi biết nhìn thành công của bạn bè để học hỏi phương pháp, rèn kỉ luật thay vì tự ti, áp lực sẽ trở thành cú hích giúp bản thân tiến bộ (1,0đ).'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'nl2',
+    category: 'nl',
+    code: 'Đề 5 • Nghị luận xã hội',
+    title: 'Sức mạnh của sự tử tế trong đời sống hiện đại',
+    intro: 'Đọc đoạn trích sau và thực hiện các yêu cầu:',
+    isPoem: false,
+    passage: `<p>Sự tử tế không phải là một khái niệm trừu tượng nằm trong những cuốn sách đạo đức dày cộm, mà hiện hữu ngay trong những lựa chọn rất nhỏ của đời sống thường nhật. Đó là một lời cảm ơn chân thành dành cho người lao công quét rác lúc nửa đêm, là hành động nhường ghế trên chuyến xe buýt đông đúc, hay đơn giản là việc không hùa theo những bình luận ác ý trên không gian mạng.</p>
+<p>Có người cho rằng trong một xã hội cạnh tranh khốc liệt, sống tử tế đôi khi đồng nghĩa với việc tự nhận phần thiệt thòi về mình. Nhưng thực tế đã chứng minh điều ngược lại: sự tử tế không làm con người yếu đuối đi, mà tạo nên một trường năng lượng lành mạnh kết nối cộng đồng. Một hành động đẹp được trao đi sẽ đánh thức lòng trắc ẩn ở người khác, tạo thành hiệu ứng lan tỏa bền bỉ, giúp xã hội đứng vững trước những biến động và khủng hoảng.</p>`,
+    source: '(Trích <i>Sống tử tế giữa đời thường</i>, Nguyễn Minh Anh, NXB Trẻ, 2024)',
+    relevanceKeywords: ['tử tế', 'lời cảm ơn', 'lao công', 'nhường ghế', 'không gian mạng', 'thiệt thòi', 'lan tỏa', 'cộng đồng', 'bác bỏ', 'trắc ẩn'],
+    questions: [
+      {
+        qType: 'ident',
+        q: 'Xác định thao tác lập luận chủ yếu được sử dụng trong đoạn văn thứ hai.',
+        criteria: [
+          { label: 'Xác định đúng thao tác lập luận chủ yếu: Bác bỏ', pts: 1.5, keys: ['bác bỏ', 'phản bác'], antiKeys: ['giải thích', 'so sánh'] },
+          { label: 'Nêu thêm thao tác kết hợp (phân tích / chứng minh)', pts: 0.5, keys: ['phân tích', 'chứng minh', 'bình luận'] }
+        ],
+        rubric: [
+          '<b>Thao tác lập luận chủ yếu:</b> Bác bỏ (1,5 điểm), kết hợp với phân tích, chứng minh (0,5 điểm).'
+        ]
+      },
+      {
+        qType: 'detail',
+        q: 'Chỉ ra những biểu hiện của sự tử tế trong đời sống thường nhật được tác giả nêu ở đoạn văn thứ nhất.',
+        criteria: [
+          { label: 'Lời cảm ơn chân thành dành cho người lao công quét rác lúc nửa đêm', pts: 0.75, keys: ['cảm ơn', 'lao công', 'quét rác'] },
+          { label: 'Hành động nhường ghế trên chuyến xe buýt đông đúc', pts: 0.75, keys: ['nhường ghế', 'xe buýt'] },
+          { label: 'Không hùa theo những bình luận ác ý trên không gian mạng', pts: 0.5, keys: ['bình luận ác ý', 'không gian mạng', 'không hùa theo'] }
+        ],
+        rubric: [
+          'Lời cảm ơn chân thành dành cho người lao công quét rác lúc nửa đêm (0,75 điểm).',
+          'Hành động nhường ghế trên chuyến xe buýt đông đúc (0,75 điểm).',
+          'Không hùa theo những bình luận ác ý trên không gian mạng (0,5 điểm).'
+        ]
+      },
+      {
+        qType: 'device',
+        q: 'Việc tác giả dẫn ra ý kiến <i>“sống tử tế đôi khi đồng nghĩa với việc tự nhận phần thiệt thòi về mình”</i> rồi phản biện lại có tác dụng gì trong lập luận?',
+        criteria: [
+          { label: 'Tạo sự đối thoại trực diện với định kiến thực tế, tăng tính khách quan, thuyết phục', pts: 1.0, keys: ['đối thoại', 'khách quan', 'thuyết phục', 'thực tế', 'định kiến', 'trái chiều'] },
+          { label: 'Khẳng định sâu sắc hơn giá trị và sức mạnh lan tỏa của sự tử tế', pts: 1.0, keys: ['khẳng định', 'giá trị', 'lan tỏa', 'kết nối', 'sức mạnh', 'tử tế'] }
+        ],
+        rubric: [
+          'Tạo sự đối thoại trực diện với những băn khoăn, định kiến thực tế trong xã hội, giúp lập luận khách quan và thuyết phục hơn (1,0 điểm).',
+          'Qua việc bác bỏ quan niệm sai lầm đó, tác giả khẳng định sâu sắc hơn giá trị bền vững và sức mạnh lan tỏa của lòng tử tế (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'insight',
+        q: 'Nêu thông điệp chính mà tác giả muốn gửi gắm qua đoạn trích trên.',
+        criteria: [
+          { label: 'Sự tử tế bắt đầu từ những hành động nhỏ bé, thiết thực hằng ngày', pts: 1.0, keys: ['nhỏ bé', 'hằng ngày', 'thường nhật', 'giản dị', 'hành động'] },
+          { label: 'Hãy chủ động gieo mầm tử tế vì nó lan tỏa năng lượng tích cực gắn kết cộng đồng', pts: 1.0, keys: ['lan tỏa', 'cộng đồng', 'gắn kết', 'kết nối', 'trắc ẩn', 'yêu thương'] }
+        ],
+        rubric: [
+          'Sự tử tế bắt nguồn từ những hành động nhỏ bé, thiết thực hằng ngày chứ không phải điều gì xa vời (1,0 điểm).',
+          'Mỗi cá nhân hãy chủ động gieo mầm tử tế vì đó chính là sợi dây gắn kết và nâng đỡ cộng đồng vượt qua mọi khó khăn (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'para',
+        q: 'Từ gợi ý về việc <i>“không hùa theo những bình luận ác ý trên không gian mạng”</i>, anh/chị hãy viết đoạn văn (khoảng 5 – 7 dòng) đề xuất các việc làm cụ thể để xây dựng văn hóa ứng xử tử tế trên mạng xã hội hiện nay.',
+        criteria: [
+          { label: 'Đề xuất được ít nhất 2 hành động cụ thể trên mạng xã hội (kiểm chứng tin, ngôn từ văn minh, không bạo lực mạng...)', pts: 1.0, keys: ['kiểm chứng', 'ngôn từ', 'tôn trọng', 'lịch sự', 'bạo lực mạng', 'chia sẻ', 'lan tỏa', 'tích cực'] },
+          { label: 'Nêu được ý nghĩa của văn hóa ứng xử tử tế trên không gian mạng', pts: 0.5, keys: ['văn minh', 'lành mạnh', 'cộng đồng', 'môi trường mạng', 'trách nhiệm'] }
+        ],
+        rubric: [
+          '<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn 5 – 7 dòng, diễn đạt rành mạch, đúng chuẩn mực.',
+          '<b>Nội dung (1,5 điểm):</b> Đề xuất các hành động thiết thực như kiểm chứng thông tin, dùng ngôn từ tôn trọng, không công kích cá nhân (1,0đ) và nêu ý nghĩa xây dựng môi trường mạng lành mạnh (0,5đ).'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'nl3',
+    category: 'nl',
+    code: 'Đề 6 • Nghị luận văn học',
+    title: 'Sức sống vượt thời gian của tác phẩm văn học',
+    intro: 'Đọc đoạn trích sau và thực hiện các yêu cầu:',
+    isPoem: false,
+    passage: `<p>Một tác phẩm văn học chân chính không bao giờ chỉ là bản sao chép khô cứng của hiện thực đời sống. Nhà văn, bằng trái tim nhạy cảm và lăng kính nghệ thuật độc đáo, đã chưng cất từ dòng chảy bề bộn của cuộc đời những hạt ngọc lung linh mang vẻ đẹp nhân bản sâu xa. Chính vì thế, tác phẩm nghệ thuật có khả năng vượt qua giới hạn chật hẹp của không gian và thời gian, đối thoại với nhiều thế hệ bạn đọc ở những thời đại khác nhau.</p>
+<p>Tuy nhiên, đời sống của một tác phẩm văn học không tự khép lại khi nhà văn đặt dấu chấm hết trên trang bản thảo. Tác phẩm chỉ thực sự hồi sinh và tỏa sáng khi gặp gỡ tâm hồn đồng điệu của người đọc. Mỗi độc giả, bằng vốn sống, trải nghiệm và khát vọng riêng, sẽ tiếp tục đồng sáng tạo, khám phá những tầng nghĩa mới mẻ ẩn sau lớp ngôn từ nghệ thuật.</p>`,
+    source: '(Trích <i>Bàn về tiếp nhận văn học</i>, Lê Ngọc Trà, NXB Giáo dục)',
+    relevanceKeywords: ['tác phẩm', 'văn học', 'nhà văn', 'hạt ngọc', 'nhân bản', 'người đọc', 'đồng sáng tạo', 'nghị luận', 'tiếp nhận', 'tầng nghĩa'],
+    questions: [
+      {
+        qType: 'ident',
+        q: 'Xác định phương thức biểu đạt chính và vấn đề nghị luận của đoạn trích.',
+        criteria: [
+          { label: 'Xác định đúng phương thức biểu đạt chính: Nghị luận', pts: 1.0, keys: ['nghị luận'], antiKeys: ['tự sự', 'biểu cảm', 'thuyết minh'] },
+          { label: 'Xác định vấn đề nghị luận: Sức sống tác phẩm văn học & vai trò của sáng tạo, tiếp nhận', pts: 1.0, keys: ['sức sống', 'tác phẩm', 'tiếp nhận', 'người đọc', 'sáng tạo', 'vượt thời gian'] }
+        ],
+        rubric: [
+          '<b>Phương thức biểu đạt chính:</b> Nghị luận (1,0 điểm).',
+          '<b>Vấn đề nghị luận:</b> Bản chất sáng tạo và vai trò của quá trình tiếp nhận làm nên sức sống lâu bền của tác phẩm văn học (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'detail',
+        q: 'Theo đoạn trích, yếu tố nào giúp tác phẩm nghệ thuật có khả năng vượt qua giới hạn của không gian và thời gian?',
+        criteria: [
+          { label: 'Nhờ trái tim nhạy cảm và lăng kính nghệ thuật độc đáo của nhà văn', pts: 1.0, keys: ['trái tim nhạy cảm', 'lăng kính', 'nhà văn', 'chưng cất'] },
+          { label: 'Tạo nên những giá trị mang vẻ đẹp nhân bản sâu xa', pts: 1.0, keys: ['nhân bản', 'hạt ngọc', 'giá trị', 'sâu xa'] }
+        ],
+        rubric: [
+          'Nhờ nhà văn bằng trái tim nhạy cảm và lăng kính nghệ thuật độc đáo (1,0 điểm) đã chưng cất từ đời sống những giá trị mang vẻ đẹp nhân bản sâu xa (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'device',
+        q: 'Giải thích ý nghĩa hình ảnh ẩn dụ <i>“những hạt ngọc lung linh mang vẻ đẹp nhân bản sâu xa”</i> trong đoạn văn thứ nhất.',
+        criteria: [
+          { label: '“Hạt ngọc lung linh” biểu tượng cho giá trị tư tưởng – nghệ thuật tinh túy', pts: 1.0, keys: ['tinh túy', 'giá trị', 'nghệ thuật', 'tư tưởng', 'kết tinh', 'chắt lọc'] },
+          { label: 'Nhấn mạnh chiều sâu nhân văn, ngợi ca vẻ đẹp tâm hồn con người', pts: 1.0, keys: ['nhân văn', 'nhân bản', 'con người', 'tâm hồn', 'ngợi ca', 'khát vọng'] }
+        ],
+        rubric: [
+          '<i>“Hạt ngọc lung linh”</i> tượng trưng cho những giá trị tư tưởng và nghệ thuật tinh túy được nhà văn chắt lọc từ hiện thực đời sống (1,0 điểm).',
+          'Nhấn mạnh chiều sâu nhân văn – sự trân trọng, ngợi ca vẻ đẹp tâm hồn và khát vọng cao đẹp của con người (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'insight',
+        q: 'Nhận xét quan điểm của tác giả về vai trò của người đọc đối với đời sống của một tác phẩm văn học.',
+        criteria: [
+          { label: 'Khẳng định quan điểm đúng đắn, sâu sắc: người đọc là chủ thể đồng sáng tạo', pts: 1.0, keys: ['đúng đắn', 'sâu sắc', 'đồng sáng tạo', 'chủ động', 'hồi sinh', 'tỏa sáng'] },
+          { label: 'Sự đối thoại, trải nghiệm của độc giả làm giàu thêm tầng nghĩa và sức sống tác phẩm', pts: 1.0, keys: ['tầng nghĩa', 'trải nghiệm', 'đối thoại', 'sức sống', 'làm giàu', 'đa chiều'] }
+        ],
+        rubric: [
+          'Quan điểm đúng đắn, sâu sắc: người đọc không tiếp nhận thụ động mà giữ vai trò <i>“đồng sáng tạo”</i> giúp tác phẩm hồi sinh (1,0 điểm).',
+          'Chính sự đối thoại và cách lí giải từ trải nghiệm của độc giả làm giàu thêm tầng nghĩa và kéo dài sức sống cho tác phẩm (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'para',
+        q: 'Từ nhận định tác phẩm văn học chỉ thực sự tỏa sáng khi gặp gỡ tâm hồn đồng điệu của người đọc, anh/chị hãy viết đoạn văn (khoảng 5 – 7 dòng) chia sẻ kinh nghiệm để đọc hiểu một tác phẩm văn học hiệu quả.',
+        criteria: [
+          { label: 'Nêu được các phương pháp đọc hiệu quả (đọc kĩ ngôn từ, đặt trong bối cảnh, liên hệ bản thân...)', pts: 1.0, keys: ['đọc chậm', 'đọc kĩ', 'ngôn từ', 'bối cảnh', 'trải nghiệm', 'liên hệ', 'suy ngẫm', 'cảm nhận'] },
+          { label: 'Thể hiện sự chủ động đối thoại, đồng cảm với tác phẩm', pts: 0.5, keys: ['đồng cảm', 'đối thoại', 'tác giả', 'khám phá', 'tầng nghĩa'] }
+        ],
+        rubric: [
+          '<b>Hình thức (0,5 điểm):</b> Trình bày đoạn văn 5 – 7 dòng, ngôn ngữ trong sáng, mạch lạc.',
+          '<b>Nội dung (1,5 điểm):</b> Chia sẻ cụ thể phương pháp đọc (đọc chậm cảm nhận ngôn từ, tìm hiểu bối cảnh, liên hệ trải nghiệm sống) (1,0đ) và tinh thần chủ động đồng cảm, đối thoại với tác phẩm (0,5đ).'
+        ]
+      }
+    ]
+  },
+
+  // 3. VĂN BẢN THÔNG TIN
+  {
+    id: 'tt1',
+    category: 'tt',
+    code: 'Đề 7 • Văn bản thông tin tổng hợp',
+    title: 'Thực trạng rác thải nhựa đại dương và giải pháp kinh tế tuần hoàn',
+    intro: 'Đọc văn bản thông tin sau và thực hiện các yêu cầu:',
+    isPoem: false,
+    passage: `<p><b>1. Báo động từ những con số biết nói</b></p>
+<p>Theo báo cáo của Chương trình Môi trường Liên hợp quốc (UNEP), mỗi năm thế giới sản xuất khoảng 430 triệu tấn nhựa, trong đó hơn hai phần ba là các sản phẩm dùng một lần nhanh chóng trở thành rác thải. Ước tính có từ 11 đến 14 triệu tấn rác thải nhựa đổ ra đại dương hằng năm, đe dọa trực tiếp đến hơn 800 loài sinh vật biển và xâm nhập vào chuỗi thức ăn của con người dưới dạng hạt vi nhựa.</p>
+<table class="info-table">
+  <tr><th>Khu vực / Tiêu chí</th><th>Tỉ lệ rác nhựa phát sinh</th><th>Tỉ lệ được tái chế</th></tr>
+  <tr><td>Toàn cầu (trung bình)</td><td>100% (~430 triệu tấn/năm)</td><td>~ 9%</td></tr>
+  <tr><td>Nhóm bao bì nhựa dùng một lần</td><td>36% tổng lượng nhựa</td><td>&lt; 14%</td></tr>
+</table>
+<p><b>2. Chuyển dịch sang mô hình kinh tế tuần hoàn</b></p>
+<p>Để giải quyết tận gốc cuộc khủng hoảng ô nhiễm trắng, nhiều quốc gia đang từng bước thay thế mô hình kinh tế tuyến tính (“khai thác – sản xuất – thải bỏ”) bằng mô hình kinh tế tuần hoàn. Theo đó, vật liệu nhựa được thiết kế để tái sử dụng nhiều lần, phân loại tại nguồn và tái chế thành nguyên liệu đầu vào cho chu trình sản xuất mới, giảm thiểu tối đa lượng chất thải xả ra môi trường tự nhiên.</p>`,
+    source: '(Tổng hợp từ <i>Báo cáo Môi trường Toàn cầu UNEP</i>, 2025)',
+    relevanceKeywords: ['nhựa', 'rác thải', '36%', '14%', 'bảng', 'số liệu', 'kinh tế tuyến tính', 'kinh tế tuần hoàn', 'tái chế', 'thông tin'],
+    questions: [
+      {
+        qType: 'ident',
+        q: 'Xác định kiểu văn bản và các phương tiện phi ngôn ngữ được sử dụng trong văn bản trên.',
+        criteria: [
+          { label: 'Xác định đúng kiểu văn bản: Văn bản thông tin', pts: 1.0, keys: ['văn bản thông tin', 'thông tin', 'thuyết minh'], antiKeys: ['biểu cảm', 'tự sự'] },
+          { label: 'Xác định phương tiện phi ngôn ngữ: Bảng số liệu thống kê', pts: 1.0, keys: ['bảng', 'số liệu', 'thống kê', 'phi ngôn ngữ'] }
+        ],
+        rubric: [
+          '<b>Kiểu văn bản:</b> Văn bản thông tin (thuyết minh tổng hợp) (1,0 điểm).',
+          '<b>Phương tiện phi ngôn ngữ:</b> Bảng số liệu thống kê (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'detail',
+        q: 'Dựa vào bảng số liệu, hãy cho biết nhóm bao bì nhựa dùng một lần chiếm bao nhiêu phần trăm tổng lượng nhựa và tỉ lệ được tái chế là bao nhiêu?',
+        criteria: [
+          { label: 'Nêu đúng tỉ lệ phát sinh: 36% tổng lượng nhựa', pts: 1.0, keys: ['36%'] },
+          { label: 'Nêu đúng tỉ lệ tái chế: dưới 14% (< 14%)', pts: 1.0, keys: ['14%', 'dưới 14'] }
+        ],
+        rubric: [
+          'Chiếm <b>36%</b> tổng lượng nhựa toàn cầu (1,0 điểm).',
+          'Tỉ lệ được tái chế đạt mức <b>dưới 14% (&lt; 14%)</b> (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'device',
+        q: 'Nêu tác dụng của việc kết hợp số liệu thống kê và bảng biểu trong mục 1 của văn bản.',
+        criteria: [
+          { label: 'Tăng tính xác thực, khách quan, độ tin cậy cao cho thông tin', pts: 1.0, keys: ['xác thực', 'khách quan', 'tin cậy', 'chính xác', 'khoa học'] },
+          { label: 'Trực quan hóa mức độ báo động của rác thải nhựa & tỉ lệ tái chế thấp', pts: 1.0, keys: ['trực quan', 'so sánh', 'nghiêm trọng', 'báo động', 'chênh lệch', 'dễ hiểu'] }
+        ],
+        rubric: [
+          'Cung cấp thông tin định lượng chính xác, khách quan, có độ tin cậy cao (1,0 điểm).',
+          'Giúp người đọc trực quan hóa mức độ nghiêm trọng của rác thải nhựa và sự chênh lệch đáng báo động giữa lượng phát sinh với tỉ lệ tái chế (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'insight',
+        q: 'Phân biệt điểm khác nhau cốt lõi giữa mô hình <i>“kinh tế tuyến tính”</i> và mô hình <i>“kinh tế tuần hoàn”</i> được đề cập trong văn bản.',
+        criteria: [
+          { label: 'Kinh tế tuyến tính: vận hành một chiều (khai thác – sản xuất – thải bỏ), gây nhiều rác thải', pts: 1.0, keys: ['tuyến tính', 'khai thác', 'thải bỏ', 'một chiều', 'ô nhiễm'] },
+          { label: 'Kinh tế tuần hoàn: khép kín (tái sử dụng, phân loại, tái chế thành nguyên liệu mới)', pts: 1.0, keys: ['tuần hoàn', 'tái sử dụng', 'tái chế', 'khép kín', 'nguyên liệu mới', 'giảm thiểu'] }
+        ],
+        rubric: [
+          '<b>Kinh tế tuyến tính:</b> Vận hành theo một chiều <i>“khai thác – sản xuất – thải bỏ”</i>, tạo lượng rác thải lớn gây ô nhiễm (1,0 điểm).',
+          '<b>Kinh tế tuần hoàn:</b> Thiết kế vật liệu theo vòng khép kín để tái sử dụng, phân loại và tái chế thành nguyên liệu đầu vào mới (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'para',
+        q: 'Là một học sinh lớp 12, anh/chị hãy viết đoạn văn (khoảng 5 – 7 dòng) đề xuất những hành động thiết thực trong sinh hoạt học đường để giảm thiểu rác thải nhựa dùng một lần.',
+        criteria: [
+          { label: 'Đề xuất được các hành động cụ thể tại trường học (bình nước cá nhân, hộp cơm, phân loại rác...)', pts: 1.0, keys: ['bình nước', 'hộp đựng', 'phân loại rác', 'tái sử dụng', 'túi vải', 'chai nhựa', 'ống hút', 'hạn chế'] },
+          { label: 'Nêu ý nghĩa lan tỏa thói quen sống xanh tới bạn bè, trường lớp', pts: 0.5, keys: ['tuyên truyền', 'lan tỏa', 'sống xanh', 'môi trường', 'học đường', 'ý thức'] }
+        ],
+        rubric: [
+          '<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn 5 – 7 dòng, diễn đạt rõ ý, đúng chính tả.',
+          '<b>Nội dung (1,5 điểm):</b> Đề xuất các hành động khả thi như dùng bình nước cá nhân, hộp đựng thức ăn, phân loại rác tại lớp (1,0đ) và lan tỏa ý thức bảo vệ môi trường tới bạn bè (0,5đ).'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'tt2',
+    category: 'tt',
+    code: 'Đề 8 • Văn bản thông tin khoa học – công nghệ',
+    title: 'Trí tuệ nhân tạo tạo sinh (Generative AI) và kĩ năng học tập của thế hệ Gen Z',
+    intro: 'Đọc văn bản thông tin sau và thực hiện các yêu cầu:',
+    isPoem: false,
+    passage: `<p>Sự bùng nổ của các công cụ Trí tuệ nhân tạo tạo sinh (Generative AI) đang làm thay đổi sâu sắc phương thức tiếp cận tri thức của học sinh phổ thông. Chỉ với vài câu lệnh (prompt), người học có thể tóm tắt tài liệu, giải thích khái niệm phức tạp hoặc xây dựng dàn ý bài viết trong vài giây. Theo khảo sát năm 2025 tại 15 trường THPT ở các đô thị lớn, có tới 78% học sinh từng sử dụng công cụ AI để hỗ trợ việc học tập hằng tuần.</p>
+<p>Tuy nhiên, các chuyên gia giáo dục cũng đưa ra cảnh báo về hiện tượng “ảo giác thông tin” (AI tự tạo ra dữ liệu sai lệch nhưng diễn đạt rất trôi chảy) và nguy cơ suy giảm tư duy phản biện nếu học sinh sao chép thụ động. Để làm chủ công nghệ, người học cần coi AI là trợ lí gợi mở ý tưởng thay vì công cụ làm thay bài tập, đồng thời luôn đối chiếu kết quả với sách giáo khoa và các nguồn học liệu chính thống.</p>`,
+    source: '(Theo <i>Báo Giáo dục và Thời đại</i>, chuyên mục Công nghệ số, 2025)',
+    relevanceKeywords: ['ai', 'trí tuệ nhân tạo', 'ảo giác thông tin', '78%', '15 trường', 'học tập', 'tư duy phản biện', 'kiểm chứng', 'sách giáo khoa'],
+    questions: [
+      {
+        qType: 'detail',
+        q: 'Xác định mục đích chính của văn bản thông tin trên.',
+        criteria: [
+          { label: 'Cung cấp thông tin về lợi ích, thực trạng dùng AI trong học tập của học sinh', pts: 1.0, keys: ['lợi ích', 'thực trạng', 'học tập', 'sử dụng ai', 'trí tuệ nhân tạo'] },
+          { label: 'Cảnh báo rủi ro và định hướng cách sử dụng AI hiệu quả, chủ động', pts: 1.0, keys: ['cảnh báo', 'rủi ro', 'định hướng', 'hiệu quả', 'làm chủ', 'cách sử dụng'] }
+        ],
+        rubric: [
+          'Cung cấp thông tin khách quan về lợi ích và thực trạng sử dụng công cụ AI trong học tập của học sinh (1,0 điểm).',
+          'Đồng thời cảnh báo rủi ro và định hướng cách sử dụng AI hiệu quả, chủ động (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'detail',
+        q: 'Theo văn bản, hiện tượng <i>“ảo giác thông tin”</i> ở các công cụ AI được hiểu là gì?',
+        criteria: [
+          { label: 'AI tự tạo ra dữ liệu, thông tin sai lệch', pts: 1.0, keys: ['sai lệch', 'tự tạo', 'không chính xác', 'bịa đặt'] },
+          { label: 'Nhưng lại diễn đạt rất trôi chảy khiến người dùng dễ tin nhầm', pts: 1.0, keys: ['trôi chảy', 'diễn đạt', 'tin nhầm', 'mượt mà'] }
+        ],
+        rubric: [
+          'Là hiện tượng công cụ AI tự tạo ra những dữ liệu sai lệch (1,0 điểm) nhưng lại được diễn đạt rất trôi chảy, dễ khiến người dùng tin nhầm (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'device',
+        q: 'Nêu vai trò của các thông tin định lượng (<i>“năm 2025”, “15 trường THPT”, “78% học sinh”</i>) trong đoạn văn thứ nhất.',
+        criteria: [
+          { label: 'Tăng tính xác thực, khách quan và độ tin cậy cho thông tin', pts: 1.0, keys: ['xác thực', 'khách quan', 'tin cậy', 'chính xác', 'thuyết phục'] },
+          { label: 'Chứng minh mức độ phổ biến nhanh chóng của AI trong học đường', pts: 1.0, keys: ['phổ biến', 'rộng rãi', 'ảnh hưởng', 'minh chứng', 'thực tế'] }
+        ],
+        rubric: [
+          'Tăng tính xác thực, khách quan và sức thuyết phục cho thông tin được trình bày (1,0 điểm).',
+          'Cho thấy mức độ phổ biến nhanh chóng và tầm ảnh hưởng rộng lớn của công cụ AI đối với học sinh THPT hiện nay (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'insight',
+        q: 'Nhận xét thái độ, quan điểm của tác giả văn bản đối với việc ứng dụng Trí tuệ nhân tạo trong học tập.',
+        criteria: [
+          { label: 'Khách quan, tỉnh táo: ghi nhận mặt tích cực, tiện ích của AI', pts: 1.0, keys: ['khách quan', 'tỉnh táo', 'công tâm', 'tích cực', 'ghi nhận', 'hữu ích'] },
+          { label: 'Thẳng thắn cảnh báo sự lệ thuộc và đề cao tư duy phản biện của người học', pts: 1.0, keys: ['cảnh báo', 'lệ thuộc', 'tư duy phản biện', 'chủ động', 'đề cao', 'cân bằng'] }
+        ],
+        rubric: [
+          'Thái độ khách quan, tỉnh táo và xây dựng: ghi nhận sự hỗ trợ hữu ích của AI trong việc tra cứu, gợi mở tri thức (1,0 điểm).',
+          'Đồng thời thẳng thắn cảnh báo nguy cơ lệ thuộc công nghệ và đề cao vai trò chủ động, tư duy phản biện của người học (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'para',
+        q: 'Anh/Chị hãy viết đoạn văn (khoảng 5 – 7 dòng) chia sẻ nguyên tắc sử dụng AI hiệu quả và trung thực trong quá trình ôn tập của bản thân.',
+        criteria: [
+          { label: 'Nêu nguyên tắc sử dụng AI hỗ trợ tư duy (tự suy nghĩ trước, dùng để gợi mở, không sao chép)', pts: 1.0, keys: ['gợi mở', 'không sao chép', 'tự suy nghĩ', 'tư duy', 'trung thực', 'hỗ trợ', 'làm thay'] },
+          { label: 'Nêu nguyên tắc kiểm chứng, đối chiếu thông tin với tài liệu chuẩn', pts: 0.5, keys: ['kiểm chứng', 'đối chiếu', 'sách giáo khoa', 'chính thống', 'chính xác'] }
+        ],
+        rubric: [
+          '<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn 5 – 7 dòng, lập luận thuyết phục, không lỗi chính tả.',
+          '<b>Nội dung (1,5 điểm):</b> Nêu rõ nguyên tắc tự suy nghĩ trước, không sao chép thụ động (1,0đ) và luôn đối chiếu, kiểm chứng thông tin với nguồn học liệu chính thống (0,5đ).'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'tt3',
+    category: 'tt',
+    code: 'Đề 9 • Văn bản thông tin văn hóa – di sản',
+    title: 'Số hóa di sản văn hóa – Nhịp cầu nối quá khứ với tương lai',
+    intro: 'Đọc văn bản thông tin sau và thực hiện các yêu cầu:',
+    isPoem: false,
+    passage: `<p>Trước tác động của thời gian, biến đổi khí hậu và quá trình đô thị hóa, nhiều di sản văn hóa vật thể lẫn phi vật thể đứng trước nguy cơ mai một. Ứng dụng công nghệ quét laser 3D, thực tế ảo (VR) và thực tế tăng cường (AR) để số hóa di sản đang trở thành hướng đi chiến lược tại Việt Nam. Hàng trăm di tích lịch sử, bảo tàng và làn điệu dân ca truyền thống đã được lưu trữ trên nền tảng dữ liệu số mở.</p>
+<p>Không chỉ dừng lại ở nhiệm vụ bảo tồn nguyên trạng các thông số kiến trúc phục vụ công tác trùng tu, số hóa di sản còn mở ra không gian trải nghiệm tương tác sống động. Chỉ cần một chiếc điện thoại thông minh, du khách và học sinh ở bất cứ đâu cũng có thể tham quan Hoàng thành Thăng Long hay lắng nghe nhã nhạc cung đình Huế với thuyết minh đa ngôn ngữ, góp phần quảng bá bản sắc Việt ra thế giới.</p>`,
+    source: '(Theo <i>Cổng thông tin Bộ Văn hóa, Thể thao và Du lịch</i>, 2025)',
+    relevanceKeywords: ['số hóa', 'di sản', 'laser 3d', 'vr', 'ar', 'thực tế ảo', 'bảo tồn', 'quảng bá', 'quá khứ', 'tương lai'],
+    questions: [
+      {
+        qType: 'detail',
+        q: 'Xác định cách triển khai thông tin chủ yếu của văn bản trên.',
+        criteria: [
+          { label: 'Trình bày theo quan hệ nguyên nhân – kết quả (hoặc vấn đề – giải pháp)', pts: 2.0, keys: ['nguyên nhân', 'kết quả', 'vấn đề', 'giải pháp', 'từ nguy cơ'] }
+        ],
+        rubric: [
+          '<b>Cách triển khai thông tin:</b> Trình bày theo quan hệ nguyên nhân – kết quả (từ nguy cơ mai một di sản dẫn đến giải pháp số hóa và những lợi ích thiết thực mang lại) (2,0 điểm).'
+        ]
+      },
+      {
+        qType: 'detail',
+        q: 'Liệt kê các công nghệ được ứng dụng để số hóa di sản văn hóa nêu trong đoạn văn thứ nhất.',
+        criteria: [
+          { label: 'Công nghệ quét laser 3D', pts: 0.75, keys: ['laser 3d', '3d', 'quét laser'] },
+          { label: 'Thực tế ảo (VR) và thực tế tăng cường (AR)', pts: 0.75, keys: ['vr', 'ar', 'thực tế ảo', 'thực tế tăng cường'] },
+          { label: 'Nền tảng dữ liệu số mở', pts: 0.5, keys: ['dữ liệu số', 'nền tảng'] }
+        ],
+        rubric: [
+          'Công nghệ quét laser 3D (0,75 điểm).',
+          'Thực tế ảo (VR) và thực tế tăng cường (AR) (0,75 điểm).',
+          'Nền tảng dữ liệu số mở (0,5 điểm).'
+        ]
+      },
+      {
+        qType: 'insight',
+        q: 'Theo văn bản, việc số hóa di sản văn hóa mang lại hai giá trị cơ bản nào?',
+        criteria: [
+          { label: 'Giá trị bảo tồn nguyên trạng thông số kiến trúc, nghệ thuật phục vụ trùng tu', pts: 1.0, keys: ['bảo tồn', 'nguyên trạng', 'lưu giữ', 'trùng tu', 'mai một'] },
+          { label: 'Giá trị trải nghiệm tương tác và quảng bá bản sắc văn hóa ra thế giới', pts: 1.0, keys: ['trải nghiệm', 'quảng bá', 'lan tỏa', 'tương tác', 'bản sắc', 'du khách'] }
+        ],
+        rubric: [
+          '<b>Giá trị bảo tồn:</b> Lưu giữ nguyên trạng các thông số kiến trúc, nghệ thuật truyền thống phục vụ công tác trùng tu lâu dài (1,0 điểm).',
+          '<b>Giá trị quảng bá, trải nghiệm:</b> Tạo không gian trải nghiệm tương tác sống động, giúp quảng bá bản sắc văn hóa Việt ra thế giới (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'device',
+        q: 'Giải thích ý nghĩa hình ảnh <i>“Nhịp cầu nối quá khứ với tương lai”</i> ở nhan đề văn bản.',
+        criteria: [
+          { label: 'Công nghệ số hóa là cầu nối gắn kết di sản truyền thống (quá khứ) với thế hệ trẻ hiện đại (tương lai)', pts: 1.0, keys: ['cầu nối', 'kết nối', 'quá khứ', 'tương lai', 'truyền thống', 'hiện đại', 'thế hệ trẻ'] },
+          { label: 'Thể hiện tư duy bảo tồn năng động, đưa di sản hòa nhập dòng chảy thời đại', pts: 1.0, keys: ['hòa nhập', 'năng động', 'sức sống', 'thời đại', 'lưu truyền', 'phát huy'] }
+        ],
+        rubric: [
+          'Khẳng định công nghệ số hóa đóng vai trò cầu nối gắn kết giá trị văn hóa truyền thống của cha ông (quá khứ) với thế hệ trẻ hôm nay và mai sau (tương lai) (1,0 điểm).',
+          'Thể hiện tư duy bảo tồn năng động: đưa di sản hòa nhập vào dòng chảy thời đại số (1,0 điểm).'
+        ]
+      },
+      {
+        qType: 'para',
+        q: 'Theo anh/chị, ngoài việc trải nghiệm trên nền tảng số, thế hệ trẻ cần làm gì để giữ gìn sức sống thực chất cho các di sản văn hóa dân tộc? (Viết đoạn văn khoảng 5 – 7 dòng).',
+        criteria: [
+          { label: 'Đề xuất hành động gắn với thực tế (trực tiếp tham quan, ứng xử văn minh tại di tích, học hỏi nghệ thuật truyền thống)', pts: 1.0, keys: ['tham quan', 'trực tiếp', 'di tích', 'văn minh', 'truyền thống', 'tìm hiểu', 'câu lạc bộ', 'giữ gìn'] },
+          { label: 'Thể hiện tinh thần tự hào và chủ động lan tỏa giá trị di sản', pts: 0.5, keys: ['tự hào', 'lan tỏa', 'giới thiệu', 'bản sắc', 'trách nhiệm', 'thế hệ trẻ'] }
+        ],
+        rubric: [
+          '<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn 5 – 7 dòng, diễn đạt tự nhiên, giàu cảm xúc.',
+          '<b>Nội dung (1,5 điểm):</b> Nêu các hành động thực tế như trực tiếp tham quan, ứng xử văn minh tại di tích, tham gia bảo tồn nghệ thuật dân gian (1,0đ) và lan tỏa niềm tự hào bản sắc dân tộc (0,5đ).'
+        ]
+      }
+    ]
+  }
+];
+
+// KHO NGỮ LIỆU & CÂU HỎI ĐỘNG CHO BÀI KIỂM TRA NGẪU NHIÊN 30 PHÚT (5 CÂU x 2,0 ĐIỂM = 10,0 ĐIỂM)
+const EXAM_RANDOM_BANK = [
+  {
+    genreTag: 'Văn bản văn học (Thơ tự do)',
+    intro: 'Đọc đoạn thơ sau và thực hiện các yêu cầu bên dưới:',
+    isPoem: true,
+    passage: `<p>Có những ngày con trở về bên mẹ<br>Nghe tiếng võng trưa kẽo kẹt hiên nhà<br>Bát canh rau đay ngọt lành hương quê cũ<br>Lắng dịu trong con bao bão giông đường xa.</p>
+<p>Tóc mẹ bạc thêm sau từng mùa gió bấc<br>Đôi vai gầy gánh trọn cả tuổi thơ con<br>Mẹ chẳng nói lời yêu thương hoa mĩ<br>Chỉ lặng thầm thắp sáng những lối mòn.</p>
+<p>Mai con đi giữa phố phường rộng lớn<br>Ánh đèn hoa rực rỡ chẳng bằng ngọn lửa bếp quê hương<br>Nơi có mẹ vẫn từng chiều ngóng đợi<br>Giữ cho con một bến đỗ bình yên.</p>`,
+    source: '(Trích <i>Bến đỗ bình yên</i>, Nguyễn Minh Tâm, Tuyển tập Thơ trẻ 2024)',
+    relevanceKeywords: ['mẹ', 'con', 'quê hương', 'võng', 'canh rau đay', 'tóc mẹ', 'vai gầy', 'lối mòn', 'bếp', 'bến đỗ', 'tự do', 'biểu cảm'],
+    tier1: [
+      {
+        qType: 'ident',
+        q: 'Xác định thể thơ và phương thức biểu đạt chính của đoạn thơ trên.',
+        criteria: [
+          { label: 'Xác định đúng thể thơ: Tự do', pts: 1.0, keys: ['tự do'], antiKeys: ['lục bát', 'bảy chữ', 'tám chữ', 'năm chữ'] },
+          { label: 'Xác định đúng phương thức biểu đạt chính: Biểu cảm', pts: 1.0, keys: ['biểu cảm'], antiKeys: ['tự sự', 'nghị luận', 'thuyết minh'] }
+        ],
+        rubric: ['<b>Thể thơ:</b> Tự do (1,0 điểm).', '<b>Phương thức biểu đạt chính:</b> Biểu cảm (1,0 điểm).']
+      },
+      {
+        qType: 'ident',
+        q: 'Xác định nhân vật trữ tình và đối tượng trữ tình được thể hiện trong đoạn thơ.',
+        criteria: [
+          { label: 'Nhân vật trữ tình: Người con xa quê trở về thăm nhà (xưng “con”)', pts: 1.0, keys: ['người con', 'nhân vật con', 'xưng con'] },
+          { label: 'Đối tượng trữ tình: Người mẹ và quê hương', pts: 1.0, keys: ['người mẹ', 'mẹ', 'quê hương'] }
+        ],
+        rubric: ['<b>Nhân vật trữ tình:</b> Người con xa quê trở về (1,0 điểm).', '<b>Đối tượng trữ tình:</b> Người mẹ tần tảo và mái ấm quê hương (1,0 điểm).']
+      }
+    ],
+    tier2: [
+      {
+        qType: 'detail',
+        q: 'Chỉ ra những hình ảnh gắn với không gian quê nhà bình dị xuất hiện trong khổ thơ thứ nhất.',
+        criteria: [
+          { label: 'Tiếng võng trưa kẽo kẹt hiên nhà', pts: 1.0, keys: ['tiếng võng', 'võng trưa', 'hiên nhà'] },
+          { label: 'Bát canh rau đay ngọt lành hương quê cũ', pts: 1.0, keys: ['canh rau đay', 'rau đay', 'hương quê'] }
+        ],
+        rubric: ['<i>“tiếng võng trưa kẽo kẹt hiên nhà”</i> (1,0 điểm).', '<i>“bát canh rau đay ngọt lành hương quê cũ”</i> (1,0 điểm).']
+      },
+      {
+        qType: 'detail',
+        q: 'Tìm những từ ngữ, hình ảnh khắc họa sự tần tảo, hi sinh thầm lặng của người mẹ trong khổ thơ thứ hai.',
+        criteria: [
+          { label: 'Tóc mẹ bạc thêm sau từng mùa gió bấc / Đôi vai gầy gánh trọn tuổi thơ con', pts: 1.0, keys: ['tóc mẹ bạc', 'vai gầy', 'gánh trọn'] },
+          { label: 'Chẳng nói lời yêu thương hoa mĩ / Lặng thầm thắp sáng những lối mòn', pts: 1.0, keys: ['lặng thầm', 'thắp sáng', 'lối mòn', 'hoa mĩ'] }
+        ],
+        rubric: ['<i>“tóc mẹ bạc thêm sau từng mùa gió bấc”</i>, <i>“đôi vai gầy gánh trọn cả tuổi thơ con”</i> (1,0 điểm).', '<i>“chẳng nói lời yêu thương hoa mĩ”</i>, <i>“lặng thầm thắp sáng những lối mòn”</i> (1,0 điểm).']
+      }
+    ],
+    tier3: [
+      {
+        qType: 'device',
+        q: 'Nêu hiệu quả nghệ thuật của biện pháp tu từ đối lập được sử dụng trong hai dòng thơ: <i>“Ánh đèn hoa rực rỡ chẳng bằng ngọn lửa bếp quê hương / Nơi có mẹ vẫn từng chiều ngóng đợi”</i>.',
+        criteria: [
+          { label: 'Chỉ ra biện pháp đối lập giữa “ánh đèn hoa rực rỡ” và “ngọn lửa bếp quê hương”', pts: 0.5, keys: ['đối lập', 'tương phản', 'ánh đèn', 'ngọn lửa bếp'] },
+          { label: 'Tác dụng nghệ thuật: Tạo điểm nhấn cảm xúc, tăng sức gợi hình gợi cảm', pts: 0.5, keys: ['nhấn mạnh', 'gợi hình', 'gợi cảm', 'sinh động', 'nổi bật'] },
+          { label: 'Tác dụng nội dung: Khẳng định sự ấm áp của tình mẹ và quê hương không gì thay thế được', pts: 1.0, keys: ['ấm áp', 'tình mẫu tử', 'tình mẹ', 'quê hương', 'không thể thay thế', 'bình yên'] }
+        ],
+        rubric: ['<b>Biện pháp:</b> Đối lập giữa <i>“ánh đèn hoa rực rỡ”</i> và <i>“ngọn lửa bếp quê hương”</i> (0,5đ).', '<b>Tác dụng:</b> Tạo điểm nhấn cảm xúc (0,5đ), khẳng định sự ấm áp thiêng liêng của tình mẫu tử và quê hương không phồn hoa nào thay thế được (1,0đ).']
+      },
+      {
+        qType: 'device',
+        q: 'Giải thích ý nghĩa hình ảnh ẩn dụ <i>“lặng thầm thắp sáng những lối mòn”</i> trong khổ thơ thứ hai.',
+        criteria: [
+          { label: '“Những lối mòn” tượng trưng cho chặng đường trưởng thành nhiều gian khó của con', pts: 1.0, keys: ['lối mòn', 'chặng đường', 'gian khó', 'thử thách', 'cuộc đời', 'tương lai'] },
+          { label: '“Lặng thầm thắp sáng” biểu tượng cho tình yêu thương, sự che chở âm thầm của mẹ', pts: 1.0, keys: ['tình yêu thương', 'che chở', 'nâng đỡ', 'âm thầm', 'hi sinh', 'soi đường'] }
+        ],
+        rubric: ['<i>“Những lối mòn”</i> gợi hành trình trưởng thành nhiều thử thách của con (1,0 điểm).', '<i>“Lặng thầm thắp sáng”</i> biểu tượng cho tình thương và sự nâng đỡ âm thầm, bền bỉ của mẹ (1,0 điểm).']
+      }
+    ],
+    tier4: [
+      {
+        qType: 'insight',
+        q: 'Nhận xét tình cảm, cảm xúc của nhân vật trữ tình dành cho mẹ và quê hương được thể hiện qua đoạn thơ.',
+        criteria: [
+          { label: 'Tình yêu thương, kính trọng và lòng biết ơn sâu sắc trước sự hi sinh của mẹ', pts: 1.0, keys: ['yêu thương', 'biết ơn', 'kính trọng', 'hi sinh', 'xúc động', 'tình mẫu tử'] },
+          { label: 'Sự gắn bó máu thịt với quê hương – điểm tựa bình yên của tâm hồn', pts: 1.0, keys: ['gắn bó', 'quê hương', 'bình yên', 'điểm tựa', 'trân trọng'] }
+        ],
+        rubric: ['Tình cảm yêu thương, kính trọng và niềm biết ơn sâu nặng trước những hi sinh thầm lặng của mẹ (1,0 điểm).', 'Sự gắn bó sâu sắc với quê hương – điểm tựa tinh thần bình yên của con người (1,0 điểm).']
+      },
+      {
+        qType: 'insight',
+        q: 'Qua hình tượng <i>“bến đỗ bình yên”</i> ở cuối đoạn thơ, tác giả muốn gửi gắm thông điệp gì về vai trò của gia đình đối với mỗi con người?',
+        criteria: [
+          { label: 'Gia đình là nơi bình yên, che chở và chữa lành sau giông bão cuộc đời', pts: 1.0, keys: ['bình yên', 'che chở', 'chữa lành', 'giông bão', 'điểm tựa', 'yêu thương'] },
+          { label: 'Mỗi người cần biết trân trọng, hướng về gia đình và cội nguồn', pts: 1.0, keys: ['trân trọng', 'gìn giữ', 'hướng về', 'cội nguồn', 'gia đình'] }
+        ],
+        rubric: ['Gia đình là bến đỗ bình yên vô điều kiện nâng đỡ con người sau mọi vất vả cuộc đời (1,0 điểm).', 'Mỗi người cần biết trân trọng, gìn giữ tình cảm gia đình ngay từ những điều giản dị nhất (1,0 điểm).']
+      }
+    ],
+    tier5: [
+      {
+        qType: 'para',
+        q: 'Từ sự hi sinh thầm lặng của người mẹ trong đoạn thơ, anh/chị hãy viết đoạn văn (khoảng 5 – 7 dòng) trình bày suy nghĩ về cách thể hiện lòng hiếu thảo của thế hệ trẻ hôm nay.',
+        criteria: [
+          { label: 'Nêu được các biểu hiện cụ thể của lòng hiếu thảo (quan tâm, lắng nghe, sẻ chia, cố gắng học tập)', pts: 1.0, keys: ['quan tâm', 'lắng nghe', 'sẻ chia', 'chăm sóc', 'học tập', 'rèn luyện', 'hành động', 'lễ phép'] },
+          { label: 'Khẳng định ý nghĩa của việc trân trọng cha mẹ khi còn có thể', pts: 0.5, keys: ['trân trọng', 'cha mẹ', 'hiếu thảo', 'gia đình', 'yêu thương'] }
+        ],
+        rubric: ['<b>Hình thức (0,5 điểm):</b> Viết đúng đoạn văn 5 – 7 dòng, mạch lạc, đúng chính tả.', '<b>Nội dung (1,5 điểm):</b> Nêu biểu hiện cụ thể của lòng hiếu thảo bằng hành động thiết thực hằng ngày (1,0đ) và khẳng định ý nghĩa trân trọng gia đình (0,5đ).']
+      },
+      {
+        qType: 'para',
+        q: 'Đoạn thơ gợi lên sự đối sánh giữa phố phường hoa lệ và quê hương bình dị. Theo anh/chị, người trẻ cần làm gì để không đánh mất sự gắn kết với cội nguồn trong quá trình hội nhập? (Viết đoạn văn 5 – 7 dòng).',
+        criteria: [
+          { label: 'Nêu các việc làm giữ gìn gắn kết cội nguồn (trân trọng gia đình, phong tục, tiếng nói, kí ức quê hương)', pts: 1.0, keys: ['gia đình', 'phong tục', 'truyền thống', 'tiếng nói', 'quê hương', 'trân trọng', 'gìn giữ', 'nhớ về'] },
+          { label: 'Kết nối giá trị cội nguồn làm hành trang vững vàng khi hội nhập', pts: 0.5, keys: ['hội nhập', 'hành trang', 'bản sắc', 'cội nguồn', 'vững vàng'] }
+        ],
+        rubric: ['<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn 5 – 7 dòng, lập luận chặt chẽ.', '<b>Nội dung (1,5 điểm):</b> Nêu việc làm cụ thể giữ gìn tình cảm gia đình, văn hóa quê hương (1,0đ) và biến cội nguồn thành điểm tựa khi hội nhập (0,5đ).']
+      }
+    ]
+  },
+
+  {
+    genreTag: 'Văn bản nghị luận xã hội',
+    intro: 'Đọc văn bản nghị luận sau và thực hiện các yêu cầu bên dưới:',
+    isPoem: false,
+    passage: `<p>Nhiều người thường đợi đến khi có đủ mọi điều kiện hoàn hảo mới dám bắt đầu một dự định lớn: đợi có đủ vốn mới khởi nghiệp, đợi thật giỏi ngoại ngữ mới dám nộp hồ sơ học bổng, hay đợi hết bận rộn mới bắt đầu đọc một cuốn sách. Thế nhưng, cuộc sống vốn không bao giờ bày sẵn một vạch xuất phát lí tưởng tuyệt đối. Sự trì hoãn dưới lớp vỏ bọc của “sự chuẩn bị kĩ lưỡng” thực chất là một dạng thức tinh vi của nỗi sợ thất bại.</p>
+<p>Người bản lĩnh không phải là người không bao giờ vấp ngã, mà là người dám bước đi ngay cả khi con đường phía trước còn phủ sương mù. Chính trong quá trình hành động, va chạm với thực tế và sửa chữa sai lầm, năng lực của con người mới thực sự được tôi luyện. Một bước đi nhỏ nhưng có thật bao giờ cũng giá trị hơn ngàn kế hoạch nằm yên trên trang giấy.</p>`,
+    source: '(Trích <i>Dám bắt đầu từ những điều chưa hoàn hảo</i>, Trần Quốc Bảo, NXB Lao động, 2025)',
+    relevanceKeywords: ['hoàn hảo', 'trì hoãn', 'sợ thất bại', 'bản lĩnh', 'vấp ngã', 'sương mù', 'hành động', 'sai lầm', 'kế hoạch', 'trang giấy', 'nghị luận'],
+    tier1: [
+      {
+        qType: 'ident',
+        q: 'Xác định luận đề và phương thức biểu đạt chính của văn bản trên.',
+        criteria: [
+          { label: 'Luận đề: Tinh thần dám hành động, vượt qua sự trì hoãn và nỗi sợ thất bại', pts: 1.0, keys: ['hành động', 'trì hoãn', 'thất bại', 'bắt đầu', 'bản lĩnh', 'hoàn hảo'] },
+          { label: 'Phương thức biểu đạt chính: Nghị luận', pts: 1.0, keys: ['nghị luận'], antiKeys: ['tự sự', 'biểu cảm', 'thuyết minh'] }
+        ],
+        rubric: ['<b>Luận đề:</b> Tinh thần dám hành động, vượt qua tâm lí trì hoãn và nỗi sợ thất bại (1,0 điểm).', '<b>Phương thức biểu đạt chính:</b> Nghị luận (1,0 điểm).']
+      },
+      {
+        qType: 'ident',
+        q: 'Xác định các thao tác lập luận chủ yếu được tác giả sử dụng trong văn bản.',
+        criteria: [
+          { label: 'Nêu được thao tác phân tích / bình luận', pts: 1.0, keys: ['phân tích', 'bình luận', 'giải thích'] },
+          { label: 'Nêu được thao tác bác bỏ (bác bỏ tâm lí đợi hoàn hảo / trì hoãn)', pts: 1.0, keys: ['bác bỏ', 'chứng minh', 'so sánh'] }
+        ],
+        rubric: ['Các thao tác lập luận chủ yếu: Phân tích, bình luận và bác bỏ (2,0 điểm).']
+      }
+    ],
+    tier2: [
+      {
+        qType: 'detail',
+        q: 'Theo đoạn văn thứ nhất, thực chất của việc trì hoãn dưới lớp vỏ bọc <i>“sự chuẩn bị kĩ lưỡng”</i> là gì?',
+        criteria: [
+          { label: 'Nêu chính xác: Là một dạng thức tinh vi của nỗi sợ thất bại', pts: 2.0, keys: ['sợ thất bại', 'nỗi sợ thất bại'] }
+        ],
+        rubric: ['Thực chất là một dạng thức tinh vi của <b>nỗi sợ thất bại</b> (2,0 điểm).']
+      },
+      {
+        qType: 'detail',
+        q: 'Theo tác giả, năng lực của con người được tôi luyện thực sự thông qua quá trình nào?',
+        criteria: [
+          { label: 'Thông qua quá trình hành động, va chạm với thực tế', pts: 1.0, keys: ['hành động', 'va chạm', 'thực tế'] },
+          { label: 'Và sửa chữa sai lầm', pts: 1.0, keys: ['sửa chữa', 'sai lầm', 'vấp ngã'] }
+        ],
+        rubric: ['Thông qua quá trình <b>hành động, va chạm với thực tế</b> (1,0đ) và <b>sửa chữa sai lầm</b> (1,0đ).']
+      }
+    ],
+    tier3: [
+      {
+        qType: 'device',
+        q: 'Phân tích tác dụng của biện pháp tu từ điệp cấu trúc (<i>“đợi có đủ...”, “đợi thật giỏi...”, “đợi hết...”</i>) trong câu văn thứ nhất.',
+        criteria: [
+          { label: 'Chỉ ra điệp cấu trúc cú pháp kết hợp liệt kê', pts: 0.5, keys: ['điệp cấu trúc', 'điệp ngữ', 'liệt kê', 'từ đợi'] },
+          { label: 'Tác dụng nghệ thuật: Tạo nhịp điệu dồn dập, tăng sức thuyết phục', pts: 0.5, keys: ['nhịp điệu', 'dồn dập', 'thuyết phục', 'nhấn mạnh', 'sinh động'] },
+          { label: 'Tác dụng nội dung: Phơi bày thói quen viện cớ, trì hoãn phổ biến của nhiều người', pts: 1.0, keys: ['trì hoãn', 'viện cớ', 'chần chừ', 'cầu toàn', 'phổ biến', 'phê phán'] }
+        ],
+        rubric: ['<b>Biện pháp:</b> Điệp cấu trúc kết hợp liệt kê (0,5đ).', '<b>Tác dụng:</b> Tạo nhịp điệu dồn dập (0,5đ), nhấn mạnh và phê phán nhẹ nhàng thói quen viện cớ, trì hoãn của nhiều người (1,0đ).']
+      },
+      {
+        qType: 'device',
+        q: 'Giải thích ý nghĩa hình ảnh ẩn dụ <i>“dám bước đi ngay cả khi con đường phía trước còn phủ sương mù”</i> trong đoạn văn thứ hai.',
+        criteria: [
+          { label: '“Con đường phủ sương mù” tượng trưng cho tương lai nhiều thử thách, bất trắc chưa lường hết', pts: 1.0, keys: ['sương mù', 'thử thách', 'khó khăn', 'bất trắc', 'rủi ro', 'chưa rõ ràng'] },
+          { label: 'Ca ngợi bản lĩnh dấn thân, dũng cảm hành động dù điều kiện chưa hoàn hảo', pts: 1.0, keys: ['dũng cảm', 'bản lĩnh', 'dấn thân', 'hành động', 'vượt qua', 'niềm tin'] }
+        ],
+        rubric: ['<i>“Con đường phủ sương mù”</i> tượng trưng cho chặng đường phía trước còn nhiều thử thách, bất trắc (1,0 điểm).', 'Ca ngợi sự dũng cảm, tinh thần dấn thân của những người dám hành động ngay cả khi điều kiện chưa hoàn hảo (1,0 điểm).']
+      }
+    ],
+    tier4: [
+      {
+        qType: 'insight',
+        q: 'Anh/Chị hiểu như thế nào về câu nói cuối văn bản: <i>“Một bước đi nhỏ nhưng có thật bao giờ cũng giá trị hơn ngàn kế hoạch nằm yên trên trang giấy”</i>?',
+        criteria: [
+          { label: 'Kế hoạch dù hoàn hảo đến đâu cũng vô nghĩa nếu không được thực hiện', pts: 1.0, keys: ['vô nghĩa', 'lí thuyết', 'suy nghĩ', 'không thực hiện', 'trang giấy', 'kế hoạch'] },
+          { label: 'Hành động thực tế dù nhỏ mới tạo ra kết quả và kinh nghiệm trưởng thành', pts: 1.0, keys: ['hành động', 'thực tế', 'kết quả', 'kinh nghiệm', 'giá trị', 'tiến bộ'] }
+        ],
+        rubric: ['Mọi ý tưởng, kế hoạch đều trở nên vô nghĩa nếu chỉ nằm trên lí thuyết mà không được thực hiện (1,0 điểm).', 'Chỉ khi bắt tay vào hành động cụ thể dù từ việc nhỏ nhất, con người mới tạo ra kết quả thực tế (1,0 điểm).']
+      },
+      {
+        qType: 'insight',
+        q: 'Nêu bài học nhận thức sâu sắc nhất mà tác giả muốn gửi gắm qua văn bản trên.',
+        criteria: [
+          { label: 'Đừng chờ đợi sự hoàn hảo tuyệt đối mới bắt đầu hành động', pts: 1.0, keys: ['chờ đợi', 'hoàn hảo', 'bắt đầu', 'trì hoãn', 'hành động'] },
+          { label: 'Dũng cảm vượt qua nỗi sợ sai lầm để rèn luyện bản lĩnh trong thực tế', pts: 1.0, keys: ['dũng cảm', 'thất bại', 'sai lầm', 'bản lĩnh', 'trưởng thành', 'thực tế'] }
+        ],
+        rubric: ['Không nên trì hoãn để chờ đợi sự hoàn hảo tuyệt đối mới bắt đầu (1,0 điểm).', 'Hãy dũng cảm vượt qua nỗi sợ thất bại, rèn luyện năng lực qua từng hành động thực tế (1,0 điểm).']
+      }
+    ],
+    tier5: [
+      {
+        qType: 'para',
+        q: 'Từ thông điệp của văn bản, anh/chị hãy viết đoạn văn (khoảng 5 – 7 dòng) bàn về cách khắc phục thói quen trì hoãn của học sinh trong học tập hiện nay.',
+        criteria: [
+          { label: 'Đề xuất được giải pháp cụ thể (chia nhỏ mục tiêu, lập thời gian biểu, bắt tay làm ngay...)', pts: 1.0, keys: ['chia nhỏ', 'mục tiêu', 'kế hoạch', 'thời hạn', 'bắt tay', 'kỉ luật', 'tập trung', 'điện thoại'] },
+          { label: 'Nêu được ý nghĩa giúp tiến bộ, làm chủ việc học', pts: 0.5, keys: ['tiến bộ', 'kết quả', 'học tập', 'trì hoãn', 'thói quen'] }
+        ],
+        rubric: ['<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn 5 – 7 dòng, lập luận rõ ràng, mạch lạc.', '<b>Nội dung (1,5 điểm):</b> Đề xuất giải pháp cụ thể khắc phục sự trì hoãn (1,0đ) và nêu hiệu quả đối với kết quả học tập (0,5đ).']
+      },
+      {
+        qType: 'para',
+        q: 'Có ý kiến cho rằng: <i>“Dám bắt đầu khi chưa hoàn hảo dễ dẫn đến hành động vội vàng, thiếu trách nhiệm”</i>. Anh/Chị suy nghĩ như thế nào về ý kiến này? (Viết đoạn văn 5 – 7 dòng).',
+        criteria: [
+          { label: 'Phân biệt rõ “dám bắt đầu” (có định hướng, sẵn sàng sửa sai) với “làm liều, cẩu thả”', pts: 1.0, keys: ['phân biệt', 'cẩu thả', 'vội vàng', 'định hướng', 'chuẩn bị', 'trách nhiệm', 'sửa sai'] },
+          { label: 'Khẳng định cần kết hợp chuẩn bị cốt lõi với tinh thần hành động kịp thời', pts: 0.5, keys: ['kết hợp', 'hài hòa', 'hành động', 'kịp thời', 'bản lĩnh'] }
+        ],
+        rubric: ['<b>Hình thức (0,5 điểm):</b> Đoạn văn 5 – 7 dòng, lập luận chặt chẽ, đa chiều.', '<b>Nội dung (1,5 điểm):</b> Phân biệt rạch ròi giữa dấn thân có trách nhiệm với làm liều cẩu thả (1,0đ), khẳng định sự kết hợp hài hòa giữa chuẩn bị cốt lõi và hành động kịp thời (0,5đ).']
+      }
+    ]
+  },
+
+  {
+    genreTag: 'Văn bản thông tin tổng hợp',
+    intro: 'Đọc văn bản thông tin sau và thực hiện các yêu cầu bên dưới:',
+    isPoem: false,
+    passage: `<p><b>Kinh tế đêm – Động lực tăng trưởng mới của các đô thị hiện đại</b></p>
+<p>Kinh tế đêm được hiểu là toàn bộ các hoạt động dịch vụ, thương mại, văn hóa, nghệ thuật, ẩm thực và giải trí diễn ra từ 18 giờ tối hôm trước đến 6 giờ sáng hôm sau. Tại nhiều quốc gia phát triển, kinh tế đêm không chỉ kéo dài thời gian lưu trú của du khách mà còn đóng góp tỉ trọng lớn vào tổng sản phẩm quốc nội (GDP) và tạo ra hàng triệu việc làm.</p>
+<table class="info-table">
+  <tr><th>Quốc gia / Thành phố</th><th>Đóng góp của Kinh tế đêm</th><th>Lĩnh vực mũi nhọn</th></tr>
+  <tr><td>Vương quốc Anh (London)</td><td>~ 6% GDP quốc gia</td><td>Nghệ thuật biểu diễn, ẩm thực, bảo tàng đêm</td></tr>
+  <tr><td>Nhật Bản (Tokyo)</td><td>Hơn 400 tỉ Yên/năm</td><td>Phố ẩm thực, mua sắm, trải nghiệm văn hóa</td></tr>
+</table>
+<p>Tại Việt Nam, các tuyến phố đi bộ, chợ đêm ẩm thực và tour tham quan di tích về đêm (như tour <i>“Giải mã Hoàng thành Thăng Long”</i> hay <i>“Đêm thiêng liêng”</i> ở Hỏa Lò) đang bước đầu tạo sức hút lớn. Tuy nhiên, để phát triển kinh tế đêm bền vững, các đô thị cần quy hoạch đồng bộ hạ tầng giao thông, đảm bảo an ninh trật tự và kiểm soát tiếng ồn để không ảnh hưởng đến đời sống cư dân.</p>`,
+    source: '(Theo <i>Chuyên san Kinh tế Đô thị Việt Nam</i>, số tháng 11/2025)',
+    relevanceKeywords: ['kinh tế đêm', '18 giờ', '6 giờ', 'gdp', '6%', '400 tỉ', 'hoàng thành thăng long', 'hỏa lò', 'an ninh', 'tiếng ồn', 'bảng'],
+    tier1: [
+      {
+        qType: 'ident',
+        q: 'Xác định kiểu văn bản và các phương tiện phi ngôn ngữ được sử dụng trong văn bản trên.',
+        criteria: [
+          { label: 'Kiểu văn bản: Văn bản thông tin', pts: 1.0, keys: ['văn bản thông tin', 'thông tin', 'thuyết minh'], antiKeys: ['biểu cảm', 'tự sự'] },
+          { label: 'Phương tiện phi ngôn ngữ: Bảng số liệu thống kê', pts: 1.0, keys: ['bảng', 'số liệu', 'thống kê'] }
+        ],
+        rubric: ['<b>Kiểu văn bản:</b> Văn bản thông tin (1,0 điểm).', '<b>Phương tiện phi ngôn ngữ:</b> Bảng số liệu thống kê (1,0 điểm).']
+      },
+      {
+        qType: 'ident',
+        q: 'Xác định nhan đề và cách trình bày thông tin chủ yếu của văn bản trên.',
+        criteria: [
+          { label: 'Nêu đúng nhan đề: Kinh tế đêm – Động lực tăng trưởng mới của các đô thị hiện đại', pts: 1.0, keys: ['kinh tế đêm', 'động lực tăng trưởng'] },
+          { label: 'Cách trình bày: Giải thích khái niệm, dẫn chứng số liệu và thực trạng – giải pháp', pts: 1.0, keys: ['khái niệm', 'số liệu', 'bảng', 'thực tiễn', 'giải pháp', 'tổng hợp'] }
+        ],
+        rubric: ['<b>Nhan đề:</b> <i>Kinh tế đêm – Động lực tăng trưởng mới của các đô thị hiện đại</i> (1,0 điểm).', '<b>Cách trình bày:</b> Kết hợp giải thích khái niệm, bảng số liệu quốc tế và thực tiễn – giải pháp tại Việt Nam (1,0 điểm).']
+      }
+    ],
+    tier2: [
+      {
+        qType: 'detail',
+        q: 'Dựa vào văn bản, hãy nêu khái niệm <i>“kinh tế đêm”</i> và hai tour du lịch di tích về đêm tiêu biểu tại Việt Nam được nhắc tới.',
+        criteria: [
+          { label: 'Khái niệm: Hoạt động dịch vụ, thương mại, văn hóa, ẩm thực, giải trí từ 18h đến 6h sáng', pts: 1.0, keys: ['18 giờ', '6 giờ', '18h', '6h', 'dịch vụ', 'ẩm thực'] },
+          { label: 'Hai tour: “Giải mã Hoàng thành Thăng Long” và “Đêm thiêng liêng” ở Hỏa Lò', pts: 1.0, keys: ['hoàng thành thăng long', 'hỏa lò', 'đêm thiêng liêng'] }
+        ],
+        rubric: ['<b>Khái niệm:</b> Toàn bộ hoạt động dịch vụ, thương mại, văn hóa, ẩm thực, giải trí từ 18h hôm trước đến 6h sáng hôm sau (1,0đ).', '<b>Hai tour tiêu biểu:</b> <i>“Giải mã Hoàng thành Thăng Long”</i> và <i>“Đêm thiêng liêng”</i> ở Hỏa Lò (1,0đ).']
+      },
+      {
+        qType: 'detail',
+        q: 'Căn cứ vào bảng số liệu, hãy cho biết mức đóng góp kinh tế đêm của Vương quốc Anh và Nhật Bản.',
+        criteria: [
+          { label: 'Vương quốc Anh (London): Đóng góp ~ 6% GDP quốc gia', pts: 1.0, keys: ['6%', '6 %'] },
+          { label: 'Nhật Bản (Tokyo): Đóng góp hơn 400 tỉ Yên/năm', pts: 1.0, keys: ['400 tỉ', '400 tỷ'] }
+        ],
+        rubric: ['<b>Vương quốc Anh:</b> Khoảng 6% GDP quốc gia (1,0 điểm).', '<b>Nhật Bản:</b> Hơn 400 tỉ Yên/năm (1,0 điểm).']
+      }
+    ],
+    tier3: [
+      {
+        qType: 'device',
+        q: 'Phân tích tác dụng của việc đưa bảng số liệu về Vương quốc Anh và Nhật Bản vào nội dung văn bản.',
+        criteria: [
+          { label: 'Tăng tính xác thực, khách quan, minh chứng rõ hiệu quả kinh tế của mô hình', pts: 1.0, keys: ['xác thực', 'khách quan', 'minh chứng', 'hiệu quả', 'tin cậy', 'thuyết phục'] },
+          { label: 'Giúp so sánh lĩnh vực mũi nhọn và gợi mở bài học phát triển cho Việt Nam', pts: 1.0, keys: ['so sánh', 'kinh nghiệm', 'gợi mở', 'việt nam', 'trực quan', 'lĩnh vực'] }
+        ],
+        rubric: ['Cung cấp bằng chứng khách quan, tin cậy về hiệu quả kinh tế đêm tại các nước phát triển (1,0 điểm).', 'Giúp người đọc dễ so sánh lĩnh vực mũi nhọn và gợi mở kinh nghiệm cho Việt Nam (1,0 điểm).']
+      },
+      {
+        qType: 'insight',
+        q: 'Vì sao tác giả lại lưu ý các đô thị cần <i>“đảm bảo an ninh trật tự và kiểm soát tiếng ồn”</i> khi phát triển kinh tế đêm?',
+        criteria: [
+          { label: 'Hoạt động về đêm dễ gây ùn tắc, mất an ninh và tiếng ồn ảnh hưởng sinh hoạt cư dân', pts: 1.0, keys: ['ảnh hưởng', 'cư dân', 'sinh hoạt', 'giấc ngủ', 'ùn tắc', 'tiếng ồn', 'an ninh'] },
+          { label: 'Cần hài hòa lợi ích kinh tế với chất lượng sống để phát triển văn minh, bền vững', pts: 1.0, keys: ['bền vững', 'văn minh', 'hài hòa', 'chất lượng sống', 'lợi ích'] }
+        ],
+        rubric: ['Vì hoạt động dịch vụ, giải trí ban đêm dễ gây mất an ninh và tiếng ồn làm xáo trộn đời sống cư dân (1,0 điểm).', 'Chỉ khi hài hòa lợi ích kinh tế với chất lượng sống người dân, kinh tế đêm mới phát triển bền vững (1,0 điểm).']
+      }
+    ],
+    tier4: [
+      {
+        qType: 'insight',
+        q: 'Nhận xét ý nghĩa của việc kết hợp yếu tố <i>“văn hóa – di sản”</i> vào các sản phẩm kinh tế đêm tại Việt Nam hiện nay.',
+        criteria: [
+          { label: 'Tạo bản sắc riêng biệt, tránh đơn điệu trùng lặp giữa các khu phố thương mại', pts: 1.0, keys: ['bản sắc', 'riêng biệt', 'độc đáo', 'sức hút', 'khác biệt'] },
+          { label: 'Vừa phát triển kinh tế du lịch vừa lan tỏa, quảng bá lịch sử văn hóa dân tộc', pts: 1.0, keys: ['du lịch', 'quảng bá', 'lịch sử', 'văn hóa', 'tự hào', 'di sản'] }
+        ],
+        rubric: ['Tạo bản sắc độc đáo, tránh sự đơn điệu giữa các khu phố đêm thương mại thuần túy (1,0 điểm).', 'Vừa gia tăng giá trị kinh tế du lịch, vừa lan tỏa chiều sâu lịch sử, văn hóa dân tộc (1,0 điểm).']
+      },
+      {
+        qType: 'insight',
+        q: 'Qua văn bản, hãy rút ra bài học về tư duy phát triển kinh tế đô thị bền vững.',
+        criteria: [
+          { label: 'Khai thác sáng tạo nguồn lực thời gian, không gian để tạo động lực tăng trưởng', pts: 1.0, keys: ['sáng tạo', 'khai thác', 'động lực', 'tăng trưởng', 'kinh tế'] },
+          { label: 'Phát triển kinh tế phải đi đôi với quy hoạch hạ tầng, bảo vệ môi trường sống và bản sắc', pts: 1.0, keys: ['quy hoạch', 'bền vững', 'môi trường', 'bản sắc', 'đồng bộ', 'cư dân'] }
+        ],
+        rubric: ['Biết khai thác sáng tạo các nguồn lực thời gian và không gian đô thị để tạo động lực tăng trưởng mới (1,0 điểm).', 'Phát triển kinh tế luôn phải gắn liền với quy hoạch đồng bộ, bảo vệ môi trường sống và giữ gìn bản sắc văn hóa (1,0 điểm).']
+      }
+    ],
+    tier5: [
+      {
+        qType: 'para',
+        q: 'Nếu địa phương anh/chị tổ chức một không gian văn hóa – ẩm thực về đêm, anh/chị sẽ đề xuất ý tưởng gì để thu hút giới trẻ và du khách mà vẫn giữ được nét đẹp truyền thống? (Viết đoạn văn 5 – 7 dòng).',
+        criteria: [
+          { label: 'Đề xuất được ý tưởng cụ thể kết hợp truyền thống và hiện đại (ẩm thực đặc sản, nghệ thuật dân gian, ánh sáng...)', pts: 1.0, keys: ['ẩm thực', 'đặc sản', 'nghệ thuật', 'dân gian', 'ánh sáng', 'truyền thống', 'trải nghiệm', 'check-in'] },
+          { label: 'Đảm bảo tính văn minh, thân thiện môi trường và sức hút với giới trẻ', pts: 0.5, keys: ['giới trẻ', 'du khách', 'văn minh', 'môi trường', 'bản sắc'] }
+        ],
+        rubric: ['<b>Hình thức (0,5 điểm):</b> Đoạn văn ngắn 5 – 7 dòng, mạch lạc, sáng tạo.', '<b>Nội dung (1,5 điểm):</b> Đề xuất ý tưởng cụ thể kết hợp đặc sản, nghệ thuật truyền thống với trải nghiệm hiện đại (1,0đ) và đảm bảo văn minh, thân thiện môi trường (0,5đ).']
+      },
+      {
+        qType: 'para',
+        q: 'Theo anh/chị, mỗi người dân và du khách cần có ý thức ứng xử như thế nào khi tham gia các hoạt động tại phố đi bộ, không gian văn hóa về đêm? (Viết đoạn văn 5 – 7 dòng).',
+        criteria: [
+          { label: 'Nêu được các hành vi văn minh cụ thể (giữ vệ sinh, không xả rác, tôn trọng giờ giấc/tiếng ồn, bảo vệ di tích)', pts: 1.0, keys: ['vệ sinh', 'xả rác', 'tiếng ồn', 'di tích', 'lịch sự', 'quy định', 'xếp hàng'] },
+          { label: 'Thể hiện tinh thần xây dựng hình ảnh đô thị thân thiện, mến khách', pts: 0.5, keys: ['văn minh', 'thân thiện', 'mến khách', 'ý thức', 'cộng đồng'] }
+        ],
+        rubric: ['<b>Hình thức (0,5 điểm):</b> Đoạn văn 5 – 7 dòng, ngôn ngữ chuẩn mực.', '<b>Nội dung (1,5 điểm):</b> Nêu rõ các hành vi giữ vệ sinh, kiểm soát tiếng ồn, bảo vệ di tích (1,0đ) và góp phần xây dựng hình ảnh đô thị văn minh (0,5đ).']
+      }
+    ]
+  }
+];
+
+let state = {
+  screen: 'home',
+  mode: 'list',
+  category: 'vh',
+  currentData: null,
+  lastExamBankIdx: -1,
+  submitted: false,
+  timer: null,
+  timeLeft: 30 * 60
+};
+
+function setScreen(name) {
+  state.screen = name;
+  document.getElementById('view-home').classList.toggle('hidden', name !== 'home');
+  document.getElementById('view-lessons').classList.toggle('hidden', name !== 'lessons');
+  document.getElementById('view-quiz').classList.toggle('hidden', name !== 'quiz');
+  document.getElementById('btn-back').classList.toggle('hidden', name === 'home');
+  document.getElementById('bottom-bar').classList.toggle('hidden', name !== 'quiz');
+  window.scrollTo(0, 0);
+}
+
+function stopTimer() {
+  if (state.timer) {
+    clearInterval(state.timer);
+    state.timer = null;
+  }
+}
+
+function goHome() {
+  stopTimer();
+  setScreen('home');
+}
+
+function goBack() {
+  stopTimer();
+  if (state.screen === 'quiz' && state.mode === 'list') {
+    openCategoryList(state.category);
+  } else {
+    goHome();
+  }
+}
+
+function openCategoryList(cat) {
+  state.mode = 'list';
+  state.category = cat;
+  const titles = {
+    vh: 'Văn bản Văn học • Chọn đề Đọc hiểu',
+    nl: 'Văn bản Nghị luận • Chọn đề Đọc hiểu',
+    tt: 'Văn bản Thông tin • Chọn đề Đọc hiểu'
+  };
+  document.getElementById('lesson-head').textContent = titles[cat];
+
+  const list = document.getElementById('lesson-list');
+  list.innerHTML = '';
+
+  PRACTICE_PASSAGES.filter(p => p.category === cat).forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'lesson-row';
+    row.innerHTML = `
+      <div>
+        <div class="lesson-code">${p.code}</div>
+        <div class="lesson-name">${p.title}</div>
+      </div>
+      <div class="lesson-count">5 câu • 10đ</div>
+    `;
+    row.addEventListener('click', () => startPracticePassage(p));
+    list.appendChild(row);
+  });
+
+  setScreen('lessons');
+}
+
+function startPracticePassage(pObj) {
+  stopTimer();
+  state.mode = 'list';
+  state.submitted = false;
+  state.currentData = {
+    genreTag: pObj.code,
+    intro: pObj.intro,
+    isPoem: pObj.isPoem,
+    passage: pObj.passage,
+    source: pObj.source,
+    relevanceKeywords: pObj.relevanceKeywords,
+    questions: pObj.questions
+  };
+
+  document.getElementById('quiz-head').textContent = pObj.title;
+  document.getElementById('timer-box').classList.add('hidden');
+  renderReadingTest();
+  setScreen('quiz');
+}
+
+function pickRandomItem(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function startRandomExam30() {
+  stopTimer();
+  state.mode = 'exam';
+  state.submitted = false;
+
+  let idx = Math.floor(Math.random() * EXAM_RANDOM_BANK.length);
+  if (EXAM_RANDOM_BANK.length > 1 && idx === state.lastExamBankIdx) {
+    idx = (idx + 1) % EXAM_RANDOM_BANK.length;
+  }
+  state.lastExamBankIdx = idx;
+
+  const bank = EXAM_RANDOM_BANK[idx];
+  const selectedQuestions = [
+    pickRandomItem(bank.tier1),
+    pickRandomItem(bank.tier2),
+    pickRandomItem(bank.tier3),
+    pickRandomItem(bank.tier4),
+    pickRandomItem(bank.tier5)
+  ];
+
+  state.currentData = {
+    genreTag: bank.genreTag,
+    intro: bank.intro,
+    isPoem: bank.isPoem,
+    passage: bank.passage,
+    source: bank.source,
+    relevanceKeywords: bank.relevanceKeywords,
+    questions: selectedQuestions
+  };
+
+  document.getElementById('quiz-head').textContent = 'Đề kiểm tra Đọc hiểu 30 phút (Ngẫu nhiên)';
+  document.getElementById('timer-box').classList.remove('hidden');
+  renderReadingTest();
+  startTimer();
+  setScreen('quiz');
+}
+
+function startTimer() {
+  state.timeLeft = 30 * 60;
+  updateTimer();
+  state.timer = setInterval(() => {
+    state.timeLeft--;
+    updateTimer();
+    if (state.timeLeft <= 0) {
+      stopTimer();
+      gradeAllQuestions();
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  const m = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
+  const s = String(state.timeLeft % 60).padStart(2, '0');
+  document.getElementById('timer-box').textContent = `${m}:${s}`;
+}
+
+function formatScore(val) {
+  return (Math.round(val * 4) / 4).toFixed(2).replace('.', ',');
+}
+
+function renderReadingTest() {
+  const d = state.currentData;
+  const scoreArea = document.getElementById('score-area');
+  scoreArea.classList.add('hidden');
+  scoreArea.innerHTML = '';
+
+  const passageArea = document.getElementById('passage-area');
+  passageArea.innerHTML = `
+    <div class="paper-card">
+      <div class="paper-header">
+        <div class="paper-part">PHẦN ĐỌC HIỂU (10,0 điểm)</div>
+        <div class="paper-score-tag">${d.genreTag}</div>
+      </div>
+      <div class="passage-intro">${d.intro}</div>
+      <div class="passage-body ${d.isPoem ? 'poem' : ''}">${d.passage}</div>
+      <div class="passage-source">${d.source}</div>
+    </div>
+  `;
+
+  const qArea = document.getElementById('questions-area');
+  qArea.innerHTML = '';
+
+  d.questions.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    const placeholder = item.qType === 'para'
+      ? 'Viết đoạn văn khoảng 5 – 7 dòng (khoảng 70 – 130 chữ), trình bày rõ luận điểm và lí giải...'
+      : 'Nhập câu trả lời rõ ý, tách bạch từng phần theo yêu cầu đề bài...';
+
+    card.innerHTML = `
+      <div class="q-head-row">
+        <div class="q-prompt"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+        <div class="q-pts" id="qpts_${idx}">2,00 điểm</div>
+      </div>
+      <textarea class="ans-input" id="ans_${idx}" placeholder="${placeholder}"></textarea>
+      <div class="q-meta-bar">
+        <span id="wcount_${idx}">0 chữ</span>
+        <span>Thang điểm: 2,00đ</span>
+      </div>
+      <div class="grade-feedback hidden" id="fb_${idx}"></div>
+    `;
+
+    const ta = card.querySelector(`#ans_${idx}`);
+    ta.addEventListener('input', () => {
+      const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      document.getElementById(`wcount_${idx}`).textContent = `${words} chữ`;
+      updateWrittenCount();
+    });
+
+    qArea.appendChild(card);
+  });
+
+  const subBtn = document.getElementById('btn-submit');
+  subBtn.disabled = false;
+  subBtn.style.opacity = '1';
+  subBtn.textContent = 'Nộp bài & Chấm điểm';
+  updateWrittenCount();
+}
+
+function updateWrittenCount() {
+  if (state.submitted) return;
+  let count = 0;
+  for (let i = 0; i < 5; i++) {
+    const el = document.getElementById(`ans_${i}`);
+    if (el && el.value.trim().length > 0) count++;
+  }
+  document.getElementById('progress-text').textContent = `Đã viết: ${count}/5 câu`;
+}
+
+// HỆ THỐNG CHẤM ĐIỂM TỰ ĐỘNG & TRỪ ĐIỂM THEO TIÊU CHÍ (MỖI CÂU TỐI ĐA 2,00 ĐIỂM)
+function evaluateSingleQuestion(item, rawText, docKeywords) {
+  const text = rawText.trim();
+  const lower = text.toLowerCase();
+  const words = text ? text.split(/\s+/).length : 0;
+  const reasons = [];
+
+  // 1. Bỏ trống -> 0 điểm
+  if (!text) {
+    return {
+      score: 0,
+      reasons: ['Chưa có nội dung trả lời (−2,00đ).']
+    };
+  }
+
+  // 2. Viết quá sơ sài (< 3 chữ)
+  if (words < 3) {
+    return {
+      score: 0,
+      reasons: ['Câu trả lời quá ngắn, chưa đủ cấu thành ý trọn vẹn (−2,00đ).']
+    };
+  }
+
+  let earned = 0;
+
+  // 3. Chấm hình thức & cấu trúc riêng cho Câu 5 (đoạn văn 5 – 7 dòng)
+  if (item.qType === 'para') {
+    let formScore = 0.5;
+    const lineBreaks = (text.match(/\n+/g) || []).length;
+    if (lineBreaks >= 3) {
+      formScore -= 0.25;
+      reasons.push('Sai cấu trúc đoạn văn: xuống dòng tách nhiều đoạn rời rạc (−0,25đ).');
+    }
+    if (words < 45) {
+      formScore -= 0.25;
+      reasons.push(`Đoạn văn quá ngắn (${words} chữ, chưa đạt dung lượng 5 – 7 dòng nên nội dung còn sơ sài) (−0,25đ).`);
+    } else if (words > 185) {
+      formScore -= 0.25;
+      reasons.push(`Viết quá dài (${words} chữ, vượt quá dung lượng quy định 5 – 7 dòng) (−0,25đ).`);
+    }
+    earned += Math.max(0, formScore);
+  }
+
+  // 4. Chấm từng ý nội dung theo ba-rem
+  let matchedCriteria = 0;
+  item.criteria.forEach(crit => {
+    const hasKey = crit.keys.some(k => lower.includes(k));
+    const hasAnti = crit.antiKeys && crit.antiKeys.some(ak => lower.includes(ak));
+
+    if (hasKey && !hasAnti) {
+      earned += crit.pts;
+      matchedCriteria++;
+    } else if (hasAnti) {
+      reasons.push(`Xác định sai kiến thức ở ý: ${crit.label} (−${formatScore(crit.pts)}đ).`);
+    } else {
+      reasons.push(`Thiếu hoặc diễn đạt còn mông lung ở ý: ${crit.label} (−${formatScore(crit.pts)}đ).`);
+    }
+  });
+
+  // 5. Kiểm tra lỗi sai cấu trúc tách ý cho câu hỏi 2 vế (Thể thơ + PTBĐ, Biện pháp + Tác dụng...)
+  if ((item.qType === 'ident' || item.qType === 'device') && matchedCriteria === item.criteria.length) {
+    const hasStructureSeparator = /[:;\-\n\.\+]/.test(text) || words >= 8;
+    if (!hasStructureSeparator) {
+      earned = Math.max(0, earned - 0.25);
+      reasons.push('Trình bày gộp ý thiếu dấu câu phân tách rành mạch (−0,25đ).');
+    }
+  }
+
+  // 6. Phát hiện bài viết mông lung, chung chung không bám sát ngữ liệu
+  const hasDocContext = docKeywords.some(dk => lower.includes(dk));
+  if (matchedCriteria === 0 && !hasDocContext) {
+    earned = 0;
+    reasons.unshift('Nội dung trả lời mông lung, không bám sát ngữ liệu và yêu cầu câu hỏi.');
+  } else if (item.qType !== 'ident' && item.qType !== 'para' && words < 10 && matchedCriteria > 0) {
+    earned = Math.max(0, earned - 0.25);
+    reasons.push('Diễn đạt quá vắn tắt, chưa phân tích rõ ý (−0,25đ).');
+  }
+
+  // Làm tròn theo bước 0,25đ chuẩn chấm Văn
+  earned = Math.min(2.0, Math.max(0, Math.round(earned * 4) / 4));
+
+  if (reasons.length === 0 && earned === 2.0) {
+    reasons.push('Trả lời đầy đủ ý trọng tâm, đúng cấu trúc và bám sát ngữ liệu (+2,00đ).');
+  }
+
+  return { score: earned, reasons };
+}
+
+function gradeAllQuestions() {
+  if (state.submitted) return;
+  state.submitted = true;
+  stopTimer();
+
+  const d = state.currentData;
+  let totalScore = 0;
+
+  d.questions.forEach((item, idx) => {
+    const ta = document.getElementById(`ans_${idx}`);
+    ta.disabled = true;
+
+    const res = evaluateSingleQuestion(item, ta.value, d.relevanceKeywords);
+    totalScore += res.score;
+
+    const badge = document.getElementById(`qpts_${idx}`);
+    badge.textContent = `${formatScore(res.score)} / 2,00đ`;
+    if (res.score >= 1.5) badge.classList.add('graded-ok');
+    else if (res.score >= 0.75) badge.classList.add('graded-mid');
+    else badge.classList.add('graded-low');
+
+    const fbBox = document.getElementById(`fb_${idx}`);
+    fbBox.classList.remove('hidden');
+    fbBox.className = 'grade-feedback ' + (res.score >= 1.5 ? 'ok' : (res.score >= 0.75 ? 'mid' : 'low'));
+
+    const reasonsHtml = res.reasons.map(r => `<li>${r}</li>`).join('');
+    const rubricHtml = item.rubric.map(r => `<li>${r}</li>`).join('');
+
+    fbBox.innerHTML = `
+      <div class="fb-header">
+        <span>Nhận xét & Chi tiết chấm điểm</span>
+        <span>${formatScore(res.score)} / 2,00 điểm</span>
+      </div>
+      <ul class="fb-list">${reasonsHtml}</ul>
+      <div class="fb-sample">
+        <div class="fb-sample-title">Đáp án chuẩn theo ba-rem</div>
+        <ul>${rubricHtml}</ul>
+      </div>
+    `;
+  });
+
+  const finalScore = Math.round(totalScore * 4) / 4;
+  let rank = 'Cần cố gắng thêm';
+  if (finalScore >= 8.5) rank = 'Xuất sắc • Nắm chắc kĩ năng Đọc hiểu';
+  else if (finalScore >= 7.0) rank = 'Khá giỏi • Đúng hướng, cần trau chuốt thêm ý';
+  else if (finalScore >= 5.0) rank = 'Đạt yêu cầu • Cần bổ sung ý sâu hơn';
+
+  const scoreArea = document.getElementById('score-area');
+  scoreArea.classList.remove('hidden');
+  scoreArea.innerHTML = `
+    <div class="score-box">
+      <div class="score-big">${formatScore(finalScore)} / 10,0 điểm</div>
+      <div class="score-rank">${rank}</div>
+      <div class="score-sub">Điểm được chấm tự động theo từng ý chính, cấu trúc câu trả lời và độ bám sát ngữ liệu ở cả 5 câu.</div>
+    </div>
+  `;
+
+  document.getElementById('progress-text').textContent = `Tổng điểm: ${formatScore(finalScore)} / 10,0`;
+  const subBtn = document.getElementById('btn-submit');
+  subBtn.disabled = true;
+  subBtn.style.opacity = '0.45';
+  subBtn.textContent = 'Đã chấm điểm';
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// GẮN SỰ KIỆN
+document.getElementById('btn-home').addEventListener('click', goHome);
+document.getElementById('btn-back').addEventListener('click', goBack);
+document.getElementById('tile-vh').addEventListener('click', () => openCategoryList('vh'));
+document.getElementById('tile-nl').addEventListener('click', () => openCategoryList('nl'));
+document.getElementById('tile-tt').addEventListener('click', () => openCategoryList('tt'));
+document.getElementById('tile-exam').addEventListener('click', startRandomExam30);
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  if (state.mode === 'exam') {
+    startRandomExam30();
+  } else {
+    state.submitted = false;
+    renderReadingTest();
+  }
+});
+
+document.getElementById('btn-submit').addEventListener('click', gradeAllQuestions);
+</script>
+</body>
+</html>
