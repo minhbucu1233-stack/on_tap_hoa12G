@@ -35,7 +35,7 @@ as $$
 begin
   if exists (select 1 from app_accounts) then
     return jsonb_build_object('status', 'already_setup');
-  end;
+  end if;
   insert into app_accounts(username, password_hash, is_admin)
   values (btrim(lower(p_username)), crypt(p_password, gen_salt('bf')), true);
   return jsonb_build_object('status', 'ok');
