@@ -76,7 +76,7 @@
       <h2>Sửa đáp án cố định</h2>
       <div class="grid">
         <label>Môn
-          <select id="subject">
+          <select id="subject" onchange="updateQuestionPickerVisibility()">
             <option value="history">Lịch sử</option>
             <option value="chemistry">Hóa học</option>
             <option value="math">Toán</option>
@@ -85,8 +85,20 @@
             <option value="informatics">Tin học</option>
           </select>
         </label>
-        <label>Question ID
-          <input id="question-id" placeholder="mcq: Nội dung câu hỏi hoặc tf: Tư liệu:: Ý">
+        <div id="history-question-picker" class="grid">
+          <label>Tìm câu hỏi Lịch sử
+            <input id="question-search" placeholder="Gõ vài chữ trong câu hỏi để tìm">
+          </label>
+          <label>Chọn câu hỏi
+            <select id="question-choice">
+              <option value="">Đang tải danh sách câu hỏi...</option>
+            </select>
+          </label>
+          <div class="message">Chọn câu ở đây, ID sẽ tự điền bên dưới.</div>
+        </div>
+        <div id="manual-question-id-hint" class="message hidden">Danh sách chọn câu hiện có cho môn Lịch sử; môn khác dùng ID thủ công.</div>
+        <label id="question-id-field" class="hidden">Question ID
+          <input id="question-id" placeholder="Chọn câu hỏi ở danh sách">
         </label>
         <label>Đáp án mới
           <input id="answer" placeholder="A, B, C, D hoặc Đúng/Sai">
@@ -98,11 +110,48 @@
     </div>
   </div>
 </div>
+<iframe id="question-catalog-frame" src="index.html?question-catalog=1" title="Danh sách câu hỏi" hidden></iframe>
 
 <script>
 const SUPABASE_URL = 'https://lxdmfxenzaugqbucakkp.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zhIjUReD_97UE-ECU67mKQ_jWOg1hTk';
 let auth = null;
+let historyQuestionCatalog = [];
+
+document.getElementById('question-catalog-frame').addEventListener('load', () => {
+  try {
+    historyQuestionCatalog = document.getElementById('question-catalog-frame')
+      .contentWindow.reviewQuestionCatalog.history;
+    renderHistoryQuestionChoices();
+  } catch (error) {
+    document.getElementById('question-choice').innerHTML = '<option value="">Không tải được danh sách câu hỏi</option>';
+  }
+});
+
+document.getElementById('question-search').addEventListener('input', renderHistoryQuestionChoices);
+document.getElementById('question-choice').addEventListener('change', event => {
+  document.getElementById('question-id').value = event.target.value;
+});
+
+function updateQuestionPickerVisibility() {
+  const isHistory = document.getElementById('subject').value === 'history';
+  document.getElementById('history-question-picker').classList.toggle('hidden', !isHistory);
+  document.getElementById('question-id-field').classList.toggle('hidden', isHistory);
+  document.getElementById('manual-question-id-hint').classList.toggle('hidden', isHistory);
+  if (!isHistory) {
+    document.getElementById('question-id').value = '';
+  }
+}
+
+function renderHistoryQuestionChoices() {
+  const select = document.getElementById('question-choice');
+  const search = document.getElementById('question-search').value.trim().toLocaleLowerCase('vi');
+  const matches = historyQuestionCatalog.filter(question =>
+    question.label.toLocaleLowerCase('vi').includes(search)
+  );
+  select.replaceChildren(new Option(matches.length ? 'Chọn câu hỏi...' : 'Không tìm thấy câu phù hợp', ''));
+  matches.forEach(question => select.add(new Option(question.label, question.id)));
+}
 
 function getDeviceId() {
   let id = localStorage.getItem('study_device_id');
@@ -213,6 +262,10 @@ async function setDeviceStatus(username, deviceId, status) {
 async function setOverride() {
   if (!auth) return;
   const msg = document.getElementById('override-message');
+  if (document.getElementById('subject').value === 'history' && !document.getElementById('question-choice').value) {
+    msg.textContent = 'Hãy tìm và chọn câu hỏi trước khi lưu.';
+    return;
+  }
   try {
     const result = await rpc('admin_set_answer_override', {
       p_admin_username: auth.username,

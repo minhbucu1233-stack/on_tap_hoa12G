@@ -977,6 +977,19 @@ const OUTSIDE_TF_DATA = [
   }
 ];
 
+window.reviewQuestionCatalog = {
+  history: [
+    ...MCQ_DATA.map(question => ({
+      id: `mcq:${question.q}`,
+      label: `Trắc nghiệm: ${question.q}`
+    })),
+    ...TF_DATA.flatMap(question => question.items.map(item => ({
+      id: `tf:${question.intro}::${item.text}`,
+      label: `Đúng/Sai: ${question.intro} — ${item.text}`
+    })))
+  ]
+};
+
 let state = {
   screen: 'subjects',
   mode: 'mcq', // 'mcq' | 'tf' | 'exam'
