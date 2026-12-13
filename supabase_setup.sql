@@ -66,12 +66,21 @@ begin
 
   if device.username is null then
     insert into app_devices(username, device_id, status)
-    values (account.username, p_device_id, 'pending');
-    return jsonb_build_object('status', 'pending', 'is_admin', account.is_admin);
+    values (account.username, p_device_id, case when account.is_admin then 'approved' else 'pending' end);
+    if account.is_admin then
+      return jsonb_build_object('status', 'ok', 'is_admin', true);
+    end if;
+    return jsonb_build_object('status', 'pending', 'is_admin', false);
   end if;
 
   if device.status = 'approved' then
     return jsonb_build_object('status', 'ok', 'is_admin', account.is_admin);
+  end if;
+  if device.status = 'pending' and account.is_admin then
+    update app_devices
+    set status = 'approved', approved_at = now()
+    where username = account.username and device_id = p_device_id;
+    return jsonb_build_object('status', 'ok', 'is_admin', true);
   end if;
   if device.status = 'rejected' then
     return jsonb_build_object('status', 'rejected');
