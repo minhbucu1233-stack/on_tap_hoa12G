@@ -215,8 +215,7 @@ begin
 end;
 $$;
 
-revoke all on function setup_initial_admin(text, text) from public;
-grant execute on function setup_initial_admin(text, text) to anon, authenticated;
+revoke all on function setup_initial_admin(text, text) from public, anon, authenticated;
 grant execute on function login_account(text, text, text) to anon, authenticated;
 grant execute on function admin_create_account(text, text, text, text, boolean) to anon, authenticated;
 grant execute on function admin_list_pending_devices(text, text) to anon, authenticated;
@@ -224,5 +223,6 @@ grant execute on function admin_set_device_status(text, text, text, text, text) 
 grant execute on function admin_set_answer_override(text, text, text, text, text, text) to anon, authenticated;
 grant execute on function get_answer_overrides(text, text, text, text) to anon, authenticated;
 
--- After the script runs, create Lam Thao once by replacing YOUR_NEW_PASSWORD:
--- select setup_initial_admin('lamthao', 'YOUR_NEW_PASSWORD');
+-- After running this script, create the initial admin from the SQL Editor only.
+-- Replace YOUR_NEW_PASSWORD, then run this line separately:
+-- select public.setup_initial_admin('lamthao', 'YOUR_NEW_PASSWORD');
