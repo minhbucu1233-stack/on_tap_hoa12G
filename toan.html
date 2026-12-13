@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Toán 12 • Học kì 1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-sub: #f1f4f9;
+    --border: #dfe4ee;
+    --text: #161b2e;
+    --text-2: #525c75;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --green-border: #6ee7b7;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --red-border: #fca5a5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --shadow-sm: 0 2px 8px rgba(22, 27, 46, 0.04);
+    --shadow-md: 0 8px 24px rgba(22, 27, 46, 0.07);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+    padding-bottom: 84px;
+  }
+
+  /* Font Toán học chuẩn sách giáo khoa */
+  .math-font, .math-font * {
+    font-family: "Times New Roman", Times, Georgia, serif;
+  }
+  .math-i {
+    font-style: italic;
+  }
+  .math-vec {
+    display: inline-block;
+    position: relative;
+    font-style: italic;
+  }
+  .math-vec::before {
+    content: "→";
+    position: absolute;
+    top: -0.58em;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0.85);
+    font-size: 0.72em;
+    font-style: normal;
+    line-height: 1;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.92em;
+    line-height: 1.1;
+  }
+  .frac-num {
+    border-bottom: 1px solid currentColor;
+    padding: 0 3px 1px;
+  }
+  .frac-den {
+    padding: 1px 3px 0;
+  }
+
+  /* Thanh tiêu đề gọn nhẹ */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(244, 246, 250, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 16px;
+  }
+  .topbar-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.06rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn-back {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-back:active { transform: scale(0.97); }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+
+  /* MÀN HÌNH 1: 4 Ô CHÍNH */
+  .home-header {
+    margin-bottom: 16px;
+  }
+  .home-title {
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .home-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mode-tile {
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    touch-action: manipulation;
+  }
+  .mode-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+  }
+  .mode-tile:active { transform: scale(0.985); }
+
+  .tile-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.96rem;
+    flex-shrink: 0;
+  }
+  .ic-1 { background: #eff6ff; color: #1d4ed8; }
+  .ic-2 { background: #ecfdf5; color: #059669; }
+  .ic-3 { background: #f5f3ff; color: #7c3aed; }
+  .ic-4 { background: #fffbeb; color: #d97706; }
+
+  .tile-info { flex: 1; }
+  .tile-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .tile-sub {
+    font-size: 0.86rem;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+  .tile-arrow {
+    color: #94a3b8;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  /* MÀN HÌNH LÀM BÀI */
+  .page-head {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .q-status {
+    font-family: 'Be Vietnam Pro', sans-serif !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    float: right;
+    margin-left: 10px;
+    margin-top: 3px;
+  }
+  .q-status.ok { color: var(--green); }
+  .q-status.err { color: var(--red); }
+
+  /* Nội dung câu hỏi Toán Times New Roman */
+  .q-title {
+    font-size: 1.13rem;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.62;
+  }
+  .q-num {
+    font-weight: 700;
+    color: #1d4ed8;
+    margin-right: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .diff-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    vertical-align: middle;
+    margin-bottom: 1px;
+  }
+  .diff-1 {
+    background-color: #64748b;
+  }
+  .diff-2 {
+    background: linear-gradient(135deg, #94a3b8 0%, #ea580c 100%);
+  }
+  .diff-3 {
+    background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.14);
+  }
+
+  /* Khung hình SVG BBT / Đồ thị / Hình học */
+  .svg-wrap {
+    margin: 12px 0 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Bảng số liệu thống kê chuẩn SGK */
+  .stat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px;
+    font-size: 1.02rem;
+    text-align: center;
+  }
+  .stat-table th, .stat-table td {
+    border: 1px solid #334155;
+    padding: 7px 10px;
+  }
+  .stat-table th {
+    background: #f8fafc;
+    font-weight: 700;
+  }
+  .stat-table td:first-child, .stat-table th:first-child {
+    text-align: left;
+    font-weight: 700;
+    background: #f8fafc;
+    width: 28%;
+  }
+
+  /* Đáp án Trắc nghiệm */
+  .opts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 600px) {
+    .opts.grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-sub);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    font-size: 1.07rem;
+    color: var(--text);
+    transition: background 0.14s, border-color 0.14s;
+    touch-action: manipulation;
+  }
+  .opt-item:hover:not(.locked) {
+    background: #e7ecf7;
+  }
+  .opt-item.locked {
+    cursor: default;
+  }
+  .opt-item.is-correct {
+    background: var(--green-soft) !important;
+    border-color: var(--green-border) !important;
+    color: #064e3b;
+  }
+  .opt-item.is-wrong {
+    background: var(--red-soft) !important;
+    border-color: var(--red-border) !important;
+    color: #881337;
+  }
+  .opt-item.dimmed {
+    opacity: 0.56;
+  }
+  .opt-item.exam-picked {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: #1e3a8a;
+  }
+
+  .opt-key {
+    font-family: 'Be Vietnam Pro', sans-serif !important;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.83rem;
+    flex-shrink: 0;
+  }
+  .opt-item.is-correct .opt-key {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .opt-item.is-wrong .opt-key {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .opt-item.exam-picked .opt-key {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Đúng / Sai */
+  .tf-item {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tf-item:first-child { border-top: none; padding-top: 4px; }
+  .tf-text {
+    font-size: 1.08rem;
+    color: #0f172a;
+    line-height: 1.58;
+  }
+  .tf-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tf-btn {
+    padding: 8px 20px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.14s;
+    touch-action: manipulation;
+  }
+  .tf-btn:hover:not(.locked) { background: var(--surface-sub); }
+  .tf-btn.locked { cursor: default; }
+  .tf-btn.exam-sel-t { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .tf-btn.exam-sel-f { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+  .tf-btn.res-ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .tf-btn.res-err { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .tf-msg {
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-left: auto;
+  }
+  .tf-msg.ok { color: var(--green); }
+  .tf-msg.err { color: var(--red); }
+
+  /* Trả lời ngắn */
+  .sa-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .sa-input {
+    width: 175px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .sa-input:focus {
+    border-color: var(--primary);
+  }
+  .sa-input.ok {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #064e3b;
+  }
+  .sa-input.err {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #881337;
+  }
+  .sa-check-btn {
+    padding: 10px 16px;
+    border-radius: 11px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sa-check-btn:active { transform: scale(0.97); }
+  .sa-ans-tag {
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 9px;
+  }
+  .sa-ans-tag.ok { background: var(--green-soft); color: var(--green); }
+  .sa-ans-tag.err { background: var(--red-soft); color: var(--red); }
+
+  /* Khung lời giải chi tiết */
+  .sol-box {
+    margin-top: 12px;
+    padding: 12px 15px;
+    background: #f8fafc;
+    border-left: 3.5px solid var(--primary);
+    border-radius: 10px;
+    font-size: 1.03rem;
+    color: #1e293b;
+    line-height: 1.62;
+  }
+  .sol-label {
+    font-family: 'Be Vietnam Pro', sans-serif !important;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 4px;
+    letter-spacing: 0.4px;
+  }
+
+  /* Tiêu đề phần trong Đề 90p */
+  .part-divider {
+    margin: 24px 0 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .part-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Bảng điểm */
+  .score-box {
+    background: var(--surface);
+    border: 2px solid var(--green-border);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-md);
+  }
+  .score-big {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .score-sub {
+    font-size: 0.9rem;
+    color: var(--text-2);
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  /* Thanh công cụ dưới cùng */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 9px 16px;
+    z-index: 40;
+  }
+  .bottom-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .timer-tag {
+    background: var(--red-soft);
+    color: var(--red);
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-btns { display: flex; gap: 8px; }
+  .btn-act {
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn-light {
+    background: var(--surface-sub);
+    color: var(--text);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-act:active { transform: scale(0.97); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="brand-btn">
+      <span>Toán 12 • Học kì 1</span>
+    </div>
+    <button type="button" class="btn-back hidden" id="btn-back">← Quay lại</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- MÀN HÌNH 1: 4 Ô CHÍNH -->
+  <div id="view-home">
+    <div class="home-header">
+      <div class="home-title">Ôn tập Kiểm tra Học kì 1 — Toán 12</div>
+    </div>
+
+    <div class="home-stack">
+      <button type="button" class="mode-tile" id="btn-mode-mcq">
+        <div class="tile-icon ic-1">ABCD</div>
+        <div class="tile-info">
+          <div class="tile-title">Trắc nghiệm nhiều phương án (30 câu)</div>
+          <div class="tile-sub">30 câu trắc nghiệm khách quan nhiều lựa chọn</div>
+        </div>
+        <div class="tile-arrow">→</div>
+      </button>
+
+      <button type="button" class="mode-tile" id="btn-mode-tf">
+        <div class="tile-icon ic-2">Đ / S</div>
+        <div class="tile-info">
+          <div class="tile-title">Trắc nghiệm Đúng / Sai (4 câu)</div>
+          <div class="tile-sub">4 câu trắc nghiệm Đúng / Sai (16 ý)</div>
+        </div>
+        <div class="tile-arrow">→</div>
+      </button>
+
+      <button type="button" class="mode-tile" id="btn-mode-sa">
+        <div class="tile-icon ic-3">123</div>
+        <div class="tile-info">
+          <div class="tile-title">Trắc nghiệm Trả lời ngắn (6 câu)</div>
+          <div class="tile-sub">6 câu trắc nghiệm trả lời ngắn</div>
+        </div>
+        <div class="tile-arrow">→</div>
+      </button>
+
+      <button type="button" class="mode-tile" id="btn-mode-exam">
+        <div class="tile-icon ic-4">90'</div>
+        <div class="tile-info">
+          <div class="tile-title">Kiểm tra tổng hợp 90 phút</div>
+          <div class="tile-sub">20 câu TN + 4 câu Đ/S + 6 câu Trả lời ngắn</div>
+        </div>
+        <div class="tile-arrow">→</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: LÀM BÀI -->
+  <div id="view-quiz" class="hidden">
+    <div class="page-head" id="quiz-head">Bài làm</div>
+    <div id="score-area" class="hidden"></div>
+    <div id="quiz-container"></div>
+  </div>
+</main>
+
+<!-- THANH CÔNG CỤ DƯỚI CÙNG -->
+<div class="bottom-bar hidden" id="bottom-bar">
+  <div class="bottom-inner">
+    <div class="stat-pill">
+      <span class="timer-tag hidden" id="timer-box">90:00</span>
+      <span id="progress-text">Đã làm: 0/0</span>
+    </div>
+    <div class="bar-btns">
+      <button type="button" class="btn-act btn-light" id="btn-reset">Làm lại / Đổi số</button>
+      <button type="button" class="btn-act btn-primary" id="btn-submit">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== TIỆN ÍCH TOÁN HỌC & ĐỊNH DẠNG ====================
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
+}
+
+function gcd(a, b) {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b !== 0) {
+    var t = b;
+    b = a % b;
+    a = t;
+  }
+  return a || 1;
+}
+
+function fmtNum(n) {
+  if (Math.abs(n) < 1e-9) return '0';
+  if (Number.isInteger(n)) return n < 0 ? '−' + Math.abs(n) : '' + n;
+  var s = Number(n.toFixed(2)).toString().replace('.', ',');
+  return n < 0 ? '−' + s.slice(1) : s;
+}
+
+function fmtFrac(num, den) {
+  if (den < 0) { num = -num; den = -den; }
+  if (num === 0) return '0';
+  var g = gcd(num, den);
+  num /= g;
+  den /= g;
+  if (den === 1) return fmtNum(num);
+  var sign = num < 0 ? '−' : '';
+  return sign + '<span class="frac"><span class="frac-num">' + Math.abs(num) + '</span><span class="frac-den">' + den + '</span></span>';
+}
+
+function fmtPoly(terms) {
+  var out = '';
+  for (var i = 0; i < terms.length; i++) {
+    var c = terms[i].c;
+    var v = terms[i].v;
+    if (!c) continue;
+    var absC = Math.abs(c);
+    var sign = c < 0 ? (out ? ' − ' : '−') : (out ? ' + ' : '');
+    var coeff = (absC === 1 && v) ? '' : absC;
+    out += sign + coeff + v;
+  }
+  return out || '0';
+}
+
+function makeMcqOptions(correctHtml, distractorsHtml) {
+  var uniq = [correctHtml];
+  for (var i = 0; i < distractorsHtml.length; i++) {
+    var d = distractorsHtml[i];
+    if (uniq.indexOf(d) === -1) uniq.push(d);
+    if (uniq.length === 4) break;
+  }
+  var pad = 1;
+  while (uniq.length < 4) {
+    var fallback = correctHtml + ' (' + (pad++) + ')';
+    if (uniq.indexOf(fallback) === -1) uniq.push(fallback);
+  }
+  var shuffled = shuffle(uniq);
+  return {
+    opts: shuffled,
+    ans: shuffled.indexOf(correctHtml)
+  };
+}
+
+// ==================== BỘ VẼ SVG CHUẨN SÁCH GIÁO KHOA ====================
+
+// 1. Vẽ Bảng biến thiên / Bảng xét dấu chuẩn SGK
+function buildBBTSvg(cfg) {
+  var xNodes = cfg.xNodes;
+  var yPrimeSigns = cfg.yPrimeSigns;
+  var yRows = cfg.yRows;
+  var n = xNodes.length;
+  var leftColW = 54;
+  var colW = n <= 4 ? 105 : 88;
+  var totalW = leftColW + (n - 1) * colW + 44;
+  var r1 = 36, r2 = 36, r3 = 108;
+  var totalH = r1 + r2 + r3;
+  var uid = Math.random().toString(36).slice(2, 7);
+
+  var xs = [];
+  for (var i = 0; i < n; i++) {
+    xs.push(leftColW + 22 + i * colW);
+  }
+
+  var defs = '<defs>' +
+    '<pattern id="sgkHatch_' + uid + '" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">' +
+      '<line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.2" />' +
+    '</pattern>' +
+    '<marker id="sgkArrow_' + uid + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+      '<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a"/>' +
+    '</marker>' +
+  '</defs>';
+
+  var body = '<rect x="1" y="1" width="' + (totalW - 2) + '" height="' + (totalH - 2) + '" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>' +
+    '<line x1="' + leftColW + '" y1="1" x2="' + leftColW + '" y2="' + (totalH - 1) + '" stroke="#0f172a" stroke-width="1.3"/>' +
+    '<line x1="1" y1="' + r1 + '" x2="' + (totalW - 1) + '" y2="' + r1 + '" stroke="#0f172a" stroke-width="1.3"/>' +
+    '<line x1="1" y1="' + (r1 + r2) + '" x2="' + (totalW - 1) + '" y2="' + (r1 + r2) + '" stroke="#0f172a" stroke-width="1.3"/>' +
+    '<text x="' + (leftColW / 2) + '" y="23" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a">x</text>' +
+    '<text x="' + (leftColW / 2) + '" y="' + (r1 + 23) + '" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a">y\'</text>' +
+    '<text x="' + (leftColW / 2) + '" y="' + (r1 + r2 + r3 / 2 + 6) + '" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a">y</text>';
+
+  for (var i = 0; i < n - 1; i++) {
+    if (yPrimeSigns[i] === 'hatch') {
+      var x1 = xs[i], x2 = xs[i + 1];
+      body += '<rect x="' + x1 + '" y="' + (r1 + 1) + '" width="' + (x2 - x1) + '" height="' + (r2 - 2) + '" fill="url(#sgkHatch_' + uid + ')"/>';
+      body += '<rect x="' + x1 + '" y="' + (r1 + r2 + 1) + '" width="' + (x2 - x1) + '" height="' + (r3 - 2) + '" fill="url(#sgkHatch_' + uid + ')"/>';
+    }
+  }
+
+  for (var i = 0; i < n; i++) {
+    var cx = xs[i];
+    body += '<text x="' + cx + '" y="23" text-anchor="middle" font-family="Times New Roman, serif" font-size="17" fill="#0f172a">' + xNodes[i] + '</text>';
+
+    if (i > 0 && i < n - 1) {
+      var node = yRows[i];
+      if (node.type === 'asym') {
+        body += '<line x1="' + (cx - 2.2) + '" y1="' + (r1 + 2) + '" x2="' + (cx - 2.2) + '" y2="' + (totalH - 2) + '" stroke="#0f172a" stroke-width="1.2"/>' +
+                '<line x1="' + (cx + 2.2) + '" y1="' + (r1 + 2) + '" x2="' + (cx + 2.2) + '" y2="' + (totalH - 2) + '" stroke="#0f172a" stroke-width="1.2"/>';
+      } else if (node.type === 'hatch_edge') {
+        body += '<line x1="' + cx + '" y1="' + (r1 + 1) + '" x2="' + cx + '" y2="' + (totalH - 1) + '" stroke="#0f172a" stroke-width="1.2"/>';
+        if (node.zero) {
+          body += '<text x="' + cx + '" y="' + (r1 + 23) + '" text-anchor="middle" font-family="Times New Roman, serif" font-size="17" fill="#0f172a">0</text>';
+        }
+      } else {
+        body += '<text x="' + cx + '" y="' + (r1 + 23) + '" text-anchor="middle" font-family="Times New Roman, serif" font-size="17" fill="#0f172a">0</text>';
+      }
+    }
+  }
+
+  for (var i = 0; i < n - 1; i++) {
+    if (yPrimeSigns[i] === 'hatch') continue;
+    var mx = (xs[i] + xs[i + 1]) / 2;
+    var signTxt = yPrimeSigns[i] === '-' ? '−' : '+';
+    body += '<text x="' + mx + '" y="' + (r1 + 23) + '" text-anchor="middle" font-family="Times New Roman, serif" font-size="18" fill="#0f172a">' + signTxt + '</text>';
+  }
+
+  var yTop = r1 + r2 + 22;
+  var yMid = r1 + r2 + r3 / 2 + 5;
+  var yBot = r1 + r2 + r3 - 10;
+  function posToY(p) {
+    return p === 'top' ? yTop : (p === 'bot' ? yBot : yMid);
+  }
+
+  var leftPoints = [];
+  var rightPoints = [];
+
+  for (var i = 0; i < n; i++) {
+    var cx = xs[i];
+    var node = yRows[i];
+    if (node.type === 'val') {
+      var py = posToY(node.pos);
+      body += '<text x="' + cx + '" y="' + py + '" text-anchor="middle" font-family="Times New Roman, serif" font-size="17" fill="#0f172a">' + node.val + '</text>';
+      leftPoints[i] = { x: cx - 16, y: py - 5 };
+      rightPoints[i] = { x: cx + 16, y: py - 5 };
+    } else if (node.type === 'asym') {
+      var ly = posToY(node.leftPos);
+      var ry = posToY(node.rightPos);
+      body += '<text x="' + (cx - 17) + '" y="' + ly + '" text-anchor="middle" font-family="Times New Roman, serif" font-size="16" fill="#0f172a">' + node.left + '</text>';
+      body += '<text x="' + (cx + 17) + '" y="' + ry + '" text-anchor="middle" font-family="Times New Roman, serif" font-size="16" fill="#0f172a">' + node.right + '</text>';
+      leftPoints[i] = { x: cx - 32, y: ly - 5 };
+      rightPoints[i] = { x: cx + 32, y: ry - 5 };
+    } else if (node.type === 'hatch_edge') {
+      var py = posToY(node.pos);
+      var offset = node.side === 'left' ? -14 : 14;
+      body += '<text x="' + (cx + offset) + '" y="' + py + '" text-anchor="middle" font-family="Times New Roman, serif" font-size="17" fill="#0f172a">' + node.val + '</text>';
+      leftPoints[i] = { x: cx - 26, y: py - 5 };
+      rightPoints[i] = { x: cx + 26, y: py - 5 };
+    }
+  }
+
+  for (var i = 0; i < n - 1; i++) {
+    if (yPrimeSigns[i] === 'hatch') continue;
+    var p1 = rightPoints[i];
+    var p2 = leftPoints[i + 1];
+    if (p1 && p2) {
+      body += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="#0f172a" stroke-width="1.35" marker-end="url(#sgkArrow_' + uid + ')"/>';
+    }
+  }
+
+  return '<div class="svg-wrap"><svg width="' + totalW + '" height="' + totalH + '" viewBox="0 0 ' + totalW + ' ' + totalH + '">' + defs + body + '</svg></div>';
+}
+
+// 2. Vẽ Đồ thị hàm số trên hệ trục Oxy
+function buildGraphSvg(cfg) {
+  var fn = cfg.fn;
+  var domainX = cfg.domainX || [-4.2, 4.2];
+  var domainY = cfg.domainY || [-4.2, 4.2];
+  var asymptotes = cfg.asymptotes || [];
+  var points = cfg.points || [];
+  var xTicks = cfg.xTicks || [];
+  var yTicks = cfg.yTicks || [];
+  var discontinuities = cfg.discontinuities || [];
+
+  var W = 310, H = 290;
+  var padL = 26, padR = 24, padT = 22, padB = 22;
+  var plotW = W - padL - padR;
+  var plotH = H - padT - padB;
+  var xMin = domainX[0], xMax = domainX[1];
+  var yMin = domainY[0], yMax = domainY[1];
+  var uid = Math.random().toString(36).slice(2, 7);
+
+  function toPxX(x) { return padL + ((x - xMin) / (xMax - xMin)) * plotW; }
+  function toPxY(y) { return padT + ((yMax - y) / (yMax - yMin)) * plotH; }
+
+  var ox = toPxX(0);
+  var oy = toPxY(0);
+
+  var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+    '<defs>' +
+      '<marker id="axArr_' + uid + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">' +
+        '<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a"/>' +
+      '</marker>' +
+    '</defs>';
+
+  svg += '<line x1="' + (padL - 6) + '" y1="' + oy + '" x2="' + (W - padR + 8) + '" y2="' + oy + '" stroke="#0f172a" stroke-width="1.3" marker-end="url(#axArr_' + uid + ')"/>' +
+    '<line x1="' + ox + '" y1="' + (H - padB + 6) + '" x2="' + ox + '" y2="' + (padT - 8) + '" stroke="#0f172a" stroke-width="1.3" marker-end="url(#axArr_' + uid + ')"/>' +
+    '<text x="' + (W - padR + 4) + '" y="' + (oy + 16) + '" font-family="Times New Roman, serif" font-style="italic" font-size="16" fill="#0f172a">x</text>' +
+    '<text x="' + (ox - 15) + '" y="' + (padT - 2) + '" font-family="Times New Roman, serif" font-style="italic" font-size="16" fill="#0f172a">y</text>' +
+    '<text x="' + (ox - 12) + '" y="' + (oy + 15) + '" font-family="Times New Roman, serif" font-style="italic" font-size="15" fill="#0f172a">O</text>';
+
+  for (var i = 0; i < asymptotes.length; i++) {
+    var as = asymptotes[i];
+    if (as.type === 'v') {
+      var px = toPxX(as.val);
+      svg += '<line x1="' + px + '" y1="' + padT + '" x2="' + px + '" y2="' + (H - padB) + '" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>';
+    } else if (as.type === 'h') {
+      var py = toPxY(as.val);
+      svg += '<line x1="' + padL + '" y1="' + py + '" x2="' + (W - padR) + '" y2="' + py + '" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>';
+    } else if (as.type === 'oblique') {
+      var x1 = xMin, y1 = as.m * x1 + as.b;
+      var x2 = xMax, y2 = as.m * x2 + as.b;
+      svg += '<line x1="' + toPxX(x1) + '" y1="' + toPxY(y1) + '" x2="' + toPxX(x2) + '" y2="' + toPxY(y2) + '" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>';
+    }
+  }
+
+  var sortedDisc = discontinuities.slice().sort(function(a, b) { return a - b; });
+  var intervals = [];
+  var curStart = xMin;
+  for (var i = 0; i < sortedDisc.length; i++) {
+    var d = sortedDisc[i];
+    if (d > curStart && d < xMax) {
+      intervals.push([curStart, d - 0.03]);
+      curStart = d + 0.03;
+    }
+  }
+  intervals.push([curStart, xMax]);
+
+  for (var idx = 0; idx < intervals.length; idx++) {
+    var a = intervals[idx][0], b = intervals[idx][1];
+    var steps = 140;
+    var dPath = '';
+    var started = false;
+    for (var i = 0; i <= steps; i++) {
+      var x = a + (b - a) * (i / steps);
+      var y = fn(x);
+      if (!isFinite(y) || y < yMin - 0.3 || y > yMax + 0.3) {
+        started = false;
+        continue;
+      }
+      var px = toPxX(x).toFixed(1);
+      var py = toPxY(y).toFixed(1);
+      dPath += started ? (' L ' + px + ' ' + py) : ('M ' + px + ' ' + py);
+      started = true;
+    }
+    if (dPath) {
+      svg += '<path d="' + dPath + '" fill="none" stroke="#1d4ed8" stroke-width="2.1"/>';
+    }
+  }
+
+  for (var i = 0; i < points.length; i++) {
+    var pt = points[i];
+    var px = toPxX(pt.x);
+    var py = toPxY(pt.y);
+    if (pt.dashX && Math.abs(pt.y) > 0.05) {
+      svg += '<line x1="' + px + '" y1="' + py + '" x2="' + px + '" y2="' + oy + '" stroke="#64748b" stroke-width="1" stroke-dasharray="3.5,3.5"/>';
+    }
+    if (pt.dashY && Math.abs(pt.x) > 0.05) {
+      svg += '<line x1="' + px + '" y1="' + py + '" x2="' + ox + '" y2="' + py + '" stroke="#64748b" stroke-width="1" stroke-dasharray="3.5,3.5"/>';
+    }
+    svg += '<circle cx="' + px + '" cy="' + py + '" r="3.2" fill="#0f172a"/>';
+  }
+
+  for (var i = 0; i < xTicks.length; i++) {
+    var tk = xTicks[i];
+    var px = toPxX(tk.val);
+    var dy = tk.pos === 'top' ? -7 : 15;
+    svg += '<line x1="' + px + '" y1="' + (oy - 2.5) + '" x2="' + px + '" y2="' + (oy + 2.5) + '" stroke="#0f172a" stroke-width="1.2"/>';
+    svg += '<text x="' + px + '" y="' + (oy + dy) + '" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#0f172a">' + tk.label + '</text>';
+  }
+
+  for (var i = 0; i < yTicks.length; i++) {
+    var tk = yTicks[i];
+    var py = toPxY(tk.val);
+    var dx = tk.pos === 'right' ? 8 : -8;
+    var anchor = tk.pos === 'right' ? 'start' : 'end';
+    svg += '<line x1="' + (ox - 2.5) + '" y1="' + py + '" x2="' + (ox + 2.5) + '" y2="' + py + '" stroke="#0f172a" stroke-width="1.2"/>';
+    svg += '<text x="' + (ox + dx) + '" y="' + (py + 4) + '" text-anchor="' + anchor + '" font-family="Times New Roman, serif" font-size="14" fill="#0f172a">' + tk.label + '</text>';
+  }
+
+  svg += '</svg>';
+  return '<div class="svg-wrap">' + svg + '</div>';
+}
+
+// 3. Vẽ Hình hộp chữ nhật gắn hệ trục Oxyz
+function buildBoxOxyzSvg(cfg) {
+  var a = cfg.a, b = cfg.b, c = cfg.c;
+  var W = 320, H = 240;
+  var uid = Math.random().toString(36).slice(2, 7);
+  var O = [105, 165];
+  var B = [60, 202];
+  var D = [225, 165];
+  var C = [180, 202];
+  var Op = [105, 65];
+  var Bp = [60, 102];
+  var Dp = [225, 65];
+  var Cp = [180, 102];
+
+  var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+    '<defs>' +
+      '<marker id="xyzArr_' + uid + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">' +
+        '<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/>' +
+      '</marker>' +
+    '</defs>' +
+    '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="36" y2="222" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#xyzArr_' + uid + ')"/>' +
+    '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="275" y2="165" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#xyzArr_' + uid + ')"/>' +
+    '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="105" y2="25" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#xyzArr_' + uid + ')"/>' +
+    '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + B[0] + '" y2="' + B[1] + '" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="5,4"/>' +
+    '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + D[0] + '" y2="' + D[1] + '" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="5,4"/>' +
+    '<line x1="' + O[0] + '" y1="' + O[1] + '" x2="' + Op[0] + '" y2="' + Op[1] + '" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="5,4"/>' +
+    '<polygon points="' + Op[0] + ',' + Op[1] + ' ' + Bp[0] + ',' + Bp[1] + ' ' + Cp[0] + ',' + Cp[1] + ' ' + Dp[0] + ',' + Dp[1] + '" fill="rgba(29,78,216,0.04)" stroke="#0f172a" stroke-width="1.4"/>' +
+    '<polyline points="' + B[0] + ',' + B[1] + ' ' + C[0] + ',' + C[1] + ' ' + D[0] + ',' + D[1] + '" fill="none" stroke="#0f172a" stroke-width="1.4"/>' +
+    '<line x1="' + B[0] + '" y1="' + B[1] + '" x2="' + Bp[0] + '" y2="' + Bp[1] + '" stroke="#0f172a" stroke-width="1.4"/>' +
+    '<line x1="' + C[0] + '" y1="' + C[1] + '" x2="' + Cp[0] + '" y2="' + Cp[1] + '" stroke="#0f172a" stroke-width="1.4"/>' +
+    '<line x1="' + D[0] + '" y1="' + D[1] + '" x2="' + Dp[0] + '" y2="' + Dp[1] + '" stroke="#0f172a" stroke-width="1.4"/>' +
+    '<text x="24" y="232" font-family="Times New Roman, serif" font-style="italic" font-size="16" fill="#1d4ed8">x</text>' +
+    '<text x="282" y="170" font-family="Times New Roman, serif" font-style="italic" font-size="16" fill="#1d4ed8">y</text>' +
+    '<text x="90" y="28" font-family="Times New Roman, serif" font-style="italic" font-size="16" fill="#1d4ed8">z</text>' +
+    '<text x="92" y="160" font-family="Times New Roman, serif" font-size="15" fill="#0f172a">O</text>' +
+    '<text x="45" y="200" font-family="Times New Roman, serif" font-size="15" fill="#0f172a">A</text>' +
+    '<text x="183" y="216" font-family="Times New Roman, serif" font-size="15" fill="#0f172a">B</text>' +
+    '<text x="229" y="159" font-family="Times New Roman, serif" font-size="15" fill="#0f172a">C</text>' +
+    '<text x="87" y="63" font-family="Times New Roman, serif" font-size="15" fill="#0f172a">O\'</text>' +
+    '<text x="44" y="102" font-family="Times New Roman, serif" font-size="15" fill="#0f172a">A\'</text>' +
+    '<text x="184" y="102" font-family="Times New Roman, serif" font-size="15" fill="#0f172a">B\'</text>' +
+    '<text x="230" y="65" font-family="Times New Roman, serif" font-size="15" fill="#0f172a">C\'</text>' +
+    '<text x="72" y="180" font-family="Times New Roman, serif" font-size="13" fill="#dc2626">' + a + '</text>' +
+    '<text x="162" y="160" font-family="Times New Roman, serif" font-size="13" fill="#dc2626">' + b + '</text>' +
+    '<text x="110" y="118" font-family="Times New Roman, serif" font-size="13" fill="#dc2626">' + c + '</text>' +
+  '</svg>';
+  return '<div class="svg-wrap">' + svg + '</div>';
+}
+
+// ==================== BỘ SINH 30 DẠNG TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN (50% - 30% - 20%) ====================
+function generateAllMcqPool() {
+  var pool = [];
+
+  // ==================== MỨC 1 (15 CÂU - 50%): SÁT ĐỀ CƯƠNG NHƯNG KHÓ HƠN MỘT CHÚT ====================
+
+  // 1. Đơn điệu từ BBT hàm bậc ba
+  pool.push(function() {
+    var x1 = randInt(-3, -1), x2 = randInt(1, 3);
+    var y1 = randInt(2, 6), y2 = randInt(-5, 0);
+    var upFirst = pick([true, false]);
+    var signs = upFirst ? ['+', '-', '+'] : ['-', '+', '-'];
+    var yRows = upFirst
+      ? [{ type: 'val', val: '−∞', pos: 'bot' }, { type: 'val', val: '' + y1, pos: 'top' }, { type: 'val', val: fmtNum(y2), pos: 'bot' }, { type: 'val', val: '+∞', pos: 'top' }]
+      : [{ type: 'val', val: '+∞', pos: 'top' }, { type: 'val', val: fmtNum(y2), pos: 'bot' }, { type: 'val', val: '' + y1, pos: 'top' }, { type: 'val', val: '−∞', pos: 'bot' }];
+    var svg = buildBBTSvg({ xNodes: ['−∞', fmtNum(x1), fmtNum(x2), '+∞'], yPrimeSigns: signs, yRows: yRows });
+    var askInc = pick([true, false]);
+    var targetWord = askInc ? 'đồng biến' : 'nghịch biến';
+    var ansInterval = (askInc === upFirst) ? '(' + fmtNum(x2) + '; +∞)' : '(' + fmtNum(x1) + '; ' + fmtNum(x2) + ')';
+    var res = makeMcqOptions(ansInterval, [
+      '(' + fmtNum(x1) + '; +∞)',
+      '(−∞; ' + fmtNum(x2) + ')',
+      '(' + fmtNum(y2) + '; ' + y1 + ')',
+      '(−∞; +∞)'
+    ]);
+    return {
+      diff: 1,
+      q: 'Cho hàm số <span class="math-i">y</span> = <span class="math-i">f</span>(<span class="math-i">x</span>) có bảng biến thiên như sau:' + svg + 'Hàm số đã cho ' + targetWord + ' trên khoảng nào dưới đây?',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Dựa vào bảng biến thiên, trên khoảng ' + ansInterval + ' ta thấy <span class="math-i">y\'</span> ' + (askInc ? '> 0' : '< 0') + ' nên hàm số ' + targetWord + ' trên khoảng ' + ansInterval + '.'
+    };
+  });
+
+  // 2. Đơn điệu từ BBT hàm phân thức (bẫy hợp khoảng xác định)
+  pool.push(function() {
+    var x0 = pick([-2, -1, 1, 2]);
+    var y0 = pick([-2, -1, 1, 2]);
+    var isInc = pick([true, false]);
+    var signs = isInc ? ['+', '+'] : ['-', '-'];
+    var yRows = isInc
+      ? [{ type: 'val', val: fmtNum(y0), pos: 'bot' }, { type: 'asym', left: '+∞', leftPos: 'top', right: '−∞', rightPos: 'bot' }, { type: 'val', val: fmtNum(y0), pos: 'top' }]
+      : [{ type: 'val', val: fmtNum(y0), pos: 'top' }, { type: 'asym', left: '−∞', leftPos: 'bot', right: '+∞', rightPos: 'top' }, { type: 'val', val: fmtNum(y0), pos: 'bot' }];
+    var svg = buildBBTSvg({ xNodes: ['−∞', fmtNum(x0), '+∞'], yPrimeSigns: signs, yRows: yRows });
+    var correct = isInc ? '(' + fmtNum(x0) + '; +∞)' : '(−∞; ' + fmtNum(x0) + ')';
+    var res = makeMcqOptions(correct, [
+      'ℝ \\ {' + fmtNum(x0) + '}',
+      '(−∞; ' + fmtNum(x0) + ') ∪ (' + fmtNum(x0) + '; +∞)',
+      '(' + fmtNum(x0 - 2) + '; ' + fmtNum(x0 + 2) + ')'
+    ]);
+    return {
+      diff: 1,
+      q: 'Cho hàm số <span class="math-i">y</span> = <span class="math-i">f</span>(<span class="math-i">x</span>) có bảng biến thiên như sau:' + svg + 'Mệnh đề nào dưới đây đúng?',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Không kết luận tính đơn điệu trên hợp hai khoảng rời nhau. Trên khoảng ' + correct + ' ta có <span class="math-i">y\'</span> ' + (isInc ? '> 0' : '< 0') + ' nên hàm số ' + (isInc ? 'đồng biến' : 'nghịch biến') + ' trên ' + correct + '.'
+    };
+  });
+
+  // 3. Đơn điệu từ Đồ thị đạo hàm f'(x)
+  pool.push(function() {
+    var x1 = pick([-2, -1]), x2 = pick([1, 2]);
+    var fn = function(x) { return 0.6 * (x - x1) * (x - x2); };
+    var svg = buildGraphSvg({
+      fn: fn, domainX: [-3.2, 3.2], domainY: [-2.8, 3.5],
+      points: [{ x: x1, y: 0 }, { x: x2, y: 0 }],
+      xTicks: [{ val: x1, label: fmtNum(x1), pos: 'top' }, { val: x2, label: fmtNum(x2), pos: 'top' }],
+      yTicks: []
+    });
+    var correct = '(' + fmtNum(x1) + '; ' + fmtNum(x2) + ')';
+    var res = makeMcqOptions(correct, ['(−∞; ' + fmtNum(x1) + ')', '(' + fmtNum(x2) + '; +∞)', '(−∞; +∞)']);
+    return {
+      diff: 1,
+      q: 'Cho hàm số <span class="math-i">y</span> = <span class="math-i">f</span>(<span class="math-i">x</span>) có đồ thị đạo hàm <span class="math-i">y</span> = <span class="math-i">f\'</span>(<span class="math-i">x</span>) như hình vẽ bên dưới:' + svg + 'Hàm số <span class="math-i">y</span> = <span class="math-i">f</span>(<span class="math-i">x</span>) nghịch biến trên khoảng nào dưới đây?',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Dựa vào đồ thị <span class="math-i">y</span> = <span class="math-i">f\'</span>(<span class="math-i">x</span>), trên khoảng ' + correct + ' đồ thị nằm phía dưới trục hoành nên <span class="math-i">f\'</span>(<span class="math-i">x</span>) < 0, suy ra hàm số <span class="math-i">f</span>(<span class="math-i">x</span>) nghịch biến trên ' + correct + '.'
+    };
+  });
+
+  // 4. Đơn điệu của hàm bậc ba có hệ số a âm
+  pool.push(function() {
+    var a1 = randInt(-2, 0), a2 = a1 + 2;
+    var b = 3 * (a1 + a2) / 2;
+    var c = -3 * a1 * a2;
+    var d = randInt(-4, 4);
+    var poly = fmtPoly([{ c: -1, v: '<span class="math-i">x</span><sup>3</sup>' }, { c: b, v: '<span class="math-i">x</span><sup>2</sup>' }, { c: c, v: '<span class="math-i">x</span>' }, { c: d, v: '' }]);
+    var correct = '(' + fmtNum(a1) + '; ' + fmtNum(a2) + ')';
+    var res = makeMcqOptions(correct, ['(−∞; ' + fmtNum(a1) + ')', '(' + fmtNum(a2) + '; +∞)', '(' + fmtNum(a1 - 1) + '; ' + fmtNum(a2 + 1) + ')']);
+    return {
+      diff: 1,
+      q: 'Hàm số <span class="math-i">y</span> = ' + poly + ' đồng biến trên khoảng nào dưới đây?',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Ta có <span class="math-i">y\'</span> = ' + fmtPoly([{ c: -3, v: '<span class="math-i">x</span><sup>2</sup>' }, { c: 2 * b, v: '<span class="math-i">x</span>' }, { c: c, v: '' }]) + ' = 0 ⇔ <span class="math-i">x</span> = ' + fmtNum(a1) + ' hoặc <span class="math-i">x</span> = ' + fmtNum(a2) + '. Vì hệ số <span class="math-i">a</span> = −3 < 0 nên <span class="math-i">y\'</span> > 0 trên khoảng ' + correct + '.'
+    };
+  });
+
+  // 5. Khoảng cách giữa hai điểm cực trị của đồ thị hàm bậc ba
+  pool.push(function() {
+    var d = randInt(-3, 5);
+    var poly = fmtPoly([{ c: 1, v: '<span class="math-i">x</span><sup>3</sup>' }, { c: -3, v: '<span class="math-i">x</span><sup>2</sup>' }, { c: d, v: '' }]);
+    var res = makeMcqOptions('2√5', ['4', '2', '√20']);
+    return {
+      diff: 1,
+      q: 'Khoảng cách giữa hai điểm cực trị của đồ thị hàm số <span class="math-i">y</span> = ' + poly + ' bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: '<span class="math-i">y\'</span> = 3<span class="math-i">x</span><sup>2</sup> − 6<span class="math-i">x</span> = 0 ⇔ <span class="math-i">x</span> = 0 hoặc <span class="math-i">x</span> = 2. Hai điểm cực trị là <span class="math-i">A</span>(0; ' + fmtNum(d) + ') và <span class="math-i">B</span>(2; ' + fmtNum(d - 4) + '). Độ dài <span class="math-i">AB</span> = √(2<sup>2</sup> + (−4)<sup>2</sup>) = 2√5.'
+    };
+  });
+
+  // 6. Cực trị hàm phân thức bậc 2 / bậc 1 (tính tổng y_CD + y_CT)
+  pool.push(function() {
+    var k = pick([1, 2, 3]);
+    var c = pick([-2, 1, 3]);
+    var polyNum = fmtPoly([{ c: 1, v: '<span class="math-i">x</span><sup>2</sup>' }, { c: c, v: '<span class="math-i">x</span>' }, { c: k * k, v: '' }]);
+    var res = makeMcqOptions(fmtNum(2 * c), [fmtNum(c), fmtNum(2 * k), '0']);
+    return {
+      diff: 1,
+      q: 'Tổng giá trị cực đại và giá trị cực tiểu của hàm số <span class="math-i">y</span> = <span class="frac"><span class="frac-num">' + polyNum + '</span><span class="frac-den"><span class="math-i">x</span></span></span> bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Ta có <span class="math-i">y</span> = <span class="math-i">x</span> + ' + fmtNum(c) + ' + <span class="frac"><span class="frac-num">' + (k * k) + '</span><span class="frac-den"><span class="math-i">x</span></span></span> ⇒ <span class="math-i">y\'</span> = 1 − <span class="frac"><span class="frac-num">' + (k * k) + '</span><span class="frac-den"><span class="math-i">x</span><sup>2</sup></span></span> = 0 ⇔ <span class="math-i">x</span> = ±' + k + '. Khi đó <span class="math-i">y</span><sub>CT</sub> + <span class="math-i">y</span><sub>CĐ</sub> = <span class="math-i">y</span>(' + k + ') + <span class="math-i">y</span>(−' + k + ') = ' + fmtNum(2 * c) + '.'
+    };
+  });
+
+  // 7. GTLN + GTNN của hàm số trên đoạn [0; 2]
+  pool.push(function() {
+    var m = randInt(-2, 5);
+    var poly = fmtPoly([{ c: 1, v: '<span class="math-i">x</span><sup>3</sup>' }, { c: -3, v: '<span class="math-i">x</span>' }, { c: m, v: '' }]);
+    var ansVal = 2 * m;
+    var res = makeMcqOptions(fmtNum(ansVal), [fmtNum(m + 2), fmtNum(m - 2), fmtNum(2 * m + 2)]);
+    return {
+      diff: 1,
+      q: 'Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số <span class="math-i">f</span>(<span class="math-i">x</span>) = ' + poly + ' trên đoạn [0; 2] bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: '<span class="math-i">f\'</span>(<span class="math-i">x</span>) = 3<span class="math-i">x</span><sup>2</sup> − 3 = 0 ⇔ <span class="math-i">x</span> = ±1. Trên [0; 2] có <span class="math-i">f</span>(0) = ' + fmtNum(m) + ', <span class="math-i">f</span>(1) = ' + fmtNum(m - 2) + ', <span class="math-i">f</span>(2) = ' + fmtNum(m + 2) + '. Vậy max + min = (' + fmtNum(m + 2) + ') + (' + fmtNum(m - 2) + ') = ' + fmtNum(ansVal) + '.'
+    };
+  });
+
+  // 8. GTLN + GTNN hàm số y = x + 4/x trên đoạn [1; 3]
+  pool.push(function() {
+    var res = makeMcqOptions('9', ['8', '13/3', '5']);
+    return {
+      diff: 1,
+      q: 'Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số <span class="math-i">y</span> = <span class="math-i">x</span> + <span class="frac"><span class="frac-num">4</span><span class="frac-den"><span class="math-i">x</span></span></span> trên đoạn [1; 3] bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: '<span class="math-i">y\'</span> = 1 − <span class="frac"><span class="frac-num">4</span><span class="frac-den"><span class="math-i">x</span><sup>2</sup></span></span> = 0 ⇔ <span class="math-i">x</span> = 2 ∈ [1; 3]. Tính <span class="math-i">y</span>(1) = 5, <span class="math-i">y</span>(2) = 4, <span class="math-i">y</span>(3) = <span class="frac"><span class="frac-num">13</span><span class="frac-den">3</span></span>. Suy ra max = 5, min = 4 ⇒ tổng bằng 9.'
+    };
+  });
+
+  // 9. Tâm đối xứng của đồ thị hàm phân thức bậc 1 / bậc 1
+  pool.push(function() {
+    var a = pick([2, 3, -2, -3]);
+    var b = pick([-3, -1, 1, 3]);
+    var c = pick([-2, -1, 1, 2]);
+    var numStr = fmtPoly([{ c: a, v: '<span class="math-i">x</span>' }, { c: b, v: '' }]);
+    var denStr = fmtPoly([{ c: 1, v: '<span class="math-i">x</span>' }, { c: -c, v: '' }]);
+    var correct = '(' + fmtNum(c) + '; ' + fmtNum(a) + ')';
+    var res = makeMcqOptions(correct, [
+      '(' + fmtNum(a) + '; ' + fmtNum(c) + ')',
+      '(' + fmtNum(-c) + '; ' + fmtNum(a) + ')',
+      '(' + fmtNum(c) + '; ' + fmtNum(-a) + ')'
+    ]);
+    return {
+      diff: 1,
+      q: 'Tâm đối xứng của đồ thị hàm số <span class="math-i">y</span> = <span class="frac"><span class="frac-num">' + numStr + '</span><span class="frac-den">' + denStr + '</span></span> có tọa độ là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Đồ thị có tiệm cận đứng <span class="math-i">x</span> = ' + fmtNum(c) + ' và tiệm cận ngang <span class="math-i">y</span> = ' + fmtNum(a) + ' nên tâm đối xứng là giao điểm <span class="math-i">I</span>' + correct + '.'
+    };
+  });
+
+  // 10. Tiệm cận xiên của đồ thị hàm phân thức bậc 2 / bậc 1
+  pool.push(function() {
+    var a = pick([1, 2]);
+    var b = pick([-2, -1, 1, 2]);
+    var c = pick([-1, 1, 2]);
+    var k = pick([-2, -1, 1, 2]);
+    var B = b - a * c;
+    var C = -b * c + k;
+    var numStr = fmtPoly([{ c: a, v: '<span class="math-i">x</span><sup>2</sup>' }, { c: B, v: '<span class="math-i">x</span>' }, { c: C, v: '' }]);
+    var denStr = fmtPoly([{ c: 1, v: '<span class="math-i">x</span>' }, { c: -c, v: '' }]);
+    var correct = '<span class="math-i">y</span> = ' + fmtPoly([{ c: a, v: '<span class="math-i">x</span>' }, { c: b, v: '' }]);
+    var res = makeMcqOptions(correct, [
+      '<span class="math-i">y</span> = ' + fmtPoly([{ c: a, v: '<span class="math-i">x</span>' }, { c: -b, v: '' }]),
+      '<span class="math-i">y</span> = ' + fmtPoly([{ c: a, v: '<span class="math-i">x</span>' }, { c: B, v: '' }]),
+      '<span class="math-i">y</span> = ' + fmtPoly([{ c: -a, v: '<span class="math-i">x</span>' }, { c: b, v: '' }])
+    ]);
+    return {
+      diff: 1,
+      q: 'Đường tiệm cận xiên của đồ thị hàm số <span class="math-i">y</span> = <span class="frac"><span class="frac-num">' + numStr + '</span><span class="frac-den">' + denStr + '</span></span> có phương trình là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Chia đa thức tử cho mẫu ta được: <span class="math-i">y</span> = ' + fmtPoly([{ c: a, v: '<span class="math-i">x</span>' }, { c: b, v: '' }]) + ' + <span class="frac"><span class="frac-num">' + fmtNum(k) + '</span><span class="frac-den">' + denStr + '</span></span> ⇒ tiệm cận xiên là ' + correct + '.'
+    };
+  });
+
+  // 11. Xác định dấu hệ số a, b, c, d từ đồ thị hàm bậc ba
+  pool.push(function() {
+    var fn = function(x) { return x * x * x - 3 * x * x + 1; };
+    var svg = buildGraphSvg({
+      fn: fn, domainX: [-1.4, 3.4], domainY: [-3.6, 2.6],
+      points: [{ x: 0, y: 1 }, { x: 2, y: -3, dashX: true, dashY: true }],
+      xTicks: [{ val: 2, label: '2', pos: 'top' }],
+      yTicks: [{ val: 1, label: '1', pos: 'left' }, { val: -3, label: '−3', pos: 'left' }]
+    });
+    var res = makeMcqOptions(
+      '<span class="math-i">a</span> > 0, <span class="math-i">b</span> < 0, <span class="math-i">d</span> > 0',
+      [
+        '<span class="math-i">a</span> > 0, <span class="math-i">b</span> > 0, <span class="math-i">d</span> > 0',
+        '<span class="math-i">a</span> < 0, <span class="math-i">b</span> < 0, <span class="math-i">d</span> > 0',
+        '<span class="math-i">a</span> > 0, <span class="math-i">b</span> < 0, <span class="math-i">d</span> < 0'
+      ]
+    );
+    return {
+      diff: 1,
+      q: 'Cho hàm số <span class="math-i">y</span> = <span class="math-i">ax</span><sup>3</sup> + <span class="math-i">bx</span><sup>2</sup> + <span class="math-i">cx</span> + <span class="math-i">d</span> có đồ thị như hình vẽ bên dưới:' + svg + 'Mệnh đề nào dưới đây đúng?',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Nhánh phải đi lên ⇒ <span class="math-i">a</span> > 0. Đồ thị cắt trục tung phía trên <span class="math-i">O</span> ⇒ <span class="math-i">d</span> > 0. Điểm uốn có hoành độ <span class="math-i">x</span><sub><span class="math-i">u</span></sub> = −<span class="frac"><span class="frac-num"><span class="math-i">b</span></span><span class="frac-den">3<span class="math-i">a</span></span></span> = 1 > 0 ⇒ <span class="math-i">b</span> < 0.'
+    };
+  });
+
+  // 12. Quy tắc hình hộp trong không gian
+  pool.push(function() {
+    var res = makeMcqOptions('<span class="math-vec">AC\'</span>', ['<span class="math-vec">CA\'</span>', '<span class="math-vec">BD\'</span>', '<span class="math-vec">DB\'</span>']);
+    return {
+      diff: 1,
+      q: 'Cho hình hộp <span class="math-i">ABCD.A\'B\'C\'D\'</span>. Tổng vectơ <span class="math-vec">AB</span> + <span class="math-vec">AD</span> + <span class="math-vec">AA\'</span> bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Theo quy tắc hình hộp: <span class="math-vec">AB</span> + <span class="math-vec">AD</span> + <span class="math-vec">AA\'</span> = <span class="math-vec">AC\'</span>.'
+    };
+  });
+
+  // 13. Tổ hợp tuyến tính & Độ dài vectơ trong Oxyz
+  pool.push(function() {
+    var res = makeMcqOptions('6', ['√26', '4', '36']);
+    return {
+      diff: 1,
+      q: 'Trong không gian <span class="math-i">Oxyz</span>, cho hai vectơ <span class="math-vec">u</span> = (1; 2; 0) và <span class="math-vec">v</span> = (2; −2; 4). Độ dài của vectơ <span class="math-vec">w</span> = 2<span class="math-vec">u</span> + <span class="math-vec">v</span> bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Ta có 2<span class="math-vec">u</span> + <span class="math-vec">v</span> = (2.1 + 2; 2.2 − 2; 2.0 + 4) = (4; 2; 4). Suy ra |<span class="math-vec">w</span>| = √(4<sup>2</sup> + 2<sup>2</sup> + 4<sup>2</sup>) = √36 = 6.'
+    };
+  });
+
+  // 14. Tọa độ điểm đối xứng qua mặt phẳng tọa độ trong Oxyz
+  pool.push(function() {
+    var x = randInt(-4, 4) || 2, y = randInt(-4, 4) || -3, z = randInt(-4, 4) || 5;
+    var correct = '(' + fmtNum(x) + '; ' + fmtNum(y) + '; ' + fmtNum(-z) + ')';
+    var res = makeMcqOptions(correct, [
+      '(' + fmtNum(x) + '; ' + fmtNum(y) + '; 0)',
+      '(' + fmtNum(-x) + '; ' + fmtNum(-y) + '; ' + fmtNum(z) + ')',
+      '(' + fmtNum(-x) + '; ' + fmtNum(-y) + '; ' + fmtNum(-z) + ')'
+    ]);
+    return {
+      diff: 1,
+      q: 'Trong không gian <span class="math-i">Oxyz</span>, điểm đối xứng với điểm <span class="math-i">M</span>(' + fmtNum(x) + '; ' + fmtNum(y) + '; ' + fmtNum(z) + ') qua mặt phẳng (<span class="math-i">Oxy</span>) có tọa độ là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Điểm đối xứng với <span class="math-i">M</span>(<span class="math-i">x</span>; <span class="math-i">y</span>; <span class="math-i">z</span>) qua mặt phẳng (<span class="math-i">Oxy</span>) giữ nguyên hoành độ, tung độ và đổi dấu cao độ nên có tọa độ ' + correct + '.'
+    };
+  });
+
+  // 15. Tứ phân vị Q1 hoặc Q3 của mẫu số liệu ghép nhóm
+  pool.push(function() {
+    var tbl = '<table class="stat-table math-font">' +
+      '<tr><th>Điểm số</th><td>[0; 2)</td><td>[2; 4)</td><td>[4; 6)</td><td>[6; 8)</td><td>[8; 10)</td></tr>' +
+      '<tr><th>Số học sinh</th><td>2</td><td>8</td><td>12</td><td>10</td><td>8</td></tr>' +
+    '</table>';
+    var askQ3 = pick([true, false]);
+    var correct = askQ3 ? '7,6' : '4';
+    var res = makeMcqOptions(correct, ['6', '7,2', '5,5']);
+    return {
+      diff: 1,
+      q: 'Kết quả kiểm tra môn Toán của 40 học sinh được thống kê trong bảng ghép nhóm sau:' + tbl + 'Tứ phân vị thứ ' + (askQ3 ? 'ba <span class="math-i">Q</span><sub>3</sub>' : 'nhất <span class="math-i">Q</span><sub>1</sub>') + ' của mẫu số liệu ghép nhóm trên bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: askQ3
+        ? 'Cỡ mẫu <span class="math-i">n</span> = 40 ⇒ <span class="frac"><span class="frac-num">3<span class="math-i">n</span></span><span class="frac-den">4</span></span> = 30. Nhóm chứa <span class="math-i">Q</span><sub>3</sub> là [6; 8), suy ra <span class="math-i">Q</span><sub>3</sub> = 6 + <span class="frac"><span class="frac-num">30 − 22</span><span class="frac-den">10</span></span>.2 = 7,6.'
+        : 'Cỡ mẫu <span class="math-i">n</span> = 40 ⇒ <span class="frac"><span class="frac-num"><span class="math-i">n</span></span><span class="frac-den">4</span></span> = 10. Nhóm chứa <span class="math-i">Q</span><sub>1</sub> là [2; 4), suy ra <span class="math-i">Q</span><sub>1</sub> = 2 + <span class="frac"><span class="frac-num">10 − 2</span><span class="frac-den">8</span></span>.2 = 4.'
+    };
+  });
+
+  // ==================== MỨC 2 (9 CÂU - 30%): VẬN DỤNG NÂNG CAO HƠN ĐỀ CƯƠNG MỘT CHÚT ====================
+
+  // 16. Tìm tham số m để hàm bậc ba đồng biến trên ℝ
+  pool.push(function() {
+    var res = makeMcqOptions('5', ['4', '3', 'Vô số']);
+    return {
+      diff: 2,
+      q: 'Có bao nhiêu giá trị nguyên của tham số <span class="math-i">m</span> để hàm số <span class="math-i">y</span> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">3</span></span><span class="math-i">x</span><sup>3</sup> − <span class="math-i">mx</span><sup>2</sup> + (2<span class="math-i">m</span> + 3)<span class="math-i">x</span> − 5 đồng biến trên ℝ?',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Ta có <span class="math-i">y\'</span> = <span class="math-i">x</span><sup>2</sup> − 2<span class="math-i">mx</span> + 2<span class="math-i">m</span> + 3. Hàm số đồng biến trên ℝ ⇔ <span class="math-i">y\'</span> ≥ 0, ∀<span class="math-i">x</span> ∈ ℝ ⇔ Δ\' = <span class="math-i">m</span><sup>2</sup> − 2<span class="math-i">m</span> − 3 ≤ 0 ⇔ −1 ≤ <span class="math-i">m</span> ≤ 3. Có 5 giá trị nguyên là <span class="math-i">m</span> ∈ {−1; 0; 1; 2; 3}.'
+    };
+  });
+
+  // 17. Tìm m để hàm bậc ba đạt cực tiểu tại x = x0
+  pool.push(function() {
+    var res = makeMcqOptions('<span class="math-i">m</span> = 1', ['<span class="math-i">m</span> = 11', '<span class="math-i">m</span> = 1 hoặc <span class="math-i">m</span> = 11', '<span class="math-i">m</span> = −1']);
+    return {
+      diff: 2,
+      q: 'Tìm giá trị thực của tham số <span class="math-i">m</span> để hàm số <span class="math-i">y</span> = <span class="math-i">x</span><sup>3</sup> − 3<span class="math-i">mx</span><sup>2</sup> + (<span class="math-i">m</span><sup>2</sup> − 1)<span class="math-i">x</span> + 2 đạt cực tiểu tại <span class="math-i">x</span> = 2.',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Ta có <span class="math-i">y\'</span> = 3<span class="math-i">x</span><sup>2</sup> − 6<span class="math-i">mx</span> + <span class="math-i">m</span><sup>2</sup> − 1 và <span class="math-i">y\'\'</span> = 6<span class="math-i">x</span> − 6<span class="math-i">m</span>. Hàm số đạt cực tiểu tại <span class="math-i">x</span> = 2 ⇔ <span class="math-i">y\'</span>(2) = 0 và <span class="math-i">y\'\'</span>(2) > 0 ⇔ <span class="math-i">m</span><sup>2</sup> − 12<span class="math-i">m</span> + 11 = 0 và 12 − 6<span class="math-i">m</span> > 0 ⇔ <span class="math-i">m</span> = 1.'
+    };
+  });
+
+  // 18. Đơn điệu của hàm hợp đơn giản g(x) = f(2x - 1) từ BBT của f(x)
+  pool.push(function() {
+    var svg = buildBBTSvg({
+      xNodes: ['−∞', '−1', '3', '+∞'],
+      yPrimeSigns: ['+', '-', '+'],
+      yRows: [
+        { type: 'val', val: '−∞', pos: 'bot' },
+        { type: 'val', val: '4', pos: 'top' },
+        { type: 'val', val: '−2', pos: 'bot' },
+        { type: 'val', val: '+∞', pos: 'top' }
+      ]
+    });
+    var res = makeMcqOptions('(0; 2)', ['(−1; 3)', '(−3; 5)', '(2; +∞)']);
+    return {
+      diff: 2,
+      q: 'Cho hàm số <span class="math-i">y</span> = <span class="math-i">f</span>(<span class="math-i">x</span>) có bảng biến thiên như sau:' + svg + 'Hàm số <span class="math-i">g</span>(<span class="math-i">x</span>) = <span class="math-i">f</span>(2<span class="math-i">x</span> − 1) nghịch biến trên khoảng nào dưới đây?',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Ta có <span class="math-i">g\'</span>(<span class="math-i">x</span>) = 2<span class="math-i">f\'</span>(2<span class="math-i">x</span> − 1). Dựa vào BBT, <span class="math-i">f\'</span>(<span class="math-i">u</span>) < 0 ⇔ −1 < <span class="math-i">u</span> < 3. Cho −1 < 2<span class="math-i">x</span> − 1 < 3 ⇔ 0 < <span class="math-i">x</span> < 2.'
+    };
+  });
+
+  // 19. Tổng số tiệm cận đứng và ngang của hàm số chứa căn thức
+  pool.push(function() {
+    var res = makeMcqOptions('3', ['2', '1', '4']);
+    return {
+      diff: 2,
+      q: 'Tổng số đường tiệm cận đứng và đường tiệm cận ngang của đồ thị hàm số <span class="math-i">y</span> = <span class="frac"><span class="frac-num">√(<span class="math-i">x</span><sup>2</sup> + 4)</span><span class="frac-den"><span class="math-i">x</span> − 1</span></span> là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Tập xác định <span class="math-i">D</span> = ℝ \\ {1}. Ta có lim<sub><span class="math-i">x</span>→+∞</sub> <span class="math-i">y</span> = 1 và lim<sub><span class="math-i">x</span>→−∞</sub> <span class="math-i">y</span> = −1 nên có 2 tiệm cận ngang. Ngoài ra lim<sub><span class="math-i">x</span>→1<sup>+</sup></sub> <span class="math-i">y</span> = +∞ nên có 1 tiệm cận đứng <span class="math-i">x</span> = 1. Tổng cộng có 3 đường tiệm cận.'
+    };
+  });
+
+  // 20. Số nghiệm của phương trình 2f(x) - 3 = 0 từ đồ thị hàm bậc ba
+  pool.push(function() {
+    var fn = function(x) { return x * x * x - 3 * x + 1; };
+    var svg = buildGraphSvg({
+      fn: fn, domainX: [-2.4, 2.4], domainY: [-2.5, 4.2],
+      points: [{ x: -1, y: 3, dashX: true, dashY: true }, { x: 1, y: -1, dashX: true, dashY: true }],
+      xTicks: [{ val: -1, label: '−1', pos: 'bot' }, { val: 1, label: '1', pos: 'top' }],
+      yTicks: [{ val: 3, label: '3', pos: 'right' }, { val: -1, label: '−1', pos: 'left' }]
+    });
+    var res = makeMcqOptions('3', ['2', '1', '0']);
+    return {
+      diff: 2,
+      q: 'Cho hàm số <span class="math-i">y</span> = <span class="math-i">f</span>(<span class="math-i">x</span>) có đồ thị như hình vẽ bên dưới:' + svg + 'Số nghiệm thực của phương trình 2<span class="math-i">f</span>(<span class="math-i">x</span>) − 3 = 0 là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Phương trình 2<span class="math-i">f</span>(<span class="math-i">x</span>) − 3 = 0 ⇔ <span class="math-i">f</span>(<span class="math-i">x</span>) = <span class="frac"><span class="frac-num">3</span><span class="frac-den">2</span></span> = 1,5. Vì −1 < 1,5 < 3 nên đường thẳng <span class="math-i">y</span> = 1,5 cắt đồ thị hàm số tại 3 điểm phân biệt.'
+    };
+  });
+
+  // 21. GTLN hàm chứa căn thức y = sqrt(8 - x^2) + x
+  pool.push(function() {
+    var res = makeMcqOptions('4', ['2√2', '2 + 2√2', '6']);
+    return {
+      diff: 2,
+      q: 'Giá trị lớn nhất của hàm số <span class="math-i">y</span> = √(8 − <span class="math-i">x</span><sup>2</sup>) + <span class="math-i">x</span> trên tập xác định của nó bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Tập xác định <span class="math-i">D</span> = [−2√2; 2√2]. Đạo hàm <span class="math-i">y\'</span> = <span class="frac"><span class="frac-num">−<span class="math-i">x</span></span><span class="frac-den">√(8 − <span class="math-i">x</span><sup>2</sup>)</span></span> + 1 = 0 ⇔ <span class="math-i">x</span> = √(8 − <span class="math-i">x</span><sup>2</sup>) ⇔ <span class="math-i">x</span> = 2. Tính <span class="math-i">y</span>(−2√2) = −2√2, <span class="math-i">y</span>(2) = 4, <span class="math-i">y</span>(2√2) = 2√2. Vậy GTLN bằng 4.'
+    };
+  });
+
+  // 22. Tìm tọa độ điểm M trên trục Ox cách đều hai điểm A, B trong Oxyz
+  pool.push(function() {
+    var res = makeMcqOptions('(−1; 0; 0)', ['(2; 0; 0)', '(1; 0; 0)', '(−2; 0; 0)']);
+    return {
+      diff: 2,
+      q: 'Trong không gian <span class="math-i">Oxyz</span>, cho hai điểm <span class="math-i">A</span>(1; 2; 3) và <span class="math-i">B</span>(3; 0; 1). Điểm <span class="math-i">M</span> thuộc trục <span class="math-i">Ox</span> sao cho <span class="math-i">MA</span> = <span class="math-i">MB</span> có tọa độ là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Vì <span class="math-i">M</span> ∈ <span class="math-i">Ox</span> nên <span class="math-i">M</span>(<span class="math-i">x</span>; 0; 0). Ta có <span class="math-i">MA</span><sup>2</sup> = <span class="math-i">MB</span><sup>2</sup> ⇔ (<span class="math-i">x</span> − 1)<sup>2</sup> + 2<sup>2</sup> + 3<sup>2</sup> = (<span class="math-i">x</span> − 3)<sup>2</sup> + 0<sup>2</sup> + 1<sup>2</sup> ⇔ −2<span class="math-i">x</span> + 14 = −6<span class="math-i">x</span> + 10 ⇔ <span class="math-i">x</span> = −1 ⇒ <span class="math-i">M</span>(−1; 0; 0).'
+    };
+  });
+
+  // 23. Phân tích vectơ theo 3 vectơ không đồng phẳng (tứ diện)
+  pool.push(function() {
+    var res = makeMcqOptions(
+      '−<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span class="math-vec">AB</span> − <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span><span class="math-vec">AC</span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">3</span></span><span class="math-vec">AD</span>',
+      [
+        '<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span class="math-vec">AB</span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span><span class="math-vec">AC</span> − <span class="frac"><span class="frac-num">1</span><span class="frac-den">3</span></span><span class="math-vec">AD</span>',
+        '−<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span class="math-vec">AB</span> + <span class="frac"><span class="frac-num">5</span><span class="frac-den">6</span></span><span class="math-vec">AC</span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">3</span></span><span class="math-vec">AD</span>',
+        '−<span class="frac"><span class="frac-num">1</span><span class="frac-den">3</span></span><span class="math-vec">AB</span> − <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span><span class="math-vec">AC</span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span class="math-vec">AD</span>'
+      ]
+    );
+    return {
+      diff: 2,
+      q: 'Cho tứ diện <span class="math-i">ABCD</span>. Gọi <span class="math-i">M</span> là trung điểm của <span class="math-i">BC</span> và <span class="math-i">G</span> là trọng tâm tam giác <span class="math-i">ACD</span>. Vectơ <span class="math-vec">MG</span> bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Ta có <span class="math-vec">AM</span> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>(<span class="math-vec">AB</span> + <span class="math-vec">AC</span>) và <span class="math-vec">AG</span> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">3</span></span>(<span class="math-vec">AC</span> + <span class="math-vec">AD</span>). Do đó <span class="math-vec">MG</span> = <span class="math-vec">AG</span> − <span class="math-vec">AM</span> = −<span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span class="math-vec">AB</span> − <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span><span class="math-vec">AC</span> + <span class="frac"><span class="frac-num">1</span><span class="frac-den">3</span></span><span class="math-vec">AD</span>.'
+    };
+  });
+
+  // 24. Tính phương sai mẫu số liệu ghép nhóm
+  pool.push(function() {
+    var tbl = '<table class="stat-table math-font">' +
+      '<tr><th>Nhóm</th><td>[1; 3)</td><td>[3; 5)</td><td>[5; 7)</td><td>[7; 9)</td></tr>' +
+      '<tr><th>Tần số</th><td>2</td><td>3</td><td>3</td><td>2</td></tr>' +
+    '</table>';
+    var res = makeMcqOptions('4,2', ['4,67', '2,05', '5']);
+    return {
+      diff: 2,
+      q: 'Cho mẫu số liệu ghép nhóm được cho trong bảng sau:' + tbl + 'Phương sai của mẫu số liệu ghép nhóm trên bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Các giá trị đại diện là 2; 4; 6; 8 với cỡ mẫu <span class="math-i">n</span> = 10. Số trung bình <span class="math-i">x̄</span> = 5. Phương sai <span class="math-i">s</span><sup>2</sup> = <span class="frac"><span class="frac-num">2(2 − 5)<sup>2</sup> + 3(4 − 5)<sup>2</sup> + 3(6 − 5)<sup>2</sup> + 2(8 − 5)<sup>2</sup></span><span class="frac-den">10</span></span> = <span class="frac"><span class="frac-num">42</span><span class="frac-den">10</span></span> = 4,2.'
+    };
+  });
+
+  // ==================== MỨC 3 (6 CÂU - 20%): LẤY ĐIỂM 10 — DẠNG ĐÁNH LỪA + VẬN DỤNG CAO THPT ====================
+
+  // 25. [ĐIỂM 10 - BẪY 1] Bẫy nghiệm bội chẵn của f'(x) trong hàm hợp g(x) = f(x^2 - 2x)
+  pool.push(function() {
+    var res = makeMcqOptions('3', ['5', '4', '2']);
+    return {
+      diff: 3,
+      q: 'Cho hàm số <span class="math-i">y</span> = <span class="math-i">f</span>(<span class="math-i">x</span>) có đạo hàm <span class="math-i">f\'</span>(<span class="math-i">x</span>) = <span class="math-i">x</span>(<span class="math-i">x</span> − 1)<sup>2</sup>(<span class="math-i">x</span> + 2) với mọi <span class="math-i">x</span> ∈ ℝ. Số điểm cực trị của hàm số <span class="math-i">g</span>(<span class="math-i">x</span>) = <span class="math-i">f</span>(<span class="math-i">x</span><sup>2</sup> − 2<span class="math-i">x</span>) là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Ta có <span class="math-i">g\'</span>(<span class="math-i">x</span>) = (2<span class="math-i">x</span> − 2)<span class="math-i">f\'</span>(<span class="math-i">x</span><sup>2</sup> − 2<span class="math-i">x</span>) = 2(<span class="math-i">x</span> − 1)(<span class="math-i">x</span><sup>2</sup> − 2<span class="math-i">x</span>)(<span class="math-i">x</span><sup>2</sup> − 2<span class="math-i">x</span> − 1)<sup>2</sup>(<span class="math-i">x</span><sup>2</sup> − 2<span class="math-i">x</span> + 2). Phương trình <span class="math-i">g\'</span>(<span class="math-i">x</span>) = 0 có các nghiệm đơn <span class="math-i">x</span> = 0, <span class="math-i">x</span> = 1, <span class="math-i">x</span> = 2 và hai nghiệm bội chẵn <span class="math-i">x</span> = 1 ± √2 (đạo hàm không đổi dấu). Vậy hàm số <span class="math-i">g</span>(<span class="math-i">x</span>) chỉ có 3 điểm cực trị.'
+    };
+  });
+
+  // 26. [ĐIỂM 10 - BẪY 2] Bẫy đơn điệu hàm phân thức bậc nhất trên khoảng (1; +∞)
+  pool.push(function() {
+    var res = makeMcqOptions('8', ['16', '9', '17']);
+    return {
+      diff: 3,
+      q: 'Có bao nhiêu giá trị nguyên của tham số <span class="math-i">m</span> thuộc đoạn [−10; 10] để hàm số <span class="math-i">y</span> = <span class="frac"><span class="frac-num"><span class="math-i">mx</span> + 4</span><span class="frac-den"><span class="math-i">x</span> + <span class="math-i">m</span></span></span> đồng biến trên khoảng (1; +∞)?',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Hàm số đồng biến trên (1; +∞) ⇔ <span class="math-i">y\'</span> = <span class="frac"><span class="frac-num"><span class="math-i">m</span><sup>2</sup> − 4</span><span class="frac-den">(<span class="math-i">x</span> + <span class="math-i">m</span>)<sup>2</sup></span></span> > 0 và nghiệm mẫu <span class="math-i">x</span> = −<span class="math-i">m</span> ∉ (1; +∞) ⇔ (<span class="math-i">m</span> < −2 hoặc <span class="math-i">m</span> > 2) và −<span class="math-i">m</span> ≤ 1 ⇔ <span class="math-i">m</span> > 2. Kết hợp <span class="math-i">m</span> ∈ ℤ ∩ [−10; 10] suy ra <span class="math-i">m</span> ∈ {3; 4; ...; 10}, có 8 giá trị.'
+    };
+  });
+
+  // 27. [ĐIỂM 10 - BẪY 3] Bẫy tiệm cận đứng của phân thức có nghiệm chung tử và mẫu
+  pool.push(function() {
+    var res = makeMcqOptions('3', ['2', '1', '4']);
+    return {
+      diff: 3,
+      q: 'Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số <span class="math-i">y</span> = <span class="frac"><span class="frac-num"><span class="math-i">x</span><sup>2</sup> − 3<span class="math-i">x</span> + 2</span><span class="frac-den"><span class="math-i">x</span><sup>3</sup> − 3<span class="math-i">x</span> + 2</span></span> là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Phân tích tử và mẫu: <span class="math-i">y</span> = <span class="frac"><span class="frac-num">(<span class="math-i">x</span> − 1)(<span class="math-i">x</span> − 2)</span><span class="frac-den">(<span class="math-i">x</span> − 1)<sup>2</sup>(<span class="math-i">x</span> + 2)</span></span> = <span class="frac"><span class="frac-num"><span class="math-i">x</span> − 2</span><span class="frac-den">(<span class="math-i">x</span> − 1)(<span class="math-i">x</span> + 2)</span></span> (với <span class="math-i">x</span> ≠ 1). Sau khi rút gọn, mẫu vẫn còn nhân tử (<span class="math-i">x</span> − 1) nên lim<sub><span class="math-i">x</span>→1<sup>+</sup></sub> <span class="math-i">y</span> = −∞ và lim<sub><span class="math-i">x</span>→−2<sup>+</sup></sub> <span class="math-i">y</span> = +∞. Vậy đồ thị có 2 TCĐ (<span class="math-i">x</span> = 1, <span class="math-i">x</span> = −2) và 1 TCN (<span class="math-i">y</span> = 0), tổng cộng 3 đường tiệm cận.'
+    };
+  });
+
+  // 28. [ĐIỂM 10 - BẪY 4] GTLN của hàm trị tuyệt đối chứa tham số m trên đoạn [0; 2]
+  pool.push(function() {
+    var res = makeMcqOptions('−9', ['9', '3', '0']);
+    return {
+      diff: 3,
+      q: 'Tích tất cả các giá trị thực của tham số <span class="math-i">m</span> để giá trị lớn nhất của hàm số <span class="math-i">y</span> = |<span class="math-i">x</span><sup>3</sup> − 3<span class="math-i">x</span> + <span class="math-i">m</span>| trên đoạn [0; 2] bằng 5 là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Xét <span class="math-i">g</span>(<span class="math-i">x</span>) = <span class="math-i">x</span><sup>3</sup> − 3<span class="math-i">x</span> + <span class="math-i">m</span> trên [0; 2], ta có max <span class="math-i">g</span>(<span class="math-i">x</span>) = <span class="math-i">m</span> + 2 và min <span class="math-i">g</span>(<span class="math-i">x</span>) = <span class="math-i">m</span> − 2. Khi đó max<sub>[0;2]</sub> |<span class="math-i">g</span>(<span class="math-i">x</span>)| = max{|<span class="math-i">m</span> + 2|; |<span class="math-i">m</span> − 2|} = 5 ⇔ <span class="math-i">m</span> = 3 hoặc <span class="math-i">m</span> = −3. Tích các giá trị của <span class="math-i">m</span> bằng 3.(−3) = −9.'
+    };
+  });
+
+  // 29. [ĐIỂM 10 - BẪY 5] Cực trị hình học Oxyz: min(MA + MB) với M thuộc mặt phẳng (Oxy)
+  pool.push(function() {
+    var res = makeMcqOptions('5√2', ['√34', '7', '5√3']);
+    return {
+      diff: 3,
+      q: 'Trong không gian <span class="math-i">Oxyz</span>, cho hai điểm <span class="math-i">A</span>(1; 2; 1) và <span class="math-i">B</span>(4; 6; 4). Điểm <span class="math-i">M</span> di động trên mặt phẳng (<span class="math-i">Oxy</span>). Giá trị nhỏ nhất của tổng <span class="math-i">MA</span> + <span class="math-i">MB</span> bằng',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Vì <span class="math-i">z<sub>A</sub></span>.<span class="math-i">z<sub>B</sub></span> = 1.4 = 4 > 0 nên <span class="math-i">A</span>, <span class="math-i">B</span> nằm cùng phía đối với mặt phẳng (<span class="math-i">Oxy</span>). Gọi <span class="math-i">A\'</span>(1; 2; −1) là điểm đối xứng của <span class="math-i">A</span> qua (<span class="math-i">Oxy</span>). Ta có <span class="math-i">MA</span> + <span class="math-i">MB</span> = <span class="math-i">MA\'</span> + <span class="math-i">MB</span> ≥ <span class="math-i">A\'B</span> = √(3<sup>2</sup> + 4<sup>2</sup> + 5<sup>2</sup>) = √50 = 5√2.'
+    };
+  });
+
+  // 30. [ĐIỂM 10 - BẪY 6] Tâm tỉ cự trong Oxyz
+  pool.push(function() {
+    var res = makeMcqOptions('(1; 0; 2)', ['(2; 0; 4)', '(1; 3; 2)', '(0; 3; 0)']);
+    return {
+      diff: 3,
+      q: 'Trong không gian <span class="math-i">Oxyz</span>, cho ba điểm <span class="math-i">A</span>(2; 5; 1), <span class="math-i">B</span>(1; 2; 2) và <span class="math-i">C</span>(2; 3; 1). Điểm <span class="math-i">M</span> thuộc mặt phẳng (<span class="math-i">Oxz</span>) sao cho biểu thức |<span class="math-vec">MA</span> + 2<span class="math-vec">MB</span> − <span class="math-vec">MC</span>| đạt giá trị nhỏ nhất có tọa độ là',
+      opts: res.opts, ans: res.ans, grid2: true,
+      sol: 'Gọi <span class="math-i">I</span> là điểm thỏa mãn <span class="math-vec">IA</span> + 2<span class="math-vec">IB</span> − <span class="math-vec">IC</span> = <span class="math-vec">0</span> ⇒ <span class="math-i">I</span> = <span class="frac"><span class="frac-num"><span class="math-i">A</span> + 2<span class="math-i">B</span> − <span class="math-i">C</span></span><span class="frac-den">2</span></span> = (1; 3; 2). Khi đó |<span class="math-vec">MA</span> + 2<span class="math-vec">MB</span> − <span class="math-vec">MC</span>| = |2<span class="math-vec">MI</span>| = 2<span class="math-i">MI</span> nhỏ nhất ⇔ <span class="math-i">M</span> là hình chiếu vuông góc của <span class="math-i">I</span> lên (<span class="math-i">Oxz</span>), suy ra <span class="math-i">M</span>(1; 0; 2).'
+    };
+  });
+
+  return pool;
+}
+
+// ==================== BỘ SINH 4 DẠNG TRẮC NGHIỆM ĐÚNG / SAI (PHÂN TẦNG 4 MỨC ĐỘ) ====================
+function generateAllTfPool() {
+  return [
+    // Câu 1: Khảo sát hàm bậc ba (a: Nhận biết TXĐ -> b: Thông hiểu đạo hàm -> c: Vận dụng cực trị -> d: Vận dụng cao GTLN + GTNN)
+    function() {
+      var k = pick([1, 2]);
+      var d = randInt(-2, 4);
+      var poly = fmtPoly([
+        { c: 1, v: '<span class="math-i">x</span><sup>3</sup>' },
+        { c: -3 * k * k, v: '<span class="math-i">x</span>' },
+        { c: d, v: '' }
+      ]);
+      var endX = 2 * k;
+      var maxOnSeg = d + 2 * k * k * k;
+      var minOnSeg = d - 2 * k * k * k;
+      var bFalse = pick([true, false]);
+      var cTrue = pick([true, false]);
+      var dTrue = pick([true, false]);
+
+      return {
+        intro: 'Cho hàm số <span class="math-i">y</span> = <span class="math-i">f</span>(<span class="math-i">x</span>) = ' + poly + '.',
+        mediaHtml: '',
+        items: [
+          {
+            text: 'a) Tập xác định của hàm số đã cho là <span class="math-i">D</span> = ℝ.',
+            ans: true,
+            sol: 'Đúng. Hàm số đã cho là hàm đa thức bậc ba nên tập xác định là <span class="math-i">D</span> = ℝ.'
+          },
+          {
+            text: bFalse
+              ? 'b) Đạo hàm của hàm số đã cho là <span class="math-i">f\'</span>(<span class="math-i">x</span>) = 3<span class="math-i">x</span><sup>2</sup> + ' + (3 * k * k) + '.'
+              : 'b) Đạo hàm của hàm số đã cho là <span class="math-i">f\'</span>(<span class="math-i">x</span>) = 3<span class="math-i">x</span><sup>2</sup> − ' + (3 * k * k) + '.',
+            ans: !bFalse,
+            sol: (bFalse ? 'Sai' : 'Đúng') + '. Ta có <span class="math-i">f\'</span>(<span class="math-i">x</span>) = (<span class="math-i">x</span><sup>3</sup> − ' + (3 * k * k) + '<span class="math-i">x</span> + ' + fmtNum(d) + ')\' = 3<span class="math-i">x</span><sup>2</sup> − ' + (3 * k * k) + '.'
+          },
+          {
+            text: cTrue
+              ? 'c) Phương trình <span class="math-i">f\'</span>(<span class="math-i">x</span>) = 0 có hai nghiệm phân biệt và hàm số đạt cực tiểu tại <span class="math-i">x</span> = ' + k + '.'
+              : 'c) Phương trình <span class="math-i">f\'</span>(<span class="math-i">x</span>) = 0 có hai nghiệm phân biệt và hàm số đạt cực đại tại <span class="math-i">x</span> = ' + k + '.',
+            ans: cTrue,
+            sol: (cTrue ? 'Đúng' : 'Sai') + '. Giải <span class="math-i">f\'</span>(<span class="math-i">x</span>) = 3(<span class="math-i">x</span><sup>2</sup> − ' + (k * k) + ') = 0 ⇔ <span class="math-i">x</span> = ±' + k + '. Hàm số đạt cực đại tại <span class="math-i">x</span> = −' + k + ' và đạt cực tiểu tại <span class="math-i">x</span> = ' + k + '.'
+          },
+          {
+            text: dTrue
+              ? 'd) Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn [0; ' + endX + '] bằng ' + fmtNum(maxOnSeg + minOnSeg) + '.'
+              : 'd) Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn [0; ' + endX + '] bằng ' + fmtNum(maxOnSeg + minOnSeg + 4) + '.',
+            ans: dTrue,
+            sol: (dTrue ? 'Đúng' : 'Sai') + '. Trên [0; ' + endX + '], <span class="math-i">f\'</span>(<span class="math-i">x</span>) = 0 ⇔ <span class="math-i">x</span> = ' + k + '. Tính <span class="math-i">f</span>(0) = ' + fmtNum(d) + ', <span class="math-i">f</span>(' + k + ') = ' + fmtNum(minOnSeg) + ', <span class="math-i">f</span>(' + endX + ') = ' + fmtNum(maxOnSeg) + '. Vậy max + min = ' + fmtNum(maxOnSeg + minOnSeg) + '.'
+          }
+        ]
+      };
+    },
+
+    // Câu 2: Đọc đồ thị hàm phân thức bậc 2/1 (a: Nhận biết TCĐ -> b: Thông hiểu TCX -> c: Vận dụng đơn điệu -> d: Vận dụng cao tìm tham số)
+    function() {
+      var variant = pick([0, 1]);
+      if (variant === 0) {
+        var fn = function(x) { return (x * x) / (x - 1); };
+        var svg = buildGraphSvg({
+          fn: fn, domainX: [-2.8, 4.5], domainY: [-3.2, 6.2],
+          asymptotes: [{ type: 'v', val: 1 }, { type: 'oblique', m: 1, b: 1 }],
+          discontinuities: [1],
+          points: [{ x: 2, y: 4, dashX: true, dashY: true }],
+          xTicks: [{ val: 1, label: '1', pos: 'bot' }, { val: 2, label: '2', pos: 'bot' }],
+          yTicks: [{ val: 1, label: '1', pos: 'left' }, { val: 4, label: '4', pos: 'left' }]
+        });
+        var dTrue = pick([true, false]);
+        return {
+          intro: 'Cho hàm số <span class="math-i">y</span> = <span class="frac"><span class="frac-num"><span class="math-i">ax</span><sup>2</sup> + <span class="math-i">bx</span> + <span class="math-i">c</span></span><span class="frac-den"><span class="math-i">x</span> − <span class="math-i">m</span></span></span> (<span class="math-i">a</span> ≠ 0) có đồ thị như hình vẽ bên dưới:',
+          mediaHtml: svg,
+          items: [
+            {
+              text: 'a) Đồ thị hàm số có đường tiệm cận đứng là <span class="math-i">x</span> = 1.',
+              ans: true,
+              sol: 'Đúng. Đường thẳng đứng nét đứt đi qua (1; 0) là tiệm cận đứng <span class="math-i">x</span> = 1.'
+            },
+            {
+              text: 'b) Đồ thị hàm số có đường tiệm cận xiên là đường thẳng <span class="math-i">y</span> = <span class="math-i">x</span> + 1.',
+              ans: true,
+              sol: 'Đúng. Đường tiệm cận xiên nét đứt đi qua hai điểm (0; 1) và (−1; 0) nên có phương trình <span class="math-i">y</span> = <span class="math-i">x</span> + 1.'
+            },
+            {
+              text: 'c) Hàm số đã cho đồng biến trên khoảng (0; 2).',
+              ans: false,
+              sol: 'Sai. Hàm số không xác định tại <span class="math-i">x</span> = 1 và nghịch biến trên từng khoảng (0; 1), (1; 2).'
+            },
+            {
+              text: dTrue
+                ? 'd) Giá trị của biểu thức <span class="math-i">T</span> = <span class="math-i">a</span> + <span class="math-i">b</span> + <span class="math-i">c</span> + <span class="math-i">m</span> bằng 2.'
+                : 'd) Giá trị của biểu thức <span class="math-i">T</span> = <span class="math-i">a</span> + <span class="math-i">b</span> + <span class="math-i">c</span> + <span class="math-i">m</span> bằng 4.',
+              ans: dTrue,
+              sol: (dTrue ? 'Đúng' : 'Sai') + '. Từ TCĐ <span class="math-i">x</span> = 1 ⇒ <span class="math-i">m</span> = 1; từ TCX <span class="math-i">y</span> = <span class="math-i">x</span> + 1 và điểm đi qua <span class="math-i">O</span>(0; 0) ta tìm được <span class="math-i">y</span> = <span class="frac"><span class="frac-num"><span class="math-i">x</span><sup>2</sup></span><span class="frac-den"><span class="math-i">x</span> − 1</span></span> ⇒ <span class="math-i">a</span> = 1, <span class="math-i">b</span> = 0, <span class="math-i">c</span> = 0, <span class="math-i">m</span> = 1 ⇒ <span class="math-i">T</span> = 2.'
+            }
+          ]
+        };
+      } else {
+        var fn = function(x) { return (x * x - 3 * x + 3) / (x - 1); };
+        var svg = buildGraphSvg({
+          fn: fn, domainX: [-2.4, 4.5], domainY: [-4.5, 3.8],
+          asymptotes: [{ type: 'v', val: 1 }, { type: 'oblique', m: 1, b: -2 }],
+          discontinuities: [1],
+          points: [{ x: 2, y: 1, dashX: true, dashY: true }],
+          xTicks: [{ val: 1, label: '1', pos: 'top' }, { val: 2, label: '2', pos: 'bot' }],
+          yTicks: [{ val: -2, label: '−2', pos: 'left' }, { val: -3, label: '−3', pos: 'left' }, { val: 1, label: '1', pos: 'left' }]
+        });
+        var dTrue = pick([true, false]);
+        return {
+          intro: 'Cho hàm số <span class="math-i">y</span> = <span class="frac"><span class="frac-num"><span class="math-i">ax</span><sup>2</sup> + <span class="math-i">bx</span> + <span class="math-i">c</span></span><span class="frac-den"><span class="math-i">x</span> − <span class="math-i">m</span></span></span> (<span class="math-i">a</span> ≠ 0) có đồ thị như hình vẽ bên dưới:',
+          mediaHtml: svg,
+          items: [
+            {
+              text: 'a) Đồ thị hàm số có đường tiệm cận đứng là <span class="math-i">x</span> = 1.',
+              ans: true,
+              sol: 'Đúng. Đường thẳng đứng nét đứt đi qua (1; 0) là tiệm cận đứng <span class="math-i">x</span> = 1.'
+            },
+            {
+              text: 'b) Đồ thị hàm số có đường tiệm cận xiên là đường thẳng <span class="math-i">y</span> = <span class="math-i">x</span> − 2.',
+              ans: true,
+              sol: 'Đúng. Đường tiệm cận xiên nét đứt đi qua (0; −2) và (2; 0) nên có phương trình <span class="math-i">y</span> = <span class="math-i">x</span> − 2.'
+            },
+            {
+              text: 'c) Hàm số đạt cực tiểu tại điểm <span class="math-i">x</span> = 1.',
+              ans: false,
+              sol: 'Sai. Hàm số không xác định tại <span class="math-i">x</span> = 1 và đạt cực tiểu tại <span class="math-i">x</span> = 2 (<span class="math-i">y</span><sub>CT</sub> = 1).'
+            },
+            {
+              text: dTrue
+                ? 'd) Giá trị của biểu thức <span class="math-i">T</span> = <span class="math-i">a</span> + <span class="math-i">b</span> + <span class="math-i">c</span> + <span class="math-i">m</span> bằng 2.'
+                : 'd) Giá trị của biểu thức <span class="math-i">T</span> = <span class="math-i">a</span> + <span class="math-i">b</span> + <span class="math-i">c</span> + <span class="math-i">m</span> bằng −1.',
+              ans: dTrue,
+              sol: (dTrue ? 'Đúng' : 'Sai') + '. Từ TCĐ <span class="math-i">x</span> = 1 ⇒ <span class="math-i">m</span> = 1; từ TCX <span class="math-i">y</span> = <span class="math-i">x</span> − 2 và điểm đi qua (0; −3) ta được <span class="math-i">y</span> = <span class="frac"><span class="frac-num"><span class="math-i">x</span><sup>2</sup> − 3<span class="math-i">x</span> + 3</span><span class="frac-den"><span class="math-i">x</span> − 1</span></span> ⇒ <span class="math-i">a</span> = 1, <span class="math-i">b</span> = −3, <span class="math-i">c</span> = 3, <span class="math-i">m</span> = 1 ⇒ <span class="math-i">T</span> = 2.'
+            }
+          ]
+        };
+      }
+    },
+
+    // Câu 3: Tọa độ hình hộp chữ nhật Oxyz (a: Nhận biết tọa độ đỉnh -> b: Thông hiểu độ dài -> c: Vận dụng tích vô hướng -> d: Vận dụng cao cos góc)
+    function() {
+      var cfg = pick([
+        { a: 2, b: 4, c: 4, diagStr: '6', cosNum: 7, cosDen: 9 },
+        { a: 1, b: 2, c: 2, diagStr: '3', cosNum: 7, cosDen: 9 }
+      ]);
+      var a = cfg.a, b = cfg.b, c = cfg.c, diagStr = cfg.diagStr, cosNum = cfg.cosNum, cosDen = cfg.cosDen;
+      var svg = buildBoxOxyzSvg({ a: a, b: b, c: c });
+      var dotObAc = -a * a + b * b + c * c;
+      var dTrue = pick([true, false]);
+
+      return {
+        intro: 'Cho hình hộp chữ nhật <span class="math-i">OABC.O\'A\'B\'C\'</span> có <span class="math-i">OA</span> = ' + a + ', <span class="math-i">OC</span> = ' + b + ', <span class="math-i">OO\'</span> = ' + c + '. Chọn hệ trục tọa độ <span class="math-i">Oxyz</span> như hình vẽ:',
+        mediaHtml: svg,
+        items: [
+          {
+            text: 'a) Tọa độ đỉnh <span class="math-i">B</span> là (' + a + '; ' + b + '; 0).',
+            ans: true,
+            sol: 'Đúng. Đỉnh <span class="math-i">B</span> thuộc mặt phẳng (<span class="math-i">Oxy</span>), có hình chiếu lên <span class="math-i">Ox</span> là <span class="math-i">A</span>(' + a + '; 0; 0) và lên <span class="math-i">Oy</span> là <span class="math-i">C</span>(0; ' + b + '; 0) nên <span class="math-i">B</span>(' + a + '; ' + b + '; 0).'
+          },
+          {
+            text: 'b) Độ dài đường chéo <span class="math-i">OB\'</span> bằng ' + diagStr + '.',
+            ans: true,
+            sol: 'Đúng. Ta có <span class="math-i">B\'</span>(' + a + '; ' + b + '; ' + c + ') ⇒ <span class="math-i">OB\'</span> = √(' + a + '<sup>2</sup> + ' + b + '<sup>2</sup> + ' + c + '<sup>2</sup>) = ' + diagStr + '.'
+          },
+          {
+            text: 'c) Tích vô hướng <span class="math-vec">OA\'</span>.<span class="math-vec">OC\'</span> bằng ' + (a * b) + '.',
+            ans: false,
+            sol: 'Sai. Ta có <span class="math-vec">OA\'</span> = (' + a + '; 0; ' + c + ') và <span class="math-vec">OC\'</span> = (0; ' + b + '; ' + c + ') nên <span class="math-vec">OA\'</span>.<span class="math-vec">OC\'</span> = ' + (c * c) + ' ≠ ' + (a * b) + '.'
+          },
+          {
+            text: dTrue
+              ? 'd) Côsin góc giữa hai vectơ <span class="math-vec">OB\'</span> và <span class="math-vec">AC\'</span> bằng <span class="frac"><span class="frac-num">' + cosNum + '</span><span class="frac-den">' + cosDen + '</span></span>.'
+              : 'd) Côsin góc giữa hai vectơ <span class="math-vec">OB\'</span> và <span class="math-vec">AC\'</span> bằng <span class="frac"><span class="frac-num">' + (cosNum - 2) + '</span><span class="frac-den">' + cosDen + '</span></span>.',
+            ans: dTrue,
+            sol: (dTrue ? 'Đúng' : 'Sai') + '. Ta có <span class="math-vec">OB\'</span> = (' + a + '; ' + b + '; ' + c + ') và <span class="math-vec">AC\'</span> = (−' + a + '; ' + b + '; ' + c + '), độ dài đều bằng ' + diagStr + '. Tích vô hướng bằng ' + dotObAc + ' ⇒ cos(<span class="math-vec">OB\'</span>, <span class="math-vec">AC\'</span>) = <span class="frac"><span class="frac-num">' + cosNum + '</span><span class="frac-den">' + cosDen + '</span></span>.'
+          }
+        ]
+      };
+    },
+
+    // Câu 4: Thống kê mẫu ghép nhóm (a: Nhận biết cỡ mẫu -> b: Thông hiểu giá trị đại diện -> c: Vận dụng tứ phân vị -> d: Vận dụng cao giá trị ngoại lệ)
+    function() {
+      var tbl = '<table class="stat-table math-font">' +
+        '<tr><th>Thời gian (phút)</th><td>[10; 20)</td><td>[20; 30)</td><td>[30; 40)</td><td>[40; 50)</td><td>[50; 60)</td></tr>' +
+        '<tr><th>Số khách hàng</th><td>2</td><td>6</td><td>7</td><td>4</td><td>1</td></tr>' +
+      '</table>';
+      var dTrue = pick([true, false]);
+      return {
+        intro: 'Thống kê thời gian chờ (tính theo phút) của các khách hàng tại một phòng giao dịch được cho bởi bảng ghép nhóm sau:',
+        mediaHtml: tbl,
+        items: [
+          {
+            text: 'a) Cỡ mẫu của mẫu số liệu trên là <span class="math-i">n</span> = 20 và khoảng biến thiên là <span class="math-i">R</span> = 50.',
+            ans: true,
+            sol: 'Đúng. Cỡ mẫu <span class="math-i">n</span> = 2 + 6 + 7 + 4 + 1 = 20; khoảng biến thiên <span class="math-i">R</span> = 60 − 10 = 50.'
+          },
+          {
+            text: 'b) Giá trị đại diện của nhóm [30; 40) là 35.',
+            ans: true,
+            sol: 'Đúng. Giá trị đại diện của nhóm [30; 40) là <span class="frac"><span class="frac-num">30 + 40</span><span class="frac-den">2</span></span> = 35.'
+          },
+          {
+            text: 'c) Tứ phân vị thứ nhất của mẫu số liệu ghép nhóm trên là <span class="math-i">Q</span><sub>1</sub> = 24.',
+            ans: false,
+            sol: 'Sai. Ta có <span class="math-i">Q</span><sub>1</sub> = 20 + <span class="frac"><span class="frac-num">5 − 2</span><span class="frac-den">6</span></span>.10 = 25.'
+          },
+          {
+            text: dTrue
+              ? 'd) Nếu có một khách hàng phải chờ 65 phút thì giá trị này là giá trị ngoại lệ của mẫu số liệu.'
+              : 'd) Nếu có một khách hàng phải chờ 60 phút thì giá trị này là giá trị ngoại lệ của mẫu số liệu.',
+            ans: dTrue,
+            sol: (dTrue ? 'Đúng' : 'Sai') + '. Ta có <span class="math-i">Q</span><sub>3</sub> = 30 + <span class="frac"><span class="frac-num">15 − 8</span><span class="frac-den">7</span></span>.10 = 40 ⇒ Δ<sub><span class="math-i">Q</span></sub> = 40 − 25 = 15. Ngưỡng trên ngoại lệ là <span class="math-i">Q</span><sub>3</sub> + 1,5.Δ<sub><span class="math-i">Q</span></sub> = 62,5. Do đó ' + (dTrue ? '65 > 62,5 nên 65 là giá trị ngoại lệ' : '60 < 62,5 nên 60 không phải là giá trị ngoại lệ') + '.'
+          }
+        ]
+      };
+    }
+  ];
+}
+
+// ==================== BỘ SINH TRẢ LỜI NGẮN ====================
+function generateShortAnswerCorePool() {
+  return [
+    // 1. GTLN - GTNN có tham số m
+    function() {
+      var target = randInt(5, 12);
+      var askMin = pick([true, false]);
+      var ans = askMin ? target + 4 : target;
+      return {
+        q: 'Tìm giá trị của tham số <span class="math-i">m</span> để ' + (askMin ? 'giá trị nhỏ nhất' : 'giá trị lớn nhất') + ' của hàm số <span class="math-i">y</span> = <span class="math-i">x</span><sup>3</sup> − 3<span class="math-i">x</span><sup>2</sup> + <span class="math-i">m</span> trên đoạn [0; 3] bằng ' + target + '.',
+        ans: ans,
+        sol: 'Ta có <span class="math-i">y\'</span> = 3<span class="math-i">x</span><sup>2</sup> − 6<span class="math-i">x</span> = 0 ⇔ <span class="math-i">x</span> = 0 hoặc <span class="math-i">x</span> = 2. Tính <span class="math-i">y</span>(0) = <span class="math-i">m</span>, <span class="math-i">y</span>(2) = <span class="math-i">m</span> − 4, <span class="math-i">y</span>(3) = <span class="math-i">m</span>. Suy ra max = <span class="math-i">m</span> và min = <span class="math-i">m</span> − 4. Giải phương trình cho giá trị ' + target + ' ta được <span class="math-i">m</span> = ' + ans + '.'
+      };
+    },
+
+    // 2. Bài toán số lượng vi khuẩn N(t)
+    function() {
+      var n0 = pick([1000, 1200, 1500, 2000]);
+      var maxN = n0 + 50;
+      var askMaxVal = pick([true, false]);
+      return {
+        q: 'Số lượng vi khuẩn trong một quần thể sau <span class="math-i">t</span> giờ kể từ lúc bắt đầu nuôi cấy được mô hình hóa bởi công thức <span class="math-i">N</span>(<span class="math-i">t</span>) = ' + n0 + ' + <span class="frac"><span class="frac-num">1000<span class="math-i">t</span></span><span class="frac-den">100 + <span class="math-i">t</span><sup>2</sup></span></span> (<span class="math-i">t</span> ≥ 0). ' + (askMaxVal ? 'Số lượng vi khuẩn lớn nhất đạt được là bao nhiêu?' : 'Sau bao nhiêu giờ thì số lượng vi khuẩn đạt cực đại?'),
+        ans: askMaxVal ? maxN : 10,
+        sol: 'Đạo hàm <span class="math-i">N\'</span>(<span class="math-i">t</span>) = <span class="frac"><span class="frac-num">1000(100 − <span class="math-i">t</span><sup>2</sup>)</span><span class="frac-den">(100 + <span class="math-i">t</span><sup>2</sup>)<sup>2</sup></span></span> = 0 ⇔ <span class="math-i">t</span> = 10 (do <span class="math-i">t</span> ≥ 0). Lập BBT trên [0; +∞), <span class="math-i">N</span>(<span class="math-i">t</span>) đạt cực đại tại <span class="math-i">t</span> = 10 với giá trị <span class="math-i">N</span>(10) = ' + n0 + ' + 50 = ' + maxN + '.'
+      };
+    },
+
+    // 3. Tam giác vuông trong Oxyz
+    function() {
+      var k = pick([2, 3, 4]);
+      var mAns = randInt(2, 6);
+      return {
+        q: 'Trong không gian <span class="math-i">Oxyz</span>, cho tam giác <span class="math-i">ABC</span> có <span class="math-i">A</span>(1; 0; 2), <span class="math-i">B</span>(2; ' + k + '; 3) và <span class="math-i">C</span>(<span class="math-i">m</span> − ' + (mAns - 1) + '; 1; 2 − ' + k + '). Tìm <span class="math-i">m</span> để tam giác <span class="math-i">ABC</span> vuông tại <span class="math-i">A</span>.',
+        ans: mAns,
+        sol: 'Ta có <span class="math-vec">AB</span> = (1; ' + k + '; 1) và <span class="math-vec">AC</span> = (<span class="math-i">m</span> − ' + mAns + '; 1; −' + k + '). Tam giác <span class="math-i">ABC</span> vuông tại <span class="math-i">A</span> ⇔ <span class="math-vec">AB</span>.<span class="math-vec">AC</span> = 0 ⇔ 1.(<span class="math-i">m</span> − ' + mAns + ') + ' + k + '.1 + 1.(−' + k + ') = 0 ⇔ <span class="math-i">m</span> = ' + mAns + '.'
+      };
+    },
+
+    // 4. Khoảng tứ phân vị ΔQ của mẫu số liệu ghép nhóm
+    function() {
+      var mul = pick([1, 2]);
+      var step = 5 * mul;
+      var start = 10 * mul;
+      var tbl = '<table class="stat-table math-font">' +
+        '<tr><th>Nhóm</th><td>[' + start + '; ' + (start + step) + ')</td><td>[' + (start + step) + '; ' + (start + 2 * step) + ')</td><td>[' + (start + 2 * step) + '; ' + (start + 3 * step) + ')</td><td>[' + (start + 3 * step) + '; ' + (start + 4 * step) + ')</td><td>[' + (start + 4 * step) + '; ' + (start + 5 * step) + ')</td></tr>' +
+        '<tr><th>Tần số</th><td>4</td><td>12</td><td>14</td><td>6</td><td>4</td></tr>' +
+      '</table>';
+      var ans = 7.5 * mul;
+      return {
+        q: 'Tính khoảng tứ phân vị Δ<sub><span class="math-i">Q</span></sub> của mẫu số liệu ghép nhóm được cho trong bảng sau:' + tbl,
+        ans: ans,
+        sol: 'Cỡ mẫu <span class="math-i">n</span> = 40. Ta có <span class="math-i">Q</span><sub>1</sub> = ' + (start + step) + ' + <span class="frac"><span class="frac-num">10 − 4</span><span class="frac-den">12</span></span>.' + step + ' = ' + fmtNum(17.5 * mul) + ' và <span class="math-i">Q</span><sub>3</sub> = ' + (start + 2 * step) + ' + <span class="frac"><span class="frac-num">30 − 16</span><span class="frac-den">14</span></span>.' + step + ' = ' + fmtNum(25 * mul) + '. Vậy Δ<sub><span class="math-i">Q</span></sub> = ' + fmtNum(ans) + '.'
+      };
+    },
+
+    // 5. [CÂU KHÓ ĐIỂM 10 - SỐ 1] Bài toán chim bói cá lao xuống nước (Oxyz)
+    function() {
+      var k = pick([1, 2]);
+      var z0 = 6 * k, z1 = 2 * k;
+      var bx = 8 * k, by = 12 * k;
+      var ix = 6 * k, iy = 9 * k;
+      return {
+        q: 'Trong hệ trục tọa độ <span class="math-i">Oxyz</span> với mặt phẳng (<span class="math-i">Oxy</span>) trùng với mặt hồ nước yên lặng (đơn vị trên mỗi trục là mét), một con chim bói cá đang đậu trên cành cây ở vị trí <span class="math-i">A</span>(0; 0; ' + z0 + ') phát hiện một con cá đang bơi ở vị trí <span class="math-i">B</span>(' + bx + '; ' + by + '; −' + z1 + '). Chim lao theo một đường thẳng từ <span class="math-i">A</span> tới <span class="math-i">B</span> để bắt cá. Gọi <span class="math-i">I</span>(<span class="math-i">a</span>; <span class="math-i">b</span>; 0) là vị trí chim chạm mặt nước. Tính tổng <span class="math-i">a</span> + <span class="math-i">b</span>.',
+        ans: ix + iy,
+        sol: 'Ta có <span class="math-vec">AB</span> = (' + bx + '; ' + by + '; −' + (z0 + z1) + '). Vì <span class="math-i">A</span>, <span class="math-i">I</span>, <span class="math-i">B</span> thẳng hàng nên <span class="math-vec">AI</span> = <span class="math-i">t</span><span class="math-vec">AB</span>. Xét cao độ: 0 − ' + z0 + ' = <span class="math-i">t</span>.(−' + (z0 + z1) + ') ⇒ <span class="math-i">t</span> = <span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span>. Suy ra <span class="math-i">a</span> = <span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span>.' + bx + ' = ' + ix + ', <span class="math-i">b</span> = <span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span>.' + by + ' = ' + iy + '. Vậy <span class="math-i">a</span> + <span class="math-i">b</span> = ' + (ix + iy) + '.'
+      };
+    },
+
+    // 6. [CÂU KHÓ ĐIỂM 10 - SỐ 2] Máy bay trên màn hình ra-đa Oxyz
+    function() {
+      return {
+        q: 'Trong không gian <span class="math-i">Oxyz</span> (đơn vị trên mỗi trục là kilômét), một trạm kiểm soát không lưu đặt tại gốc tọa độ <span class="math-i">O</span>(0; 0; 0). Lúc 8 giờ 00 phút, một máy bay dân dụng ở vị trí <span class="math-i">A</span>(300; −400; 10) và bay thẳng đều với vectơ vận tốc <span class="math-vec">v</span> = (60; 80; 0) (km/h). Hỏi sau bao nhiêu giờ kể từ lúc 8 giờ 00 phút thì máy bay ở gần trạm kiểm soát <span class="math-i">O</span> nhất? (Làm tròn kết quả đến hàng phần mười).',
+        ans: 1.4,
+        sol: 'Sau <span class="math-i">t</span> giờ (<span class="math-i">t</span> ≥ 0), vị trí máy bay là <span class="math-i">M</span>(300 + 60<span class="math-i">t</span>; −400 + 80<span class="math-i">t</span>; 10). Ta có <span class="math-i">OM</span><sup>2</sup> = (300 + 60<span class="math-i">t</span>)<sup>2</sup> + (−400 + 80<span class="math-i">t</span>)<sup>2</sup> + 10<sup>2</sup> = 10000<span class="math-i">t</span><sup>2</sup> − 28000<span class="math-i">t</span> + 250100. Tam thức bậc hai đạt GTNN tại <span class="math-i">t</span> = <span class="frac"><span class="frac-num">28000</span><span class="frac-den">2.10000</span></span> = 1,4 (giờ).'
+      };
+    }
+  ];
+}
+
+// 3 CÂU VẬN DỤNG THỰC TẾ MỞ RỘNG (Dành cho Đề kiểm tra 90 phút)
+function generateOutsideRealWorldSaPool() {
+  return [
+    function() {
+      var costPerSqm = pick([1, 2, 3]);
+      return {
+        q: 'Một hộ gia đình cần xây một bể chứa nước dạng hình hộp chữ nhật không nắp có đáy là hình vuông và thể tích bằng 32 m<sup>3</sup>. Biết chi phí thuê nhân công và vật liệu xây dựng mỗi mét vuông đáy và thành bể là như nhau và bằng ' + costPerSqm + ' triệu đồng. Hỏi chi phí thấp nhất để xây dựng bể nước đó là bao nhiêu triệu đồng?',
+        ans: 48 * costPerSqm,
+        sol: 'Gọi cạnh đáy hình vuông là <span class="math-i">x</span> (<span class="math-i">x</span> > 0, m), chiều cao là <span class="math-i">h</span> = <span class="frac"><span class="frac-num">32</span><span class="frac-den"><span class="math-i">x</span><sup>2</sup></span></span>. Tổng diện tích cần xây là <span class="math-i">S</span>(<span class="math-i">x</span>) = <span class="math-i">x</span><sup>2</sup> + 4<span class="math-i">xh</span> = <span class="math-i">x</span><sup>2</sup> + <span class="frac"><span class="frac-num">128</span><span class="frac-den"><span class="math-i">x</span></span></span>. Đạo hàm <span class="math-i">S\'</span>(<span class="math-i">x</span>) = 2<span class="math-i">x</span> − <span class="frac"><span class="frac-num">128</span><span class="frac-den"><span class="math-i">x</span><sup>2</sup></span></span> = 0 ⇔ <span class="math-i">x</span> = 4. Khi đó <span class="math-i">S</span><sub>min</sub> = 4<sup>2</sup> + 128/4 = 48 (m<sup>2</sup>) ⇒ chi phí thấp nhất là 48 × ' + costPerSqm + ' = ' + (48 * costPerSqm) + ' triệu đồng.'
+      };
+    },
+    function() {
+      var T = pick([100, 200, 300]);
+      var ans = Number((T * Math.sqrt(3)).toFixed(1));
+      return {
+        q: 'Một đèn trang trí nặng được treo cố định bởi ba sợi dây cáp không dãn <span class="math-i">SA</span>, <span class="math-i">SB</span>, <span class="math-i">SC</span> đôi một vuông góc với nhau tại điểm treo <span class="math-i">S</span>. Khi hệ ở trạng thái cân bằng, độ lớn lực căng trên mỗi sợi dây đều bằng ' + T + ' N. Tính trọng lượng của chiếc đèn trang trí đó (đơn vị: N, làm tròn kết quả đến hàng phần mười).',
+        ans: ans,
+        sol: 'Chọn hệ trục <span class="math-i">Sxyz</span> có ba trục trùng với ba dây cáp. Ba vectơ lực căng là <span class="math-vec">F</span><sub>1</sub> = (' + T + '; 0; 0), <span class="math-vec">F</span><sub>2</sub> = (0; ' + T + '; 0), <span class="math-vec">F</span><sub>3</sub> = (0; 0; ' + T + '). Hợp lực hướng lên có độ lớn <span class="math-i">P</span> = √(' + T + '<sup>2</sup> + ' + T + '<sup>2</sup> + ' + T + '<sup>2</sup>) = ' + T + '√3 ≈ ' + fmtNum(ans) + ' N.'
+      };
+    },
+    function() {
+      var basePrice = pick([60, 70]);
+      var cost = 30;
+      var D = basePrice - cost;
+      var optX = (D - 20) / 2;
+      var bestPrice = basePrice - optX;
+      return {
+        q: 'Một cửa hàng nhập một loại sản phẩm với giá ' + cost + ' nghìn đồng/sản phẩm. Nếu bán với giá ' + basePrice + ' nghìn đồng/sản phẩm thì mỗi tháng bán được 200 sản phẩm. Theo khảo sát thị trường, cứ giảm giá bán 1 nghìn đồng/sản phẩm thì số lượng sản phẩm bán ra mỗi tháng tăng thêm 10 sản phẩm. Hỏi cửa hàng nên bán sản phẩm với giá bao nhiêu nghìn đồng để lợi nhuận thu được mỗi tháng là lớn nhất?',
+        ans: bestPrice,
+        sol: 'Gọi <span class="math-i">x</span> (nghìn đồng) là mức giảm giá. Lợi nhuận <span class="math-i">L</span>(<span class="math-i">x</span>) = (' + D + ' − <span class="math-i">x</span>)(200 + 10<span class="math-i">x</span>) = −10<span class="math-i">x</span><sup>2</sup> + ' + (10 * (D - 20)) + '<span class="math-i">x</span> + ' + (200 * D) + '. Đạo hàm <span class="math-i">L\'</span>(<span class="math-i">x</span>) = −20<span class="math-i">x</span> + ' + (10 * (D - 20)) + ' = 0 ⇔ <span class="math-i">x</span> = ' + optX + '. Vậy giá bán tối ưu là ' + basePrice + ' − ' + optX + ' = ' + bestPrice + ' nghìn đồng.'
+      };
+    }
+  ];
+}
+
+// ==================== QUẢN LÝ TRẠNG THÁI & LUỒNG LÀM BÀI ====================
+var state = {
+  screen: 'home',
+  mode: 'mcq',
+  questions: [],
+  answers: {},
+  locked: {},
+  examSubmitted: false,
+  timer: null,
+  timeLeft: 90 * 60
+};
+
+function setScreen(name) {
+  state.screen = name;
+  document.getElementById('view-home').classList.toggle('hidden', name !== 'home');
+  document.getElementById('view-quiz').classList.toggle('hidden', name !== 'quiz');
+  document.getElementById('btn-back').classList.toggle('hidden', name === 'home');
+  document.getElementById('bottom-bar').classList.toggle('hidden', name !== 'quiz');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  stopTimer();
+  setScreen('home');
+}
+
+function startMode(mode) {
+  try {
+    stopTimer();
+    state.mode = mode;
+    state.answers = {};
+    state.locked = {};
+    state.examSubmitted = false;
+
+    var timerBox = document.getElementById('timer-box');
+    var submitBtn = document.getElementById('btn-submit');
+    submitBtn.disabled = false;
+    submitBtn.style.opacity = '1';
+
+    if (mode === 'mcq') {
+      document.getElementById('quiz-head').textContent = 'Trắc nghiệm nhiều phương án (30 câu)';
+      timerBox.classList.add('hidden');
+      submitBtn.classList.remove('hidden');
+
+      var allGenerators = generateAllMcqPool();
+      var lv1 = shuffle(allGenerators.slice(0, 15)).map(function(fn) { return { type: 'mcq', data: fn() }; });
+      var lv2 = shuffle(allGenerators.slice(15, 24)).map(function(fn) { return { type: 'mcq', data: fn() }; });
+      var lv3 = shuffle(allGenerators.slice(24, 30)).map(function(fn) { return { type: 'mcq', data: fn() }; });
+      state.questions = lv1.concat(lv2, lv3);
+    } else if (mode === 'tf') {
+      document.getElementById('quiz-head').textContent = 'Trắc nghiệm Đúng / Sai (4 câu)';
+      timerBox.classList.add('hidden');
+      submitBtn.classList.remove('hidden');
+
+      var tfGens = generateAllTfPool();
+      state.questions = tfGens.map(function(fn) { return { type: 'tf', data: fn() }; });
+    } else if (mode === 'sa') {
+      document.getElementById('quiz-head').textContent = 'Trắc nghiệm Trả lời ngắn (6 câu)';
+      timerBox.classList.add('hidden');
+      submitBtn.classList.remove('hidden');
+
+      var saGens = generateShortAnswerCorePool();
+      var regular = shuffle(saGens.slice(0, 4)).map(function(fn) { return { type: 'sa', data: fn() }; });
+      var hard = saGens.slice(4).map(function(fn) { return { type: 'sa', data: fn() }; });
+      state.questions = regular.concat(hard);
+    } else if (mode === 'exam') {
+      document.getElementById('quiz-head').textContent = 'Kiểm tra tổng hợp 90 phút';
+      timerBox.classList.remove('hidden');
+      submitBtn.classList.remove('hidden');
+
+      var mcqGens = generateAllMcqPool();
+      var mcqLv1 = shuffle(mcqGens.slice(0, 15)).slice(0, 10).map(function(fn) { return { type: 'mcq', data: fn() }; });
+      var mcqLv2 = shuffle(mcqGens.slice(15, 24)).slice(0, 6).map(function(fn) { return { type: 'mcq', data: fn() }; });
+      var mcqLv3 = shuffle(mcqGens.slice(24, 30)).slice(0, 4).map(function(fn) { return { type: 'mcq', data: fn() }; });
+
+      var tf4 = generateAllTfPool().map(function(fn) { return { type: 'tf', data: fn() }; });
+
+      var saCoreGens = generateShortAnswerCorePool();
+      var saCore2 = shuffle(saCoreGens.slice(0, 4)).slice(0, 2).map(function(fn) { return { type: 'sa', data: fn() }; });
+      var saHard1 = [{ type: 'sa', data: pick(saCoreGens.slice(4))() }];
+      var saOutside3 = generateOutsideRealWorldSaPool().map(function(fn) { return { type: 'sa', data: fn() }; });
+
+      state.questions = mcqLv1.concat(mcqLv2, mcqLv3, tf4, saCore2, saOutside3, saHard1);
+      startTimer();
+    }
+
+    renderQuiz();
+    setScreen('quiz');
+  } catch (err) {
+    console.error('Lỗi khởi tạo đề:', err);
+  }
+}
+
+function resetCurrent() {
+  startMode(state.mode);
+}
+
+function startTimer() {
+  state.timeLeft = 90 * 60;
+  updateTimer();
+  state.timer = setInterval(function() {
+    state.timeLeft--;
+    updateTimer();
+    if (state.timeLeft <= 0) {
+      stopTimer();
+      submitExam();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (state.timer) {
+    clearInterval(state.timer);
+    state.timer = null;
+  }
+}
+
+function updateTimer() {
+  var m = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
+  var s = String(state.timeLeft % 60).padStart(2, '0');
+  document.getElementById('timer-box').textContent = m + ':' + s;
+}
+
+// ==================== HIỂN THỊ GIAO DIỆN ĐỀ TOÁN ====================
+function renderQuiz() {
+  var scoreArea = document.getElementById('score-area');
+  scoreArea.classList.add('hidden');
+  scoreArea.innerHTML = '';
+
+  var container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  var mcqNum = 0, tfNum = 0, saNum = 0;
+
+  for (var idx = 0; idx < state.questions.length; idx++) {
+    var item = state.questions[idx];
+
+    if (state.mode === 'exam') {
+      if (idx === 0) {
+        var d1 = document.createElement('div');
+        d1.className = 'part-divider';
+        d1.textContent = 'Phần I • Trắc nghiệm nhiều phương án (20 câu)';
+        container.appendChild(d1);
+      } else if (idx === 20) {
+        var d2 = document.createElement('div');
+        d2.className = 'part-divider';
+        d2.textContent = 'Phần II • Trắc nghiệm Đúng / Sai (4 câu)';
+        container.appendChild(d2);
+      } else if (idx === 24) {
+        var d3 = document.createElement('div');
+        d3.className = 'part-divider';
+        d3.textContent = 'Phần III • Trắc nghiệm Trả lời ngắn (6 câu)';
+        container.appendChild(d3);
+      }
+    }
+
+    var card = document.createElement('div');
+    card.className = 'q-card';
+    var q = item.data;
+
+    if (item.type === 'mcq') {
+      mcqNum++;
+      var letters = ['A', 'B', 'C', 'D'];
+      var diffCls = 'diff-' + (q.diff || 1);
+      var optsHtml = '';
+      for (var i = 0; i < q.opts.length; i++) {
+        optsHtml += '<div class="opt-item math-font" id="opt_' + idx + '_' + i + '" data-qidx="' + idx + '" data-oidx="' + i + '">' +
+          '<div class="opt-key">' + letters[i] + '</div>' +
+          '<div>' + q.opts[i] + '</div>' +
+        '</div>';
+      }
+
+      card.innerHTML = '<div class="q-title math-font"><span class="q-status" id="qstat_' + idx + '"></span><span class="q-num"><span class="diff-dot ' + diffCls + '"></span>Câu ' + mcqNum + '.</span>' + q.q + '</div>' +
+        '<div class="opts ' + (q.grid2 ? 'grid-2' : '') + '">' + optsHtml + '</div>' +
+        '<div class="sol-box math-font hidden" id="sol_' + idx + '">' +
+          '<div class="sol-label">Lời giải chi tiết</div>' +
+          '<div>' + q.sol + '</div>' +
+        '</div>';
+    } else if (item.type === 'tf') {
+      tfNum++;
+      var itemsHtml = '';
+      for (var sIdx = 0; sIdx < q.items.length; sIdx++) {
+        var sub = q.items[sIdx];
+        itemsHtml += '<div class="tf-item">' +
+          '<div class="tf-text math-font">' + sub.text + '</div>' +
+          '<div class="tf-controls">' +
+            '<button type="button" class="tf-btn" id="tfbtn_' + idx + '_' + sIdx + '_1" data-qidx="' + idx + '" data-sidx="' + sIdx + '" data-val="true">Đúng</button>' +
+            '<button type="button" class="tf-btn" id="tfbtn_' + idx + '_' + sIdx + '_0" data-qidx="' + idx + '" data-sidx="' + sIdx + '" data-val="false">Sai</button>' +
+            '<span class="tf-msg hidden" id="tfmsg_' + idx + '_' + sIdx + '"></span>' +
+          '</div>' +
+          '<div class="sol-box math-font hidden" id="tfsol_' + idx + '_' + sIdx + '">' +
+            '<div class="sol-label">Lời giải chi tiết</div>' +
+            '<div>' + sub.sol + '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      card.innerHTML = '<div class="q-title math-font"><span class="q-num">Câu ' + tfNum + '.</span>' + q.intro + '</div>' +
+        (q.mediaHtml || '') +
+        '<div>' + itemsHtml + '</div>';
+    } else if (item.type === 'sa') {
+      saNum++;
+      var btnHtml = state.mode === 'sa'
+        ? '<button type="button" class="sa-check-btn" id="sabtn_' + idx + '" data-qidx="' + idx + '">Kiểm tra</button>'
+        : '';
+
+      card.innerHTML = '<div class="q-title math-font"><span class="q-status" id="qstat_' + idx + '"></span><span class="q-num">Câu ' + saNum + '.</span>' + q.q + '</div>' +
+        '<div class="sa-row">' +
+          '<input type="text" inputmode="decimal" class="sa-input" id="sainp_' + idx + '" data-qidx="' + idx + '" placeholder="Nhập đáp số...">' +
+          btnHtml +
+          '<span class="sa-ans-tag hidden" id="satag_' + idx + '"></span>' +
+        '</div>' +
+        '<div class="sol-box math-font hidden" id="sol_' + idx + '">' +
+          '<div class="sol-label">Lời giải chi tiết</div>' +
+          '<div>' + q.sol + '</div>' +
+        '</div>';
+    }
+
+    container.appendChild(card);
+  }
+
+  updateBottomBar();
+}
+
+// ==================== XỬ LÝ TƯƠNG TÁC ====================
+function onSelectMcq(idx, optIdx) {
+  if (state.mode === 'mcq') {
+    if (state.locked[idx]) return;
+    state.locked[idx] = true;
+    state.answers[idx] = optIdx;
+
+    var correctAns = state.questions[idx].data.ans;
+    var isRight = optIdx === correctAns;
+
+    for (var i = 0; i < 4; i++) {
+      var el = document.getElementById('opt_' + idx + '_' + i);
+      el.classList.add('locked');
+      if (i === correctAns) el.classList.add('is-correct');
+      else if (i === optIdx) el.classList.add('is-wrong');
+      else el.classList.add('dimmed');
+    }
+
+    var stat = document.getElementById('qstat_' + idx);
+    stat.className = 'q-status ' + (isRight ? 'ok' : 'err');
+    stat.textContent = isRight ? '✓ Chính xác' : '✗ Sai rồi';
+
+    document.getElementById('sol_' + idx).classList.remove('hidden');
+    updateBottomBar();
+  } else {
+    if (state.examSubmitted) return;
+    state.answers[idx] = optIdx;
+    for (var i = 0; i < 4; i++) {
+      document.getElementById('opt_' + idx + '_' + i).classList.toggle('exam-picked', i === optIdx);
+    }
+    updateBottomBar();
+  }
+}
+
+function onSelectTf(idx, sIdx, val) {
+  var lockKey = idx + '_' + sIdx;
+  if (state.mode === 'tf') {
+    if (state.locked[lockKey]) return;
+    state.locked[lockKey] = true;
+    if (!state.answers[idx]) state.answers[idx] = {};
+    state.answers[idx][sIdx] = val;
+
+    var correctVal = state.questions[idx].data.items[sIdx].ans;
+    var isRight = val === correctVal;
+
+    var bTrue = document.getElementById('tfbtn_' + idx + '_' + sIdx + '_1');
+    var bFalse = document.getElementById('tfbtn_' + idx + '_' + sIdx + '_0');
+    var msg = document.getElementById('tfmsg_' + idx + '_' + sIdx);
+
+    bTrue.classList.add('locked');
+    bFalse.classList.add('locked');
+
+    if (correctVal === true) bTrue.classList.add('res-ok');
+    else if (val === true) bTrue.classList.add('res-err');
+
+    if (correctVal === false) bFalse.classList.add('res-ok');
+    else if (val === false) bFalse.classList.add('res-err');
+
+    msg.classList.remove('hidden');
+    if (isRight) {
+      msg.className = 'tf-msg ok';
+      msg.textContent = '✓ Chính xác';
+    } else {
+      msg.className = 'tf-msg err';
+      msg.textContent = '✗ Đáp án: ' + (correctVal ? 'Đúng' : 'Sai');
+    }
+
+    document.getElementById('tfsol_' + idx + '_' + sIdx).classList.remove('hidden');
+    updateBottomBar();
+  } else {
+    if (state.examSubmitted) return;
+    if (!state.answers[idx]) state.answers[idx] = {};
+    state.answers[idx][sIdx] = val;
+
+    document.getElementById('tfbtn_' + idx + '_' + sIdx + '_1').className = 'tf-btn' + (val === true ? ' exam-sel-t' : '');
+    document.getElementById('tfbtn_' + idx + '_' + sIdx + '_0').className = 'tf-btn' + (val === false ? ' exam-sel-f' : '');
+    updateBottomBar();
+  }
+}
+
+function parseSaNumber(raw) {
+  if (!raw || !raw.trim()) return NaN;
+  var cleaned = raw.trim().replace(/\s+/g, '').replace(',', '.');
+  if (cleaned.indexOf('/') !== -1) {
+    var parts = cleaned.split('/');
+    if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1]) && Number(parts[1]) !== 0) {
+      return Number(parts[0]) / Number(parts[1]);
+    }
+  }
+  return Number(cleaned);
+}
+
+function isSaMatch(userRaw, expected) {
+  var num = parseSaNumber(userRaw);
+  if (isNaN(num)) return false;
+  return Math.abs(num - expected) <= 0.05;
+}
+
+function onInputSa(idx) {
+  if (state.examSubmitted || state.locked[idx]) return;
+  var val = document.getElementById('sainp_' + idx).value;
+  if (val.trim()) state.answers[idx] = val;
+  else delete state.answers[idx];
+  updateBottomBar();
+}
+
+function onCheckSa(idx) {
+  if (state.mode !== 'sa' || state.locked[idx]) return;
+  var inp = document.getElementById('sainp_' + idx);
+  var val = inp.value;
+  if (!val.trim()) {
+    inp.focus();
+    return;
+  }
+
+  state.locked[idx] = true;
+  state.answers[idx] = val;
+
+  var expected = state.questions[idx].data.ans;
+  var isRight = isSaMatch(val, expected);
+
+  inp.disabled = true;
+  inp.classList.add(isRight ? 'ok' : 'err');
+  var btn = document.getElementById('sabtn_' + idx);
+  if (btn) btn.classList.add('hidden');
+
+  var tag = document.getElementById('satag_' + idx);
+  tag.classList.remove('hidden');
+  tag.className = 'sa-ans-tag ' + (isRight ? 'ok' : 'err');
+  tag.textContent = isRight ? ('✓ Đúng (' + fmtNum(expected) + ')') : ('✗ Đáp số: ' + fmtNum(expected));
+
+  var stat = document.getElementById('qstat_' + idx);
+  stat.className = 'q-status ' + (isRight ? 'ok' : 'err');
+  stat.textContent = isRight ? '✓ Chính xác' : '✗ Sai rồi';
+
+  document.getElementById('sol_' + idx).classList.remove('hidden');
+  updateBottomBar();
+}
+
+// ==================== THANH TIẾN ĐỘ & NỘP BÀI ====================
+function updateBottomBar() {
+  var textEl = document.getElementById('progress-text');
+
+  if (state.mode === 'mcq') {
+    var total = state.questions.length;
+    var done = Object.keys(state.locked).length;
+    var right = 0;
+    for (var idx = 0; idx < state.questions.length; idx++) {
+      if (state.locked[idx] && state.answers[idx] === state.questions[idx].data.ans) right++;
+    }
+    textEl.textContent = 'Đã làm: ' + done + '/' + total + ' • Đúng: ' + right;
+  } else if (state.mode === 'tf') {
+    var totalSub = state.questions.length * 4;
+    var doneSub = Object.keys(state.locked).length;
+    var rightSub = 0;
+    for (var idx = 0; idx < state.questions.length; idx++) {
+      var items = state.questions[idx].data.items;
+      for (var sIdx = 0; sIdx < items.length; sIdx++) {
+        if (state.locked[idx + '_' + sIdx] && state.answers[idx][sIdx] === items[sIdx].ans) rightSub++;
+      }
+    }
+    textEl.textContent = 'Đã làm: ' + doneSub + '/' + totalSub + ' ý • Đúng: ' + rightSub;
+  } else if (state.mode === 'sa') {
+    var total = state.questions.length;
+    var done = Object.keys(state.locked).length;
+    var right = 0;
+    for (var idx = 0; idx < state.questions.length; idx++) {
+      if (state.locked[idx] && isSaMatch(state.answers[idx], state.questions[idx].data.ans)) right++;
+    }
+    textEl.textContent = 'Đã làm: ' + done + '/' + total + ' • Đúng: ' + right;
+  } else {
+    var done = 0;
+    for (var idx = 0; idx < state.questions.length; idx++) {
+      var item = state.questions[idx];
+      if (item.type === 'mcq' && state.answers[idx] !== undefined) done++;
+      else if (item.type === 'tf' && state.answers[idx] && Object.keys(state.answers[idx]).length === 4) done++;
+      else if (item.type === 'sa' && state.answers[idx] !== undefined) done++;
+    }
+    textEl.textContent = 'Đã làm: ' + done + '/' + state.questions.length + ' câu';
+  }
+}
+
+function submitExam() {
+  if (state.examSubmitted) return;
+  state.examSubmitted = true;
+  stopTimer();
+
+  var submitBtn = document.getElementById('btn-submit');
+  submitBtn.disabled = true;
+  submitBtn.style.opacity = '0.45';
+
+  if (state.mode === 'mcq') {
+    var total = state.questions.length;
+    var right = 0;
+    for (var idx = 0; idx < state.questions.length; idx++) {
+      var ans = state.questions[idx].data.ans;
+      if (state.locked[idx] && state.answers[idx] === ans) right++;
+      if (!state.locked[idx]) {
+        state.locked[idx] = true;
+        for (var i = 0; i < 4; i++) {
+          var el = document.getElementById('opt_' + idx + '_' + i);
+          el.classList.add('locked');
+          if (i === ans) el.classList.add('is-correct');
+          else el.classList.add('dimmed');
+        }
+        var stat = document.getElementById('qstat_' + idx);
+        stat.className = 'q-status err';
+        stat.textContent = '• Chưa chọn';
+        document.getElementById('sol_' + idx).classList.remove('hidden');
+      }
+    }
+    var score = ((right / total) * 10).toFixed(2);
+    showScoreBanner(score + ' / 10 điểm', 'Đúng ' + right + '/' + total + ' câu trắc nghiệm');
+    return;
+  }
+
+  if (state.mode === 'tf') {
+    var totalSub = state.questions.length * 4;
+    var rightSub = 0;
+    for (var idx = 0; idx < state.questions.length; idx++) {
+      var items = state.questions[idx].data.items;
+      for (var sIdx = 0; sIdx < items.length; sIdx++) {
+        var sub = items[sIdx];
+        var lockKey = idx + '_' + sIdx;
+        if (state.locked[lockKey] && state.answers[idx][sIdx] === sub.ans) {
+          rightSub++;
+        } else if (!state.locked[lockKey]) {
+          state.locked[lockKey] = true;
+          var bTrue = document.getElementById('tfbtn_' + idx + '_' + sIdx + '_1');
+          var bFalse = document.getElementById('tfbtn_' + idx + '_' + sIdx + '_0');
+          var msg = document.getElementById('tfmsg_' + idx + '_' + sIdx);
+          bTrue.className = 'tf-btn locked' + (sub.ans === true ? ' res-ok' : '');
+          bFalse.className = 'tf-btn locked' + (sub.ans === false ? ' res-ok' : '');
+          msg.classList.remove('hidden');
+          msg.className = 'tf-msg err';
+          msg.textContent = '• Chưa chọn (Đáp án: ' + (sub.ans ? 'Đúng' : 'Sai') + ')';
+          document.getElementById('tfsol_' + idx + '_' + sIdx).classList.remove('hidden');
+        }
+      }
+    }
+    var score = ((rightSub / totalSub) * 10).toFixed(2);
+    showScoreBanner(score + ' / 10 điểm', 'Đúng ' + rightSub + '/' + totalSub + ' ý Đúng/Sai');
+    return;
+  }
+
+  if (state.mode === 'sa') {
+    var total = state.questions.length;
+    var right = 0;
+    for (var idx = 0; idx < state.questions.length; idx++) {
+      var inp = document.getElementById('sainp_' + idx);
+      if (!state.locked[idx] && inp.value.trim()) {
+        onCheckSa(idx);
+      } else if (!state.locked[idx]) {
+        state.locked[idx] = true;
+        inp.disabled = true;
+        var btn = document.getElementById('sabtn_' + idx);
+        if (btn) btn.classList.add('hidden');
+        var tag = document.getElementById('satag_' + idx);
+        tag.classList.remove('hidden');
+        tag.className = 'sa-ans-tag err';
+        tag.textContent = '• Chưa nhập (Đáp số: ' + fmtNum(state.questions[idx].data.ans) + ')';
+        document.getElementById('sol_' + idx).classList.remove('hidden');
+      }
+      if (isSaMatch(state.answers[idx], state.questions[idx].data.ans)) right++;
+    }
+    var score = ((right / total) * 10).toFixed(2);
+    showScoreBanner(score + ' / 10 điểm', 'Đúng ' + right + '/' + total + ' câu trả lời ngắn');
+    return;
+  }
+
+  // CHẤM ĐIỂM ĐỀ KIỂM TRA TỔNG HỢP 90 PHÚT
+  var mcqRight = 0;
+  var tfSubRight = 0, tfPoints = 0;
+  var saRight = 0;
+
+  for (var idx = 0; idx < state.questions.length; idx++) {
+    var item = state.questions[idx];
+    if (item.type === 'mcq') {
+      var chosen = state.answers[idx];
+      var ans = item.data.ans;
+      for (var i = 0; i < 4; i++) {
+        var el = document.getElementById('opt_' + idx + '_' + i);
+        el.classList.remove('exam-picked');
+        el.classList.add('locked');
+        if (i === ans) el.classList.add('is-correct');
+        else if (i === chosen) el.classList.add('is-wrong');
+        else el.classList.add('dimmed');
+      }
+      var stat = document.getElementById('qstat_' + idx);
+      if (chosen === ans) {
+        mcqRight++;
+        stat.className = 'q-status ok';
+        stat.textContent = '✓ Chính xác';
+      } else {
+        stat.className = 'q-status err';
+        stat.textContent = chosen === undefined ? '• Bỏ trống' : '✗ Sai rồi';
+      }
+      document.getElementById('sol_' + idx).classList.remove('hidden');
+    } else if (item.type === 'tf') {
+      var ansObj = state.answers[idx] || {};
+      var qRight = 0;
+      for (var sIdx = 0; sIdx < item.data.items.length; sIdx++) {
+        var sub = item.data.items[sIdx];
+        var uVal = ansObj[sIdx];
+        var ok = uVal === sub.ans;
+        var bTrue = document.getElementById('tfbtn_' + idx + '_' + sIdx + '_1');
+        var bFalse = document.getElementById('tfbtn_' + idx + '_' + sIdx + '_0');
+        var msg = document.getElementById('tfmsg_' + idx + '_' + sIdx);
+
+        bTrue.className = 'tf-btn locked' + (sub.ans === true ? ' res-ok' : (uVal === true ? ' res-err' : ''));
+        bFalse.className = 'tf-btn locked' + (sub.ans === false ? ' res-ok' : (uVal === false ? ' res-err' : ''));
+
+        msg.classList.remove('hidden');
+        if (ok) {
+          tfSubRight++;
+          qRight++;
+          msg.className = 'tf-msg ok';
+          msg.textContent = '✓ Chính xác';
+        } else {
+          msg.className = 'tf-msg err';
+          msg.textContent = '✗ Đáp án: ' + (sub.ans ? 'Đúng' : 'Sai');
+        }
+        document.getElementById('tfsol_' + idx + '_' + sIdx).classList.remove('hidden');
+      }
+      if (qRight === 1) tfPoints += 0.1;
+      else if (qRight === 2) tfPoints += 0.25;
+      else if (qRight === 3) tfPoints += 0.5;
+      else if (qRight === 4) tfPoints += 1.0;
+    } else if (item.type === 'sa') {
+      var inp = document.getElementById('sainp_' + idx);
+      var uRaw = inp.value;
+      var expected = item.data.ans;
+      var ok = isSaMatch(uRaw, expected);
+      inp.disabled = true;
+      inp.classList.add(ok ? 'ok' : 'err');
+
+      var tag = document.getElementById('satag_' + idx);
+      tag.classList.remove('hidden');
+      tag.className = 'sa-ans-tag ' + (ok ? 'ok' : 'err');
+      tag.textContent = ok ? ('✓ Đúng (' + fmtNum(expected) + ')') : ('✗ Đáp số: ' + fmtNum(expected));
+
+      var stat = document.getElementById('qstat_' + idx);
+      stat.className = 'q-status ' + (ok ? 'ok' : 'err');
+      if (ok) {
+        saRight++;
+        stat.textContent = '✓ Chính xác';
+      } else {
+        stat.textContent = uRaw.trim() ? '✗ Sai rồi' : '• Bỏ trống';
+      }
+      document.getElementById('sol_' + idx).classList.remove('hidden');
+    }
+  }
+
+  var p1 = mcqRight * 0.15;
+  var p2 = tfPoints;
+  var p3 = saRight * 0.5;
+  var total = (p1 + p2 + p3).toFixed(2);
+
+  showScoreBanner(
+    total + ' / 10 điểm',
+    'Phần I (TN): ' + mcqRight + '/20 câu (' + p1.toFixed(2) + 'đ) • Phần II (Đ/S): ' + tfSubRight + '/16 ý (' + p2.toFixed(2) + 'đ) • Phần III (TLN): ' + saRight + '/6 câu (' + p3.toFixed(2) + 'đ)'
+  );
+}
+
+function showScoreBanner(bigText, subText) {
+  var scoreArea = document.getElementById('score-area');
+  scoreArea.classList.remove('hidden');
+  scoreArea.innerHTML = '<div class="score-box">' +
+    '<div class="score-big">' + bigText + '</div>' +
+    '<div class="score-sub">' + subText + '</div>' +
+  '</div>';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== GẮN SỰ KIỆN TRỰC TIẾP & AN TOÀN ====================
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('brand-btn').addEventListener('click', goHome);
+  document.getElementById('btn-back').addEventListener('click', goHome);
+  document.getElementById('btn-reset').addEventListener('click', resetCurrent);
+  document.getElementById('btn-submit').addEventListener('click', submitExam);
+
+  document.getElementById('btn-mode-mcq').addEventListener('click', function() {
+    startMode('mcq');
+  });
+  document.getElementById('btn-mode-tf').addEventListener('click', function() {
+    startMode('tf');
+  });
+  document.getElementById('btn-mode-sa').addEventListener('click', function() {
+    startMode('sa');
+  });
+  document.getElementById('btn-mode-exam').addEventListener('click', function() {
+    startMode('exam');
+  });
+
+  var quizContainer = document.getElementById('quiz-container');
+  quizContainer.addEventListener('click', function(e) {
+    var optEl = e.target.closest('.opt-item');
+    if (optEl) {
+      onSelectMcq(Number(optEl.getAttribute('data-qidx')), Number(optEl.getAttribute('data-oidx')));
+      return;
+    }
+
+    var tfEl = e.target.closest('.tf-btn');
+    if (tfEl) {
+      var val = tfEl.getAttribute('data-val') === 'true';
+      onSelectTf(Number(tfEl.getAttribute('data-qidx')), Number(tfEl.getAttribute('data-sidx')), val);
+      return;
+    }
+
+    var saBtn = e.target.closest('.sa-check-btn');
+    if (saBtn) {
+      onCheckSa(Number(saBtn.getAttribute('data-qidx')));
+      return;
+    }
+  });
+
+  quizContainer.addEventListener('input', function(e) {
+    var saInp = e.target.closest('.sa-input');
+    if (saInp) {
+      onInputSa(Number(saInp.getAttribute('data-qidx')));
+    }
+  });
+
+  quizContainer.addEventListener('keydown', function(e) {
+    var saInp = e.target.closest('.sa-input');
+    if (saInp && e.key === 'Enter' && state.mode === 'sa') {
+      e.preventDefault();
+      onCheckSa(Number(saInp.getAttribute('data-qidx')));
+    }
+  });
+});
+</script>
+</body>
+</html>
