@@ -1128,44 +1128,48 @@ function goHome() {
     });
   }
 
-  document.getElementById('login-form').addEventListener('submit', async event => {
-    event.preventDefault();
-    const username = document.getElementById('login-username').value.trim();
-    const password = document.getElementById('login-password').value;
-    const message = document.getElementById('login-message');
-    message.className = 'login-message';
-    message.textContent = 'Đang kiểm tra...';
+  const loginForm = document.getElementById('login-form');
+  if (!loginForm.dataset.loginBound) {
+    loginForm.dataset.loginBound = 'true';
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const message = document.getElementById('login-message');
+      message.className = 'login-message';
+      message.textContent = 'Đang kiểm tra...';
 
-    try {
-      const result = await callSupabaseRpc('login_account', {
-        p_username: username,
-        p_password: password,
-        p_device_id: getDeviceId()
-      });
+      try {
+        const result = await callSupabaseRpc('login_account', {
+          p_username: username,
+          p_password: password,
+          p_device_id: getDeviceId()
+        });
 
-      if (result.status === 'pending') {
-        message.className = 'login-message pending';
-        message.textContent = 'Thiết bị này đang chờ Admin duyệt.';
-        return;
-      }
-      if (result.status !== 'ok') {
+        if (result.status === 'pending') {
+          message.className = 'login-message pending';
+          message.textContent = 'Thiết bị này đang chờ Admin duyệt.';
+          return;
+        }
+        if (result.status !== 'ok') {
+          message.className = 'login-message error';
+          message.textContent = 'Sai tài khoản hoặc mật khẩu.';
+          return;
+        }
+
+        sessionStorage.setItem('study_auth', JSON.stringify({ username, password, isAdmin: !!result.is_admin }));
+        await applyHistoryOverrides(username, password);
+        document.getElementById('login-overlay').classList.add('hidden');
+        document.getElementById('btn-admin').classList.toggle('hidden', !result.is_admin);
+        message.className = 'login-message success';
+      } catch (error) {
         message.className = 'login-message error';
-        message.textContent = 'Sai tài khoản hoặc mật khẩu.';
-        return;
+        message.textContent = error.message;
       }
+    });
+  }
 
-      sessionStorage.setItem('study_auth', JSON.stringify({ username, password, isAdmin: !!result.is_admin }));
-      await applyHistoryOverrides(username, password);
-      document.getElementById('login-overlay').classList.add('hidden');
-      document.getElementById('btn-admin').classList.toggle('hidden', !result.is_admin);
-      message.className = 'login-message success';
-    } catch (error) {
-      message.className = 'login-message error';
-      message.textContent = error.message;
-    }
-  });
-
-  setScreen('subjects');
+  goHome();
 }
 
 function goBack() {
