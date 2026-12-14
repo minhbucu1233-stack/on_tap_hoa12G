@@ -26,6 +26,45 @@
     --red-border: #fda4af;
     --amber: #d97706;
     --amber-soft: #fffbeb;
+    --topbar-bg: rgba(246, 247, 251, 0.9);
+    --bottom-bar-bg: rgba(255, 255, 255, 0.94);
+    --hover-surface: #e9ecf6;
+    --correct-surface: #ecfdf5;
+    --correct-text: #064e3b;
+    --wrong-surface: #fff1f2;
+    --wrong-text: #881337;
+    --short-answer-surface: #f8fafc;
+    --short-answer-text: #334155;
+    --blue: #0284c7;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1220;
+    --surface: #151e2e;
+    --surface-sub: #1d293b;
+    --border: #2d3b50;
+    --text: #e5edf8;
+    --text-2: #a7b5c9;
+    --primary: #10b981;
+    --primary-soft: #12392f;
+    --indigo-soft: #25264a;
+    --green-soft: #12392f;
+    --green-border: #247657;
+    --red-soft: #401d2a;
+    --red-border: #7f3047;
+    --amber-soft: #3b2e18;
+    --topbar-bg: rgba(11, 18, 32, 0.92);
+    --bottom-bar-bg: rgba(21, 30, 46, 0.96);
+    --hover-surface: #263449;
+    --correct-surface: #12392f;
+    --correct-text: #a7f3d0;
+    --wrong-surface: #401d2a;
+    --wrong-text: #fecdd3;
+    --short-answer-surface: #111b2b;
+    --short-answer-text: #cbd5e1;
+    --blue: #38bdf8;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
     --shadow-sm: 0 2px 8px rgba(24, 28, 46, 0.04);
     --shadow-md: 0 8px 24px rgba(24, 28, 46, 0.07);
   }
@@ -50,7 +89,7 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(246, 247, 251, 0.9);
+    background: var(--topbar-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -62,6 +101,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .brand {
     font-weight: 800;
@@ -84,14 +125,21 @@
     background: var(--surface);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 6px 12px;
+    padding: 6px 9px;
     border-radius: 10px;
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
     box-shadow: var(--shadow-sm);
   }
   .btn-back:active { transform: scale(0.97); }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
 
   .container {
     max-width: 720px;
@@ -271,19 +319,19 @@
     transition: background 0.15s, border-color 0.15s;
   }
   .opt-item:hover:not(.locked) {
-    background: #e9ecf6;
+    background: var(--hover-surface);
   }
   .opt-item.locked { cursor: default; }
   .opt-item.is-correct {
-    background: var(--green-soft) !important;
+    background: var(--correct-surface) !important;
     border-color: var(--green-border) !important;
-    color: #064e3b;
+    color: var(--correct-text);
     font-weight: 600;
   }
   .opt-item.is-wrong {
-    background: var(--red-soft) !important;
+    background: var(--wrong-surface) !important;
     border-color: var(--red-border) !important;
-    color: #881337;
+    color: var(--wrong-text);
   }
   .opt-item.dimmed { opacity: 0.55; }
   .opt-item.exam-picked {
@@ -370,14 +418,14 @@
 
   /* Trả lời ngắn */
   .sa-list {
-    background: #f8fafc;
+    background: var(--short-answer-surface);
     border: 1px solid var(--border);
-    border-left: 3.5px solid #0284c7;
+    border-left: 3.5px solid var(--blue);
     border-radius: 12px;
     padding: 12px 16px;
     margin-bottom: 14px;
     font-size: 0.94rem;
-    color: #334155;
+    color: var(--short-answer-text);
     line-height: 1.7;
   }
   .sa-list div { margin-bottom: 4px; }
@@ -402,24 +450,24 @@
     transition: border-color 0.15s, background 0.15s;
   }
   .sa-input:focus {
-    border-color: #0284c7;
+    border-color: var(--blue);
     background: var(--surface);
   }
   .sa-input.is-correct {
     background: var(--green-soft);
     border-color: var(--green-border);
-    color: #064e3b;
+    color: var(--correct-text);
   }
   .sa-input.is-wrong {
     background: var(--red-soft);
     border-color: var(--red-border);
-    color: #881337;
+    color: var(--wrong-text);
   }
   .sa-check-btn {
     padding: 10px 16px;
     border-radius: 11px;
     border: none;
-    background: #0284c7;
+    background: var(--blue);
     color: #fff;
     font-weight: 700;
     font-size: 0.88rem;
@@ -477,7 +525,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(255, 255, 255, 0.94);
+    background: var(--bottom-bar-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
@@ -537,7 +585,11 @@
       <span>Sinh Học 12</span>
       <span class="brand-badge">HK I</span>
     </div>
-    <button class="btn-back hidden" id="btn-back" onclick="goBack()">← Quay lại</button>
+    <div class="topbar-actions">
+      <button class="btn-back" onclick="location.href='index.html'">← Chọn môn</button>
+      <button class="btn-back" id="btn-theme" onclick="toggleTheme()">Nền tối</button>
+      <button class="btn-back hidden" id="btn-back" onclick="goBack()">← Quay lại</button>
+    </div>
   </div>
 </header>
 
@@ -1609,6 +1661,20 @@ function submitExam() {
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  document.getElementById('btn-theme').textContent = isDark ? 'Nền sáng' : 'Nền tối';
+  localStorage.setItem('sinh12_theme', isDark ? 'dark' : 'light');
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  applyTheme(isDark ? 'light' : 'dark');
+}
+
+applyTheme(localStorage.getItem('sinh12_theme') || 'light');
 </script>
 </body>
 </html>
