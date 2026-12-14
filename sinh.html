@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ôn Sinh Học 12</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-sub: #f1f3f9;
+    --border: #e4e7f0;
+    --text: #181c2e;
+    --text-2: #5a627a;
+    --primary: #059669;
+    --primary-soft: #ecfdf5;
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --green-border: #6ee7b7;
+    --red: #e11d48;
+    --red-soft: #fff1f2;
+    --red-border: #fda4af;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --shadow-sm: 0 2px 8px rgba(24, 28, 46, 0.04);
+    --shadow-md: 0 8px 24px rgba(24, 28, 46, 0.07);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+    padding-bottom: 76px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(246, 247, 251, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .btn-back {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-back:active { transform: scale(0.97); }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+
+  /* MÀN HÌNH 1: 4 Ô CHÍNH DỊU MẮT */
+  .home-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .mode-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .mode-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+  }
+  .mode-tile:active { transform: scale(0.985); }
+
+  .tile-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+  }
+  .ic-1 { background: #eef2ff; color: #4f46e5; }
+  .ic-2 { background: #ecfdf5; color: #059669; }
+  .ic-3 { background: #f0f9ff; color: #0284c7; }
+  .ic-4 { background: #fffbeb; color: #d97706; }
+
+  .tile-info { flex: 1; }
+  .tile-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .tile-sub {
+    font-size: 0.86rem;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+  .tile-arrow {
+    color: #94a3b8;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  /* MÀN HÌNH 2: CHỌN BÀI */
+  .page-head {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lesson-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .lesson-row:hover { border-color: var(--primary); }
+  .lesson-row:active { transform: scale(0.99); }
+  .lesson-code {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: 2px;
+  }
+  .lesson-code.tf { color: var(--green); }
+  .lesson-code.sa { color: #0284c7; }
+  .lesson-name {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .lesson-count {
+    background: var(--surface-sub);
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* MÀN HÌNH 3: CÂU HỎI */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .q-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--surface-sub);
+    color: var(--text-2);
+  }
+  .q-badge.ext {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .q-status {
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .q-status.ok { color: var(--green); }
+  .q-status.err { color: var(--red); }
+
+  .q-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 15px;
+    line-height: 1.6;
+  }
+
+  /* Đáp án Trắc nghiệm */
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    background: var(--surface-sub);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    font-size: 0.96rem;
+    color: var(--text);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .opt-item:hover:not(.locked) {
+    background: #e9ecf6;
+  }
+  .opt-item.locked { cursor: default; }
+  .opt-item.is-correct {
+    background: var(--green-soft) !important;
+    border-color: var(--green-border) !important;
+    color: #064e3b;
+    font-weight: 600;
+  }
+  .opt-item.is-wrong {
+    background: var(--red-soft) !important;
+    border-color: var(--red-border) !important;
+    color: #881337;
+  }
+  .opt-item.dimmed { opacity: 0.55; }
+  .opt-item.exam-picked {
+    background: var(--indigo-soft);
+    border-color: var(--indigo);
+    color: var(--indigo);
+    font-weight: 600;
+  }
+
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-item.is-correct .opt-key {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .opt-item.is-wrong .opt-key {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .opt-item.exam-picked .opt-key {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #fff;
+  }
+
+  /* Trắc nghiệm Đúng / Sai */
+  .tf-item {
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tf-item:first-child { border-top: none; padding-top: 0; }
+  .tf-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .tf-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tf-btn {
+    padding: 7px 20px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .tf-btn:hover:not(.locked) { background: var(--surface-sub); }
+  .tf-btn.locked { cursor: default; }
+  .tf-btn.exam-sel-t { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .tf-btn.exam-sel-f { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+  .tf-btn.res-ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .tf-btn.res-err { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .tf-msg {
+    font-size: 0.83rem;
+    font-weight: 700;
+    margin-left: auto;
+  }
+  .tf-msg.ok { color: var(--green); }
+  .tf-msg.err { color: var(--red); }
+
+  /* Trả lời ngắn */
+  .sa-list {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid #0284c7;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 0.94rem;
+    color: #334155;
+    line-height: 1.7;
+  }
+  .sa-list div { margin-bottom: 4px; }
+  .sa-list div:last-child { margin-bottom: 0; }
+
+  .sa-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sa-input {
+    width: 140px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-sub);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .sa-input:focus {
+    border-color: #0284c7;
+    background: var(--surface);
+  }
+  .sa-input.is-correct {
+    background: var(--green-soft);
+    border-color: var(--green-border);
+    color: #064e3b;
+  }
+  .sa-input.is-wrong {
+    background: var(--red-soft);
+    border-color: var(--red-border);
+    color: #881337;
+  }
+  .sa-check-btn {
+    padding: 10px 16px;
+    border-radius: 11px;
+    border: none;
+    background: #0284c7;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .sa-check-btn:active { transform: scale(0.97); }
+  .sa-feedback {
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .sa-feedback.ok { color: var(--green); }
+  .sa-feedback.err { color: var(--red); }
+
+  .part-divider {
+    margin: 22px 0 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .part-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .score-box {
+    background: var(--surface);
+    border: 2px solid var(--green-border);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .score-big {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .score-sub {
+    font-size: 0.9rem;
+    color: var(--text-2);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 8px 16px;
+    z-index: 40;
+  }
+  .bottom-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .timer-tag {
+    background: var(--red-soft);
+    color: var(--red);
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-btns { display: flex; gap: 8px; }
+  .btn-act {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-light {
+    background: var(--surface-sub);
+    color: var(--text);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-act:active { transform: scale(0.97); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="goHome()">
+      <span>Sinh Học 12</span>
+      <span class="brand-badge">HK I</span>
+    </div>
+    <button class="btn-back hidden" id="btn-back" onclick="goBack()">← Quay lại</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- MÀN HÌNH 1: 4 Ô CHÍNH -->
+  <div id="view-home" class="home-stack">
+    <div class="mode-tile" onclick="openLessons('mcq')">
+      <div class="tile-icon ic-1">ABCD</div>
+      <div class="tile-info">
+        <div class="tile-title">Trắc nghiệm theo bài</div>
+        
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" onclick="openLessons('tf')">
+      <div class="tile-icon ic-2">Đ / S</div>
+      <div class="tile-info">
+        <div class="tile-title">Trắc nghiệm Đúng / Sai</div>
+        
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" onclick="openLessons('sa')">
+      <div class="tile-icon ic-3">123</div>
+      <div class="tile-info">
+        <div class="tile-title">Trả lời ngắn theo bài</div>
+        
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+
+    <div class="mode-tile" onclick="startExam45()">
+      <div class="tile-icon ic-4">45'</div>
+      <div class="tile-info">
+        <div class="tile-title">Ôn thi Kiểm tra 45 phút</div>
+        
+      </div>
+      <div class="tile-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: CHỌN BÀI -->
+  <div id="view-lessons" class="hidden">
+    <div class="page-head" id="lesson-head">Chọn bài học</div>
+    <div class="lesson-list" id="lesson-list"></div>
+  </div>
+
+  <!-- MÀN HÌNH 3: LÀM BÀI -->
+  <div id="view-quiz" class="hidden">
+    <div class="page-head" id="quiz-head">Bài làm</div>
+    <div id="score-area" class="hidden"></div>
+    <div id="quiz-container"></div>
+  </div>
+</main>
+
+<div class="bottom-bar hidden" id="bottom-bar">
+  <div class="bottom-inner">
+    <div class="stat-pill">
+      <span class="timer-tag hidden" id="timer-box">45:00</span>
+      <span id="progress-text">Đã làm: 0/0</span>
+    </div>
+    <div class="bar-btns">
+      <button class="btn-act btn-light" onclick="resetCurrent()">Làm lại / Đổi đề</button>
+      <button class="btn-act btn-primary hidden" id="btn-submit" onclick="submitExam()">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOPICS = [
+  { id: 'bai1', code: 'Bài 1', name: 'Quy luật di truyền của Mendel' },
+  { id: 'bai2', code: 'Bài 2', name: 'Mở rộng học thuyết Mendel (Trội không hoàn toàn, đồng trội, cộng gộp)' },
+  { id: 'bai3', code: 'Bài 3', name: 'Di truyền liên kết với giới tính' },
+  { id: 'bai4', code: 'Bài 4', name: 'Di truyền gene ngoài nhân (Tế bào chất)' },
+  { id: 'bai5', code: 'Bài 5', name: 'Mối quan hệ giữa kiểu gene, môi trường và kiểu hình' }
+];
+
+const MCQ_DATA = [
+  // BÀI 1: QUY LUẬT DI TRUYỀN CỦA MENDEL
+  { topic: 'bai1', q: 'Quy luật phân li của Mendel phản ánh hiện tượng nào sau đây?', opts: ['Các NST phân li theo nhóm', 'Các cặp gene phân li đồng đều về các giao tử', 'Các tính trạng trội – lặn biểu hiện chéo nhau', 'Các gene nằm trên các NST khác nhau'], ans: 1 },
+  { topic: 'bai1', q: 'Trong phép lai một cặp tính trạng, Mendel nghiên cứu chủ yếu ở:', opts: ['Chuột', 'Đậu Hà Lan', 'Ruồi giấm', 'Ngô'], ans: 1 },
+  { topic: 'bai1', q: 'Quy luật phân li được Mendel phát hiện thông qua phép lai:', opts: ['Phân tích nhiều tính trạng.', 'Một cặp tính trạng trội – lặn', 'Hai cặp tính trạng ngẫu nhiên', 'Nhiều cặp tính trạng'], ans: 1 },
+  { topic: 'bai1', q: 'Phép lai cặp bố mẹ thuần chủng khác nhau về một cặp tính trạng có kiểu gene:', opts: ['Aa × Aa', 'AA × aa', 'Aa × aa', 'AA × Aa'], ans: 1 },
+  { topic: 'bai1', q: 'Kiểu gene của F₁ trong phép lai AA × aa là:', opts: ['AA', 'aa', 'Aa', 'AA và aa'], ans: 2 },
+  { topic: 'bai1', q: 'Kiểu hình của F₁ trong phép lai một cặp tính trạng trội – lặn hoàn toàn là:', opts: ['Trung gian', 'Giống bố', 'Giống mẹ', 'Giống kiểu hình trội'], ans: 3 },
+  { topic: 'bai1', q: 'Tỉ lệ kiểu hình ở F₂ trong phép lai một cặp tính trạng (trội hoàn toàn) là:', opts: ['1 trội : 1 lặn', '2 trội : 1 lặn', '3 trội : 1 lặn', '1 trội : 2 lặn : 1 không xác định'], ans: 2 },
+  { topic: 'bai1', q: 'Kiểu gene dị hợp được ký hiệu là:', opts: ['AA', 'aa', 'Aa', 'aA'], ans: 2 },
+  { topic: 'bai1', q: 'Phép lai Aa × Aa tạo ra đời con có tỉ lệ kiểu gene như thế nào?', opts: ['1AA : 2Aa : 1aa', '1AA : 1aa', '1Aa : 1aa', '100% Aa'], ans: 0 },
+  { topic: 'bai1', q: 'Trong phép lai Aa × Aa, kiểu hình lặn aa xuất hiện ở đời con với tỉ lệ:', opts: ['1/2 aa', '1/3 aa', '1/4 aa', '3/4 aa'], ans: 2 },
+  { topic: 'bai1', q: 'Kết quả phép lai Aa × aa cho tỉ lệ kiểu gene là:', opts: ['1AA : 2Aa : 1aa', '1AA : 1aa', '1Aa : 1aa', '100% Aa'], ans: 2 },
+  { topic: 'bai1', q: 'Kiểu hình lặn được thể hiện ở kiểu gene nào sau đây:', opts: ['aa', 'AA', 'Aa', 'AA hoặc Aa'], ans: 0 },
+  { topic: 'bai1', q: 'Tính trạng trội dị hợp biểu hiện khi kiểu gene là:', opts: ['AA', 'Aa', 'aa', 'AA hoặc aa'], ans: 1 },
+  { topic: 'bai1', q: 'Phép lai AA × Aa cho đời con có tỉ lệ kiểu gene:', opts: ['1AA : 2Aa : 1aa', '1AA : 1Aa', '1Aa : 1aa', '100% Aa'], ans: 1 },
+  { topic: 'bai1', q: 'Cơ sở tế bào học của quy luật phân li là:', opts: ['Sự phân li của cặp NST tương đồng', 'Sự nhân đôi DNA', 'Sự thụ tinh', 'Sự nguyên phân'], ans: 0 },
+  { topic: 'bai1', q: 'Tỉ lệ giao tử của cá thể Aa giảm phân bình thường là:', opts: ['100% A', '100% a', '1A : 1a', '3A : 1a'], ans: 2 },
+  { topic: 'bai1', q: 'Kiểu gene nào sau đây là đồng hợp trội?', opts: ['AA', 'Aa', 'aa', 'aA'], ans: 0 },
+  { topic: 'bai1', q: 'Trong trường hợp các gene phân li độc lập, tổ hợp tự do. Cá thể có kiểu gene AaBb giảm phân bình thường có thể tạo ra:', opts: ['8 giao tử.', '4 giao tử.', '2 giao tử.', '16 giao tử.'], ans: 1 },
+  { topic: 'bai1', q: 'Cơ thể có kiểu gene nào sau đây được gọi là thể đồng hợp tử về một cặp gene và dị hợp về cặp gene còn lại?', opts: ['AABb', 'AABB', 'aabb', 'AaBb'], ans: 0 },
+  { topic: 'bai1', q: 'Theo lý thuyết, cơ thể có kiểu gene aaBb giảm phân bình thường tạo ra giao tử ab chiếm tỉ lệ:', opts: ['25%.', '12,5%.', '50%.', '75%.'], ans: 2 },
+  { topic: 'bai1', q: 'Theo Mendel, trong phép lai về một cặp tính trạng tương phản, chỉ một tính trạng biểu hiện ở F₁. Tính trạng biểu hiện ở F₁ được gọi là:', opts: ['tính trạng ưu việt.', 'tính trạng trung gian.', 'tính trạng trội.', 'tính trạng lặn.'], ans: 2 },
+  { topic: 'bai1', q: 'Tính trạng là những đặc điểm:', opts: ['về hình thái, cấu tạo, sinh lý riêng biệt của cơ thể sinh vật.', 'khác biệt với kiểu hình giữa các cá thể sinh vật.', 'về đặc tính của cơ thể sinh vật.', 'về sinh lý, sinh hóa, di truyền của sinh vật.'], ans: 0 },
+  { topic: 'bai1', q: 'Ở cà chua, gene A quy định quả đỏ trội hoàn toàn so với allele a quy định quả vàng. Phép lai nào sau đây cho F₁ có tỉ lệ kiểu hình là 3 quả đỏ : 1 quả vàng?', opts: ['AA × aa.', 'Aa × aa.', 'Aa × Aa.', 'AA × AA.'], ans: 2 },
+  { topic: 'bai1', q: 'Theo lý thuyết, phép lai nào sau đây cho đời con gồm toàn kiểu gene dị hợp?', opts: ['Aa × Aa.', 'AA × aa.', 'Aa × aa.', 'AA × Aa.'], ans: 1 },
+  { topic: 'bai1', q: 'Ở đậu Hà Lan, gene A quy định hoa đỏ trội hoàn toàn so với allele a quy định hoa trắng. Phép lai cho đời con có kiểu hình phân ly theo tỉ lệ 1 cây hoa đỏ : 1 cây hoa trắng là:', opts: ['Aa × aa.', 'AA × Aa.', 'AA × aa.', 'Aa × Aa.'], ans: 0 },
+  { topic: 'bai1', q: 'Phương pháp nghiên cứu độc đáo giúp Mendel phát hiện ra các quy luật di truyền ở đậu Hà Lan là:', opts: ['Phương pháp lai phân tích và gây đột biến nhân tạo.', 'Phương pháp lai các dòng thuần chủng khác nhau về một hoặc một vài tính trạng rồi phân tích kết quả ở đời con.', 'Phương pháp phân tích tế bào học và giải trình tự hệ gene.', 'Phương pháp nuôi cấy mô tế bào thực vật trong ống nghiệm.'], ans: 1 },
+  { topic: 'bai1', q: 'Theo quy luật phân li của Mendel, trong quá trình phát sinh giao tử, mỗi nhân tố di truyền (allele) trong cặp phân li đồng đều về các giao tử nên mỗi giao tử:', opts: ['Luôn chứa cả hai allele của cặp.', 'Chỉ chứa một allele của cặp.', 'Chứa hai allele giống hệt nhau.', 'Chứa số lượng allele gấp đôi tế bào sinh dưỡng.'], ans: 1 },
+  { topic: 'bai1', q: 'Cơ sở tế bào học của quy luật phân li độc lập là sự phân li độc lập và tổ hợp tự do của:', opts: ['Các cặp nhiễm sắc thể tương đồng trong giảm phân tạo giao tử.', 'Các bào quan trong tế bào chất khi nguyên phân.', 'Các gene nằm trên cùng một nhiễm sắc thể.', 'Các phân tử protein trong nhân tế bào.'], ans: 0 },
+  { topic: 'bai1', q: 'Cơ thể có kiểu gene AAbbDd giảm phân bình thường tạo ra tối đa bao nhiêu loại giao tử?', opts: ['2 loại.', '4 loại.', '6 loại.', '8 loại.'], ans: 0 },
+  { topic: 'bai1', q: 'Theo công thức tổng quát, cơ thể có kiểu gene dị hợp về n cặp gene phân li độc lập khi giảm phân bình thường sẽ cho số loại giao tử tối đa là:', opts: ['2n.', 'n².', '2ⁿ.', '3ⁿ.'], ans: 2 },
+  { topic: 'bai1', q: 'Cơ thể nào sau đây khi giảm phân bình thường chỉ tạo ra duy nhất 1 loại giao tử?', opts: ['AaBB.', 'AABb.', 'AAbbDD.', 'AaBbDd.'], ans: 2 },
+  { topic: 'bai1', q: 'Cơ thể có kiểu gene AaBbdd (các gene phân li độc lập) khi giảm phân bình thường tạo ra tối đa bao nhiêu loại giao tử?', opts: ['2 loại.', '4 loại.', '6 loại.', '8 loại.'], ans: 1 },
+  { topic: 'bai1', q: 'Cơ thể có kiểu gene AaBbDdEe (các gene phân li độc lập) khi giảm phân bình thường tạo ra tối đa bao nhiêu loại giao tử?', opts: ['4 loại.', '8 loại.', '16 loại.', '32 loại.'], ans: 2 },
+  { topic: 'bai1', q: 'Cho phép lai P: Aa × aa. Số tổ hợp giao tử thu được ở đời con là:', opts: ['1 tổ hợp.', '2 tổ hợp.', '4 tổ hợp.', '8 tổ hợp.'], ans: 1 },
+  { topic: 'bai1', q: 'Cho phép lai P: AaBb × aabb (các gene phân li độc lập). Số tổ hợp giao tử thu được ở đời con là:', opts: ['2 tổ hợp.', '4 tổ hợp.', '8 tổ hợp.', '16 tổ hợp.'], ans: 1 },
+  { topic: 'bai1', q: 'Ở đậu Hà Lan, allele A quy định hạt vàng trội hoàn toàn so với allele a quy định hạt xanh. Phép lai P: AA × aa cho đời con F₁ có kiểu hình là:', opts: ['100% hạt vàng.', '100% hạt xanh.', '3 hạt vàng : 1 hạt xanh.', '1 hạt vàng : 1 hạt xanh.'], ans: 0 },
+
+  // BÀI 2: MỞ RỘNG HỌC THUYẾT MENDEL
+  { topic: 'bai2', q: 'Trường hợp mỗi gene cùng loại (trội hoặc lặn của các gene không allele) đóng góp một phần như nhau vào sự biểu hiện tính trạng là biểu hiện của dạng:', opts: ['tương tác bổ trợ.', 'tương tác đồng trội.', 'tương tác át chế.', 'tương tác cộng gộp.'], ans: 3 },
+  { topic: 'bai2', q: 'Khi lai gà lông đen với gà lông trắng đều thuần chủng thu được F₁ có màu lông đốm. Tiếp tục cho gà F₁ giao phối với nhau thu được F₂ có tỉ lệ 1 lông đen : 2 lông đốm : 1 lông trắng. Tính trạng lông gà đã di truyền theo quy luật:', opts: ['trội hoàn toàn.', 'trội không hoàn toàn.', 'tác động cộng gộp.', 'tác động át chế.'], ans: 1 },
+  { topic: 'bai2', q: 'Ở cây hoa phấn, gene D quy định màu đỏ là trội không hoàn toàn so với gene d quy định màu trắng, màu hồng là tính trạng trung gian. Lai phân tích cây có hoa màu đỏ (DD × dd), ở thế hệ sau sẽ xuất hiện kiểu hình:', opts: ['Toàn hoa màu đỏ.', 'Toàn hoa màu hồng.', '1 hoa màu đỏ : 2 hoa màu hồng.', '1 hoa màu đỏ : 1 hoa màu trắng.'], ans: 1 },
+  { topic: 'bai2', q: 'Ở cây hoa phấn, gene D quy định màu đỏ trội không hoàn toàn so với gene d quy định màu trắng, màu hồng là tính trạng trung gian. Khi tiến hành lai giữa hai cây hoa màu hồng (Dd × Dd), ở thế hệ sau sẽ xuất hiện kiểu hình:', opts: ['toàn hoa màu đỏ.', '3 hoa màu đỏ : 1 hoa màu trắng.', '1 hoa màu hồng : 1 hoa màu trắng.', '1 hoa màu đỏ : 2 hoa màu hồng : 1 hoa màu trắng.'], ans: 3 },
+  { topic: 'bai2', q: 'Ở người nhóm máu A được quy định bởi kiểu gene IᴬIᴬ, IᴬIᴼ; nhóm máu B: IᴮIᴮ, IᴮIᴼ; nhóm máu AB: IᴬIᴮ; nhóm máu O: IᴼIᴼ. Kiểu gene của bố mẹ như thế nào để có thể sinh con có đủ 4 nhóm máu?', opts: ['IᴬIᴼ × IᴬIᴮ.', 'IᴮIᴼ × IᴬIᴮ.', 'IᴬIᴮ × IᴬIᴮ.', 'IᴬIᴼ × IᴮIᴼ.'], ans: 3 },
+  { topic: 'bai2', q: 'Trong hiện tượng trội không hoàn toàn, cá thể có kiểu gene dị hợp (Aa) biểu hiện kiểu hình như thế nào?', opts: ['Giống hệt cá thể đồng hợp trội (AA).', 'Giống hệt cá thể đồng hợp lặn (aa).', 'Trung gian giữa kiểu hình của bố và mẹ thuần chủng.', 'Biểu hiện đồng thời cả hai tính trạng của bố và mẹ.'], ans: 2 },
+  { topic: 'bai2', q: 'Khi cho hai cá thể dị hợp (Aa × Aa) lai với nhau trong trường hợp trội không hoàn toàn, tỉ lệ kiểu hình ở đời con là:', opts: ['3 : 1.', '1 : 2 : 1.', '1 : 1.', '9 : 3 : 3 : 1.'], ans: 1 },
+  { topic: 'bai2', q: 'Hệ nhóm máu ABO ở người do 3 allele (Iᴬ, Iᴮ, Iᴼ) quy định. Mối quan hệ di truyền giữa allele Iᴬ và allele Iᴮ là:', opts: ['Iᴬ trội hoàn toàn so với Iᴮ.', 'Iᴮ trội hoàn toàn so với Iᴬ.', 'Đồng trội (cùng biểu hiện kiểu hình nhóm máu AB).', 'Trội không hoàn toàn.'], ans: 2 },
+  { topic: 'bai2', q: 'Người có nhóm máu O có kiểu gene nào sau đây?', opts: ['IᴬIᴼ.', 'IᴮIᴼ.', 'IᴬIᴮ.', 'IᴼIᴼ.'], ans: 3 },
+  { topic: 'bai2', q: 'Người có nhóm máu A có thể mang kiểu gene nào sau đây?', opts: ['IᴬIᴬ hoặc IᴬIᴼ.', 'IᴮIᴮ hoặc IᴮIᴼ.', 'Chỉ có kiểu gene IᴬIᴬ.', 'IᴬIᴮ hoặc IᴼIᴼ.'], ans: 0 },
+  { topic: 'bai2', q: 'Ở cây hoa phấn (Mirabilis jalapa), allele A quy định hoa đỏ trội không hoàn toàn so với allele a quy định hoa trắng, kiểu gene Aa quy định hoa hồng. Phép lai P: AA × aa cho đời con F₁ có tỉ lệ kiểu hình là:', opts: ['100% hoa đỏ.', '100% hoa hồng.', '1 hoa đỏ : 1 hoa trắng.', '3 hoa đỏ : 1 hoa trắng.'], ans: 1 },
+  { topic: 'bai2', q: 'Ở người, người bố có kiểu gene nhóm máu IᴬIᴬ kết hôn với người mẹ có kiểu gene nhóm máu IᴼIᴼ. Tất cả các con sinh ra đều có nhóm máu nào sau đây?', opts: ['Nhóm máu A.', 'Nhóm máu B.', 'Nhóm máu AB.', 'Nhóm máu O.'], ans: 0 },
+  { topic: 'bai2', q: 'Hiện tượng một gene chi phối nhiều tính trạng khác nhau được gọi là:', opts: ['Tính đa hiệu của gene.', 'Tương tác cộng gộp.', 'Trội không hoàn toàn.', 'Di truyền liên kết.'], ans: 0 },
+  { topic: 'bai2', q: 'Màu da ở người do ít nhất 3 cặp gene không allele phân li độc lập quy định theo kiểu tương tác cộng gộp. Trong tế bào, càng có nhiều allele trội thì màu da sẽ:', opts: ['Càng sẫm màu (đen hơn).', 'Càng sáng màu (trắng hơn).', 'Không thay đổi màu sắc.', 'Chuyển sang bạch tạng.'], ans: 0 },
+
+  // BÀI 3: DI TRUYỀN LIÊN KẾT VỚI GIỚI TÍNH
+  { topic: 'bai3', q: 'NST giới tính là NST:', opts: ['Luôn giống nhau ở hai giới', 'Quy định các tính trạng thường', 'Quy định giới tính', 'Chỉ có ở con đực'], ans: 2 },
+  { topic: 'bai3', q: 'Ở người, bộ NST giới tính của nữ là:', opts: ['XY', 'XX', 'XO', 'YY'], ans: 1 },
+  { topic: 'bai3', q: 'Ở người, bộ NST giới tính của nam là:', opts: ['XX', 'XO', 'XY', 'YY'], ans: 2 },
+  { topic: 'bai3', q: 'NST Y thường:', opts: ['Kích thước lớn, mang nhiều gene', 'Kích thước nhỏ, mang ít gene', 'Không mang gene nào', 'Chỉ mang gene trội'], ans: 1 },
+  { topic: 'bai3', q: 'Ở người, giới tính được xác định chủ yếu bởi:', opts: ['NST X', 'NST Y (chứa gene SRY)', 'Số lượng NST thường', 'Môi trường'], ans: 1 },
+  { topic: 'bai3', q: 'Loại giao tử quyết định giới tính của hợp tử ở người là:', opts: ['Giao tử cái (trứng)', 'Giao tử đực (tinh trùng)', 'Cả hai', 'Không xác định'], ans: 1 },
+  { topic: 'bai3', q: 'Trứng của người bình thường mang NST giới tính nào?', opts: ['Chỉ X', 'Chỉ Y', 'X hoặc Y', 'Không mang NST giới tính'], ans: 0 },
+  { topic: 'bai3', q: 'Tinh trùng của người bình thường mang NST giới tính:', opts: ['Chỉ X', 'Chỉ Y', 'X hoặc Y', 'Không mang NST giới tính'], ans: 2 },
+  { topic: 'bai3', q: 'Tỉ lệ giới tính nam : nữ ở người theo lí thuyết xấp xỉ là:', opts: ['2 : 1', '1 : 2', '1 : 1', '3 : 1'], ans: 2 },
+  { topic: 'bai3', q: 'Cơ chế xác định giới tính ♀ XX - ♂ XY gặp ở:', opts: ['Chim', 'Người và động vật có vú', 'Bướm', 'Rắn'], ans: 1 },
+  { topic: 'bai3', q: 'Ở chim và gà, giới tính cái có bộ NST giới tính là:', opts: ['ZZ', 'ZW', 'XX', 'XY'], ans: 1 },
+  { topic: 'bai3', q: 'Gene nằm trên NST giới tính được gọi là gene:', opts: ['Trội', 'Lặn', 'Liên kết giới tính', 'Đột biến'], ans: 2 },
+  { topic: 'bai3', q: 'Tính trạng lặn do gene nằm trên vùng không tương đồng của NST X thường biểu hiện dễ hơn ở:', opts: ['Nữ', 'Nam', 'Cả hai như nhau', 'Chỉ ở trẻ em'], ans: 1 },
+  { topic: 'bai3', q: 'Người nữ mang kiểu gene XᴬXᵃ (A: bình thường trội hoàn toàn so với a: gây bệnh) được gọi là:', opts: ['Người bệnh', 'Người không mang gene bệnh', 'Người mang gene bệnh (thể mang)', 'Người đột biến'], ans: 2 },
+  { topic: 'bai3', q: 'Người nam có kiểu gene XᵃY (a quy định bệnh lặn) sẽ:', opts: ['Không biểu hiện bệnh', 'Biểu hiện bệnh', 'Chỉ mang gene bệnh', 'Không xác định'], ans: 1 },
+  { topic: 'bai3', q: 'Tính trạng do gene nằm trên vùng không tương đồng của NST Y chỉ biểu hiện ở:', opts: ['Nữ', 'Nam', 'Cả hai giới', 'Thế hệ con gái'], ans: 1 },
+  { topic: 'bai3', q: 'Gene nằm trên vùng không tương đồng của NST Y được truyền trực tiếp từ:', opts: ['Mẹ → con trai', 'Mẹ → con gái', 'Bố → con trai', 'Bố → con gái'], ans: 2 },
+  { topic: 'bai3', q: 'Gene trên NST Y không truyền cho:', opts: ['Con trai', 'Con gái', 'Cháu trai nội', 'Chắt trai nội'], ans: 1 },
+  { topic: 'bai3', q: 'Hiện tượng di truyền chéo (ông ngoại truyền cho cháu trai qua mẹ) thường gặp trong trường hợp gene:', opts: ['Trên vùng không tương đồng của NST Y', 'Trên vùng không tương đồng của NST X', 'Trên NST thường', 'Trội hoàn toàn'], ans: 1 },
+  { topic: 'bai3', q: 'NST giới tính khác NST thường ở điểm cơ bản nào?', opts: ['Luôn tồn tại thành cặp đồng dạng ở cả hai giới', 'Chỉ có trong tế bào động vật', 'Có khả năng quy định giới tính của cơ thể', 'Quy định tất cả các đặc điểm trên cơ thể sinh vật'], ans: 2 },
+  { topic: 'bai3', q: 'Tính trạng di truyền liên kết với giới tính (gene nằm trên vùng không tương đồng của NST X) có đặc điểm nào sau đây?', opts: ['Luôn chỉ biểu hiện ở giới đực, không bao giờ biểu hiện ở giới cái.', 'Kết quả phép lai thuận và phép lai nghịch cho tỉ lệ phân li kiểu hình khác nhau.', 'Luôn di truyền thẳng từ bố sang tất cả các con trai.', 'Chỉ truyền theo dòng mẹ qua tế bào chất.'], ans: 1 },
+  { topic: 'bai3', q: 'Bệnh mù màu đỏ – xanh lục ở người do allele lặn Xᵐ nằm trên vùng không tương đồng của NST X quy định. Nam giới bị bệnh mù màu có kiểu gene là:', opts: ['XᴹXᵐ.', 'XᵐXᵐ.', 'XᴹY.', 'XᵐY.'], ans: 3 },
+  { topic: 'bai3', q: 'Ở người, bệnh tật di truyền do gene nằm trên vùng không tương đồng của NST Y quy định (ví dụ: tật dính ngón tay số 2 và 3) có quy luật di truyền là:', opts: ['Di truyền chéo (ông ngoại truyền cho cháu trai).', 'Di truyền thẳng (100% con trai của bố bị bệnh đều mắc bệnh).', 'Chỉ biểu hiện ở nữ giới.', 'Phân li đồng đều ở cả hai giới nam và nữ.'], ans: 1 },
+  { topic: 'bai3', q: 'Nhân tố nào sau đây ở con người giữ vai trò quyết định giới tính nam (tinh hoàn phát triển) trong giai đoạn phát triển phôi?', opts: ['Gene SRY nằm trên nhiễm sắc thể giới tính Y.', 'Hormone estrogen trong cơ thể mẹ.', 'Số lượng nhiễm sắc thể thường trong tế bào.', 'Kích thước của tế bào trứng khi thụ tinh.'], ans: 0 },
+
+  // BÀI 4: DI TRUYỀN NGOÀI NHÂN
+  { topic: 'bai4', q: 'Di truyền gene ngoài nhân là sự di truyền của gene nằm ở:', opts: ['Nhân tế bào', 'NST thường', 'Tế bào chất (ti thể, lục lạp)', 'Trung thể'], ans: 2 },
+  { topic: 'bai4', q: 'Ở sinh vật nhân thực, gene ngoài nhân thường nằm trong:', opts: ['Nhân con', 'Ti thể và lục lạp', 'Ribosome', 'Màng sinh chất'], ans: 1 },
+  { topic: 'bai4', q: 'Di truyền gene ngoài nhân còn được gọi là:', opts: ['Di truyền nhân', 'Di truyền chéo', 'Di truyền tế bào chất', 'Di truyền liên kết'], ans: 2 },
+  { topic: 'bai4', q: 'Đặc điểm nổi bật của di truyền gene ngoài nhân là:', opts: ['Tuân theo quy luật Mendel', 'Đời con luôn có kiểu hình giống mẹ', 'Luôn phân li đồng đều', 'Luôn cho tỉ lệ 3 : 1'], ans: 1 },
+  { topic: 'bai4', q: 'Ở sinh vật nhân thực, tế bào chất của hợp tử chủ yếu do:', opts: ['Bố cung cấp', 'Mẹ cung cấp (qua tế bào trứng)', 'Cả bố và mẹ đóng góp ngang nhau', 'Môi trường quyết định'], ans: 1 },
+  { topic: 'bai4', q: 'Kiểu di truyền gene ngoài nhân còn gọi là di truyền:', opts: ['Theo dòng bố', 'Theo dòng mẹ', 'Trung gian', 'Trội – lặn'], ans: 1 },
+  { topic: 'bai4', q: 'Ví dụ kinh điển của di truyền gene ngoài nhân được Correns phát hiện là màu sắc lá ở cây:', opts: ['Đậu Hà Lan', 'Hoa phấn (Mirabilis jalapa)', 'Ngô', 'Lúa'], ans: 1 },
+  { topic: 'bai4', q: 'Trong di truyền gene ngoài nhân, kết quả phép lai thuận và phép lai nghịch khác nhau và phụ thuộc chủ yếu vào:', opts: ['giao tử của bố', 'giao tử của mẹ', 'môi trường', 'số lượng NST'], ans: 1 },
+  { topic: 'bai4', q: 'Gene ngoài nhân thường có cấu trúc DNA:', opts: ['Mạch đơn thẳng', 'Mạch kép thẳng', 'Mạch kép dạng vòng trần', 'Không có DNA'], ans: 2 },
+  { topic: 'bai4', q: 'Gene ngoài nhân nằm trong lục lạp của thực vật thường quy định tính trạng:', opts: ['Chiều cao thân', 'Màu sắc lá (xanh, trắng, khảm)', 'Nhóm máu', 'Giới tính'], ans: 1 },
+  { topic: 'bai4', q: 'Trong phép lai cây hoa phấn, nếu lấy hạt phấn từ cây lá xanh thụ phấn cho cây mẹ lá trắng thì đời con:', opts: ['Tất cả lá xanh', 'Tất cả lá trắng', '1/2 xanh, 1/2 trắng', '3/4 xanh, 1/4 trắng'], ans: 1 },
+  { topic: 'bai4', q: 'Trong phép lai cây hoa phấn, nếu lấy hạt phấn từ cây lá trắng thụ phấn cho cây mẹ lá xanh thì đời con:', opts: ['Tất cả lá xanh', 'Tất cả lá trắng', '1/2 xanh, 1/2 trắng', 'Phụ thuộc bố'], ans: 0 },
+  { topic: 'bai4', q: 'Trong di truyền gene ngoài nhân, vai trò của giao tử đực (tinh trùng/hạt phấn) thường:', opts: ['Quyết định hoàn toàn', 'Quyết định một nửa', 'Hầu như không đáng kể (chỉ truyền nhân)', 'Quyết định môi trường'], ans: 2 },
+  { topic: 'bai4', q: 'Đặc điểm nào sau đây đúng với tính trạng do gene ngoài nhân quy định?', opts: ['Luôn trội', 'Luôn lặn', 'Đời con luôn giống mẹ', 'Phân li độc lập'], ans: 2 },
+  { topic: 'bai4', q: 'Trong tế bào động vật và người, gene ngoài nhân chủ yếu nằm ở:', opts: ['Lục lạp', 'Ti thể', 'Nhân', 'Không bào'], ans: 1 },
+  { topic: 'bai4', q: 'Sự di truyền của gene ngoài nhân không tuân theo quy luật Mendel vì:', opts: ['Không phân li đồng đều như cặp NST tương đồng trong giảm phân', 'Chỉ có ở thực vật', 'Không nhân đôi được', 'Chỉ truyền qua tinh trùng'], ans: 0 },
+  { topic: 'bai4', q: 'Bệnh động kinh ở người do đột biến gene nằm trong ti thể gây ra sẽ di truyền theo quy luật nào?', opts: ['Người mẹ bị bệnh truyền cho 100% các con (cả trai và gái).', 'Người bố bị bệnh truyền cho 100% con trai.', 'Chỉ biểu hiện ở nam giới.', 'Phân li theo tỉ lệ 3 : 1.'], ans: 0 },
+  { topic: 'bai4', q: 'Đặc điểm nào KHÔNG phải của di truyền gene ngoài nhân?', opts: ['Không theo tỉ lệ Mendel', 'Phụ thuộc dòng mẹ', 'Do gene trong tế bào chất quy định', 'Các allele phân li độc lập và tổ hợp tự do'], ans: 3 },
+
+  // BÀI 5: MỐI QUAN HỆ KIỂU GENE – MÔI TRƯỜNG – KIỂU HÌNH
+  { topic: 'bai5', q: 'Kiểu hình của một cơ thể sinh vật là kết quả sự tương tác giữa:', opts: ['Kiểu gene và môi trường', 'Kiểu gene của bố và mẹ', 'NST thường và NST giới tính', 'Nhân tế bào và tế bào chất'], ans: 0 },
+  { topic: 'bai5', q: 'Tập hợp các kiểu hình của cùng một kiểu gene tương ứng với các môi trường khác nhau được gọi là:', opts: ['Mức phản ứng của kiểu gene', 'Thường biến', 'Đột biến gene', 'Biến dị tổ hợp'], ans: 0 },
+  { topic: 'bai5', q: 'Mức phản ứng của một kiểu gene do yếu tố nào sau đây quy định?', opts: ['Kiểu gene quy định (di truyền được)', 'Môi trường sống quy định', 'Chế độ dinh dưỡng quyết định', 'Thời tiết quyết định'], ans: 0 },
+  { topic: 'bai5', q: 'Hiện tượng cây hoa cẩm tú cầu (Hydrangea macrophylla) có cùng kiểu gene nhưng ra hoa màu xanh ở đất chua (pH thấp) và hoa màu hồng ở đất kiềm (pH cao) là ví dụ về:', opts: ['Sự mềm dẻo kiểu hình (thường biến)', 'Đột biến số lượng NST', 'Di truyền liên kết giới tính', 'Di truyền ngoài nhân'], ans: 0 },
+  { topic: 'bai5', q: 'Trong sản xuất nông nghiệp, muốn nâng cao năng suất vật nuôi, cây trồng đạt mức tối đa, người nông dân cần kết hợp:', opts: ['Chọn giống tốt (kiểu gene tốt) và chăm sóc kĩ thuật phù hợp (môi trường tối ưu)', 'Chỉ cần bón thật nhiều phân hóa học', 'Chỉ cần chọn giống đắt tiền mà không cần chăm sóc', 'Thay đổi liên tục môi trường sống'], ans: 0 },
+  { topic: 'bai5', q: 'Đặc điểm nào sau đây đúng với thường biến (sự mềm dẻo kiểu hình)?', opts: ['Không làm thay đổi kiểu gene nên không di truyền được', 'Làm biến đổi cấu trúc DNA', 'Xảy ra ngẫu nhiên, vô hướng', 'Luôn gây hại cho sinh vật'], ans: 0 },
+  { topic: 'bai5', q: 'Tính trạng nào sau đây thường có mức phản ứng hẹp (ít chịu ảnh hưởng của môi trường)?', opts: ['Tỉ lệ bơ trong sữa bò, nhóm máu ở người', 'Sản lượng sữa bò mỗi ngày', 'Năng suất lúa trên một hecta', 'Cân nặng của lợn nuôi'], ans: 0 },
+  { topic: 'bai5', q: 'Ở thỏ Himalaya, bộ lông trắng muốt trên toàn thân nhưng ở các đầu mút cơ thể (tai, bàn chân, đuôi, mõm) lại có lông đen là do:', opts: ['Nhiệt độ ở các đầu mút thấp hơn thân nên enzyme tổng hợp sắc tố melanin hoạt động được', 'Các đầu mút bị đột biến gene', 'Ánh sáng mặt trời chiếu trực tiếp vào tai và chân', 'Thỏ thiếu chất dinh dưỡng'], ans: 0 }
+];
+
+const TF_DATA = [
+  // BÀI 1
+  {
+    topic: 'bai1',
+    intro: 'Khi đề cập đến quy luật phân li của Mendel, các ý sau đây đúng hay sai?',
+    items: [
+      { text: 'a) Quy luật phân li do Mendel phát hiện trên đối tượng đậu Hà Lan.', ans: true },
+      { text: 'b) Theo quy luật phân li, mỗi tính trạng do hai cặp gene không allele cùng quy định.', ans: false },
+      { text: 'c) Các allele trong cặp phân li đồng đều về các giao tử trong quá trình giảm phân.', ans: true },
+      { text: 'd) Trong phép lai một cặp tính trạng trội hoàn toàn (Aa × Aa), đời F₂ có tỉ lệ kiểu hình 3 Trội : 1 Lặn.', ans: true }
+    ]
+  },
+  {
+    topic: 'bai1',
+    intro: 'Xét phép lai một cặp tính trạng ở đậu Hà Lan (A: thân cao trội hoàn toàn so với a: thân thấp), các nhận định sau đây đúng hay sai?',
+    items: [
+      { text: 'a) Kiểu gene Aa là kiểu gene dị hợp, biểu hiện kiểu hình thân cao.', ans: true },
+      { text: 'b) Khi lai P thuần chủng (AA × aa), tính trạng lặn thân thấp biểu hiện ngay ở đời F₁.', ans: false },
+      { text: 'c) Phép lai P: AA × aa cho đời con F₁ đồng nhất 100% kiểu gene Aa.', ans: true },
+      { text: 'd) Cho F₁ tự thụ phấn (Aa × Aa), đời F₂ thu được 3 loại kiểu gene khác nhau với tỉ lệ 1AA : 2Aa : 1aa.', ans: true }
+    ]
+  },
+  {
+    topic: 'bai1',
+    intro: 'Khi nói về cơ sở tế bào học và điều kiện nghiệm đúng của quy luật phân li Mendel, các ý sau đây đúng hay sai?',
+    items: [
+      { text: 'a) Quy luật phân li có cơ sở tế bào học là sự phân li của cặp NST tương đồng trong giảm phân.', ans: true },
+      { text: 'b) Trong giảm phân bình thường, hai allele của cùng một cặp luôn đi cùng nhau về một giao tử.', ans: false },
+      { text: 'c) Ở đời F₂ của phép lai Aa × Aa (trội hoàn toàn), kiểu hình trội chiếm tỉ lệ 75% (đa số).', ans: true },
+      { text: 'd) Kiểu gene đồng hợp là kiểu gene chứa hai allele giống nhau (ví dụ AA hoặc aa).', ans: true }
+    ]
+  },
+
+  // BÀI 2
+  {
+    topic: 'bai2',
+    intro: 'Khi tìm hiểu về hiện tượng mở rộng học thuyết Mendel (trội không hoàn toàn và đồng trội), các ý sau đây đúng hay sai?',
+    items: [
+      { text: 'a) Ở cây hoa phấn, phép lai giữa hai cây hoa hồng (Dd × Dd) cho đời con có tỉ lệ kiểu gene trùng với tỉ lệ kiểu hình là 1 : 2 : 1.', ans: true },
+      { text: 'b) Trong di truyền trội không hoàn toàn, phép lai phân tích cá thể mang tính trạng trung gian luôn cho 100% đồng tính.', ans: false },
+      { text: 'c) Hệ nhóm máu ABO ở người là ví dụ điển hình cho hiện tượng đồng trội (giữa allele Iᴬ và Iᴮ) kết hợp với trội lặn hoàn toàn.', ans: true },
+      { text: 'd) Cặp vợ chồng có nhóm máu A (IᴬIᴼ) và nhóm máu B (IᴮIᴼ) có thể sinh con mang đủ 4 nhóm máu A, B, AB, O.', ans: true }
+    ]
+  },
+
+  // BÀI 3
+  {
+    topic: 'bai3',
+    intro: 'Các ý sau đây đúng hay sai khi đề cập đến nhiễm sắc thể giới tính và cơ chế xác định giới tính ở người?',
+    items: [
+      { text: 'a) NST giới tính tham gia xác định giới tính và có thể mang gene quy định tính trạng thường.', ans: true },
+      { text: 'b) Nữ giới ở người bình thường có cặp NST giới tính là XY, còn nam giới là XX.', ans: false },
+      { text: 'c) Ở người, loại tinh trùng của bố (mang X hay Y) thụ tinh với trứng sẽ quyết định giới tính thai nhi.', ans: true },
+      { text: 'd) NST giới tính Y có kích thước lớn và mang nhiều gene hơn NST giới tính X.', ans: false }
+    ]
+  },
+  {
+    topic: 'bai3',
+    intro: 'Các ý sau đây đúng hay sai khi đề cập đến di truyền liên kết với giới tính trên NST X?',
+    items: [
+      { text: 'a) Gene nằm trên vùng không tương đồng của NST X không có allele tương ứng trên NST Y.', ans: true },
+      { text: 'b) Tính trạng lặn liên kết với NST X thường dễ biểu hiện thành kiểu hình ở nam giới hơn nữ giới.', ans: true },
+      { text: 'c) Nữ giới chỉ cần mang 1 allele lặn trên NST X (XᴬXᵃ) là đã biểu hiện bệnh mù màu.', ans: false },
+      { text: 'd) Bệnh mù màu đỏ – xanh lục và bệnh máu khó đông ở người đều do gene lặn nằm trên NST X quy định.', ans: true }
+    ]
+  },
+  {
+    topic: 'bai3',
+    intro: 'Các ý sau đây đúng hay sai khi đề cập đến sự di truyền của gene trên NST Y và cơ chế truyền NST giới tính?',
+    items: [
+      { text: 'a) Gene nằm trên vùng không tương đồng của NST Y chỉ truyền trực tiếp từ bố cho con trai.', ans: true },
+      { text: 'b) Di truyền liên kết với NST Y được gọi là hiện tượng di truyền chéo.', ans: false },
+      { text: 'c) Trong gia đình bình thường, người con trai luôn nhận NST Y từ bố và nhận NST X từ mẹ.', ans: true },
+      { text: 'd) Người con gái nhận một NST X từ bố và một NST X từ mẹ.', ans: true }
+    ]
+  },
+
+  // BÀI 4
+  {
+    topic: 'bai4',
+    intro: 'Khi nói về di truyền gene ngoài nhân (di truyền tế bào chất), các ý sau đây đúng hay sai?',
+    items: [
+      { text: 'a) Gene ngoài nhân nằm trong các bào quan ti thể và lục lạp, có dạng DNA vòng.', ans: true },
+      { text: 'b) Kết quả phép lai thuận và phép lai nghịch trong di truyền ngoài nhân luôn giống nhau.', ans: false },
+      { text: 'c) Đời con luôn có kiểu hình giống mẹ vì hợp tử nhận tế bào chất chủ yếu từ giao tử của mẹ.', ans: true },
+      { text: 'd) Ở người, nếu mẹ mắc bệnh do đột biến gene ti thể thì 100% các con sinh ra (cả trai và gái) đều mắc bệnh.', ans: true }
+    ]
+  },
+
+  // BÀI 5
+  {
+    topic: 'bai5',
+    intro: 'Khi đề cập đến mối quan hệ giữa kiểu gene, môi trường và kiểu hình, các ý sau đây đúng hay sai?',
+    items: [
+      { text: 'a) Kiểu hình là kết quả của sự tương tác giữa kiểu gene và điều kiện môi trường.', ans: true },
+      { text: 'b) Thường biến (sự mềm dẻo kiểu hình) làm biến đổi cấu trúc kiểu gene nên di truyền được cho đời sau.', ans: false },
+      { text: 'c) Mức phản ứng là tập hợp các kiểu hình của cùng một kiểu gene tương ứng với các môi trường khác nhau.', ans: true },
+      { text: 'd) Các tính trạng chất lượng (như nhóm máu, tỉ lệ bơ trong sữa) thường có mức phản ứng rộng.', ans: false }
+    ]
+  }
+];
+
+const SA_DATA = [
+  // BÀI 1
+  {
+    topic: 'bai1',
+    q: 'Có bao nhiêu ý đúng về quy luật phân li của Mendel?',
+    statements: [
+      '1. Do Mendel phát hiện thông qua thí nghiệm trên đậu Hà Lan.',
+      '2. Áp dụng cho sự di truyền của 1 cặp tính trạng.',
+      '3. Ở đời F₂ (trội hoàn toàn) có tỉ lệ kiểu hình 3 trội : 1 lặn.',
+      '4. Các allele trong cặp phân li đồng đều trong giảm phân.',
+      '5. Đời F₁ đồng tính 100% kiểu hình trội khi lai P thuần chủng tương phản.'
+    ],
+    ans: '5'
+  },
+  {
+    topic: 'bai1',
+    q: 'Có bao nhiêu ý đúng về kiểu gene Aa?',
+    statements: [
+      '1. Là kiểu gene dị hợp.',
+      '2. Khi giảm phân bình thường sẽ cho 2 loại giao tử với tỉ lệ bằng nhau.',
+      '3. Luôn biểu hiện tính trạng lặn.',
+      '4. Biểu hiện tính trạng trội (nếu trội hoàn toàn).',
+      '5. Chứa 2 allele khác nhau của cùng một gene.'
+    ],
+    ans: '4'
+  },
+  {
+    topic: 'bai1',
+    q: 'Có bao nhiêu ý đúng về khái niệm Allele?',
+    statements: [
+      '1. Là các trạng thái khác nhau của cùng một gene.',
+      '2. Tồn tại thành từng cặp trên cặp NST tương đồng ở tế bào lưỡng bội.',
+      '3. Phân li đồng đều về các giao tử khi giảm phân bình thường.',
+      '4. Luôn biểu hiện đồng thời cả hai allele ra kiểu hình trong mọi trường hợp.',
+      '5. Tham gia quy định tính trạng của cơ thể.'
+    ],
+    ans: '4'
+  },
+  {
+    topic: 'bai1',
+    q: 'Ở đậu Hà Lan, allele A quy định hoa đỏ trội hoàn toàn so với allele a quy định hoa trắng. Xét 6 phép lai sau: (1) AA × AA; (2) AA × Aa; (3) AA × aa; (4) Aa × Aa; (5) Aa × aa; (6) aa × aa. Có bao nhiêu phép lai cho đời con F₁ đồng nhất 100% hoa đỏ?',
+    statements: [
+    ],
+    ans: '3'
+  },
+
+  // BÀI 2
+  {
+    topic: 'bai2',
+    q: 'Xét sự di truyền hệ nhóm máu ABO ở người (Iᴬ, Iᴮ đồng trội và trội hoàn toàn so với Iᴼ). Có bao nhiêu phát biểu sau đây đúng?',
+    statements: [
+      '1. Người nhóm máu AB chỉ có duy nhất một kiểu gene là IᴬIᴮ.',
+      '2. Người nhóm máu O có kiểu gene đồng hợp lặn IᴼIᴼ.',
+      '3. Trong quần thể người có tối đa 6 kiểu gene quy định 4 loại nhóm máu.',
+      '4. Bố nhóm máu AB kết hôn với mẹ nhóm máu O có thể sinh con nhóm máu O.',
+      '5. Bố và mẹ đều có nhóm máu A (IᴬIᴼ) có thể sinh con có nhóm máu O.'
+    ],
+    ans: '4'
+  },
+
+  // BÀI 3
+  {
+    topic: 'bai3',
+    q: 'Có bao nhiêu ý đúng về NST giới tính?',
+    statements: [
+      '1. Tham gia xác định giới tính của cơ thể.',
+      '2. Cặp NST giới tính thường khác nhau giữa hai giới đực và cái.',
+      '3. NST X và NST Y luôn giống nhau hoàn toàn về kích thước và số lượng gene.',
+      '4. Gồm cặp XX (nữ) và XY (nam) ở người.',
+      '5. Có thể mang gene quy định tính trạng thường (như mù màu, máu khó đông).'
+    ],
+    ans: '4'
+  },
+  {
+    topic: 'bai3',
+    q: 'Có bao nhiêu ý đúng về gene nằm trên vùng không tương đồng của NST Y?',
+    statements: [
+      '1. Chỉ có ở giới nam (XY) ở người.',
+      '2. Có khả năng truyền trực tiếp từ bố sang tất cả con trai.',
+      '3. Đôi khi có trường hợp bố truyền gene trên Y cho con gái.',
+      '4. Hiện tượng di truyền này gọi là di truyền thẳng.',
+      '5. NST Y kích thước nhỏ nên mang rất ít gene.'
+    ],
+    ans: '4'
+  },
+  {
+    topic: 'bai3',
+    q: 'Có bao nhiêu ý đúng về cơ chế xác định giới tính ở người?',
+    statements: [
+      '1. Do cặp NST giới tính quyết định.',
+      '2. Do loại giao tử của mẹ (trứng) quyết định.',
+      '3. Do loại giao tử của bố (tinh trùng mang X hoặc Y) quyết định.',
+      '4. Người nam bình thường có cặp NST giới tính là XY.',
+      '5. Người nữ bình thường có cặp NST giới tính là XX.'
+    ],
+    ans: '4'
+  },
+  {
+    topic: 'bai3',
+    q: 'Có bao nhiêu ý đúng về bệnh do gene lặn nằm trên vùng không tương đồng của NST X quy định ở người?',
+    statements: [
+      '1. Nam giới dễ mắc bệnh hơn nữ giới.',
+      '2. Nữ giới chỉ biểu hiện bệnh khi mang 2 allele lặn đồng hợp (XᵃXᵃ).',
+      '3. Có hiện tượng di truyền chéo (ông ngoại truyền cho cháu trai qua mẹ).',
+      '4. Bệnh luôn biểu hiện ngay ở đời F₁ trong mọi phép lai.',
+      '5. Ví dụ điển hình là bệnh máu khó đông và mù màu đỏ – xanh lục.'
+    ],
+    ans: '4'
+  },
+
+  // BÀI 4
+  {
+    topic: 'bai4',
+    q: 'Có bao nhiêu ý đúng về di truyền gene ngoài nhân (di truyền tế bào chất)?',
+    statements: [
+      '1. Gene ngoài nhân nằm trong ti thể và lục lạp.',
+      '2. Kết quả phép lai luôn phụ thuộc vào dòng mẹ (tế bào chất của trứng).',
+      '3. Tuân theo quy luật phân li độc lập của Mendel.',
+      '4. Không có sự phân chia đồng đều tế bào chất cho các tế bào con như NST.',
+      '5. DNA ngoài nhân thường có cấu trúc mạch kép dạng vòng.'
+    ],
+    ans: '4'
+  },
+
+  // BÀI 5
+  {
+    topic: 'bai5',
+    q: 'Có bao nhiêu ý đúng về mối quan hệ kiểu gene – môi trường?',
+    statements: [
+      '1. Kiểu hình do sự tương tác giữa kiểu gene và môi trường quyết định.',
+      '2. Môi trường làm thay đổi trực tiếp cấu trúc kiểu gene của sinh vật.',
+      '3. Kiểu gene quy định giới hạn năng suất (mức phản ứng) của sinh vật.',
+      '4. Môi trường tác động có thể làm thay đổi kiểu hình (thường biến).',
+      '5. Kiểu hình hoàn toàn không phụ thuộc vào môi trường sống.'
+    ],
+    ans: '3'
+  },
+  {
+    topic: 'bai5',
+    q: 'Có bao nhiêu ý đúng về vai trò của môi trường đối với sự biểu hiện tính trạng?',
+    statements: [
+      '1. Có ảnh hưởng trực tiếp đến sự biểu hiện của gene ra kiểu hình.',
+      '2. Không làm thay đổi kiểu gene của cơ thể trong thường biến.',
+      '3. Có thể làm thay đổi kiểu hình trong phạm vi mức phản ứng.',
+      '4. Trực tiếp tạo ra các gene đột biến có lợi theo ý muốn.',
+      '5. Ảnh hưởng rõ rệt đến sự sinh trưởng, phát triển ở động vật và con người.'
+    ],
+    ans: '4'
+  }
+];
+
+let state = {
+  screen: 'home',
+  mode: 'mcq', // 'mcq' | 'tf' | 'sa' | 'exam'
+  topicId: null,
+  questions: [],
+  answers: {},
+  locked: {},
+  examSubmitted: false,
+  timer: null,
+  timeLeft: 45 * 60
+};
+
+function setScreen(name) {
+  state.screen = name;
+  document.getElementById('view-home').classList.toggle('hidden', name !== 'home');
+  document.getElementById('view-lessons').classList.toggle('hidden', name !== 'lessons');
+  document.getElementById('view-quiz').classList.toggle('hidden', name !== 'quiz');
+  document.getElementById('btn-back').classList.toggle('hidden', name === 'home');
+  document.getElementById('bottom-bar').classList.toggle('hidden', name !== 'quiz');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  stopTimer();
+  setScreen('home');
+}
+
+function goBack() {
+  stopTimer();
+  if (state.screen === 'quiz' && state.mode !== 'exam') {
+    openLessons(state.mode);
+  } else {
+    goHome();
+  }
+}
+
+function openLessons(mode) {
+  state.mode = mode;
+  const titles = {
+    mcq: 'Trắc nghiệm • Chọn bài ôn tập',
+    tf: 'Đúng / Sai • Chọn bài ôn tập',
+    sa: 'Trả lời ngắn • Chọn bài ôn tập'
+  };
+  document.getElementById('lesson-head').textContent = titles[mode];
+
+  const list = document.getElementById('lesson-list');
+  list.innerHTML = '';
+
+  TOPICS.forEach(t => {
+    let count = 0;
+    if (mode === 'mcq') count = MCQ_DATA.filter(q => q.topic === t.id).length;
+    else if (mode === 'tf') count = TF_DATA.filter(q => q.topic === t.id).length;
+    else if (mode === 'sa') count = SA_DATA.filter(q => q.topic === t.id).length;
+    if (count === 0) return;
+
+    const row = document.createElement('div');
+    row.className = 'lesson-row';
+    row.innerHTML = `
+      <div>
+        <div class="lesson-code ${mode === 'tf' ? 'tf' : (mode === 'sa' ? 'sa' : '')}">${t.code}</div>
+        <div class="lesson-name">${t.name}</div>
+      </div>
+      <div class="lesson-count">${count} câu</div>
+    `;
+    row.onclick = () => startTopicPractice(mode, t.id);
+    list.appendChild(row);
+  });
+
+  setScreen('lessons');
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startTopicPractice(mode, topicId) {
+  stopTimer();
+  state.mode = mode;
+  state.topicId = topicId;
+  state.answers = {};
+  state.locked = {};
+  state.examSubmitted = false;
+
+  const tObj = TOPICS.find(t => t.id === topicId);
+  document.getElementById('quiz-head').textContent = `${tObj.code}: ${tObj.name}`;
+  document.getElementById('timer-box').classList.add('hidden');
+  const submitBtn = document.getElementById('btn-submit');
+  submitBtn.classList.remove('hidden');
+  submitBtn.disabled = false;
+  submitBtn.style.opacity = '1';
+
+  if (mode === 'mcq') {
+    state.questions = shuffle(MCQ_DATA.filter(q => q.topic === topicId)).map(q => ({ type: 'mcq', data: q }));
+  } else if (mode === 'tf') {
+    state.questions = shuffle(TF_DATA.filter(q => q.topic === topicId)).map(q => ({ type: 'tf', data: q }));
+  } else if (mode === 'sa') {
+    state.questions = shuffle(SA_DATA.filter(q => q.topic === topicId)).map(q => ({ type: 'sa', data: q }));
+  }
+
+  renderQuiz();
+  setScreen('quiz');
+}
+
+// ĐỀ KIỂM TRA 45 PHÚT: 22 TRẮC NGHIỆM + 4 ĐÚNG SAI + 6 TRẢ LỜI NGẮN
+function startExam45() {
+  stopTimer();
+  state.mode = 'exam';
+  state.topicId = null;
+  state.answers = {};
+  state.locked = {};
+  state.examSubmitted = false;
+
+  document.getElementById('quiz-head').textContent = 'Đề thi thử 45 phút';
+  document.getElementById('timer-box').classList.remove('hidden');
+  const submitBtn = document.getElementById('btn-submit');
+  submitBtn.classList.remove('hidden');
+  submitBtn.disabled = false;
+  submitBtn.style.opacity = '1';
+
+  // Lấy 22 câu trắc nghiệm rải đều các bài
+  let mcqs = [
+    ...shuffle(MCQ_DATA.filter(q => q.topic === 'bai1')).slice(0, 7),
+    ...shuffle(MCQ_DATA.filter(q => q.topic === 'bai2')).slice(0, 4),
+    ...shuffle(MCQ_DATA.filter(q => q.topic === 'bai3')).slice(0, 5),
+    ...shuffle(MCQ_DATA.filter(q => q.topic === 'bai4')).slice(0, 4),
+    ...shuffle(MCQ_DATA.filter(q => q.topic === 'bai5')).slice(0, 2)
+  ];
+  mcqs = shuffle(mcqs);
+
+  // Lấy 4 câu Đúng / Sai
+  const tfs = shuffle(TF_DATA).slice(0, 4);
+
+  // Lấy 6 câu Trả lời ngắn
+  const sas = shuffle(SA_DATA).slice(0, 6);
+
+  state.questions = [
+    ...mcqs.map(q => ({ type: 'mcq', data: q })),
+    ...tfs.map(q => ({ type: 'tf', data: q })),
+    ...sas.map(q => ({ type: 'sa', data: q }))
+  ];
+
+  renderQuiz();
+  startTimer();
+  setScreen('quiz');
+}
+
+function resetCurrent() {
+  if (state.mode === 'exam') startExam45();
+  else startTopicPractice(state.mode, state.topicId);
+}
+
+function startTimer() {
+  state.timeLeft = 45 * 60;
+  updateTimer();
+  state.timer = setInterval(() => {
+    state.timeLeft--;
+    updateTimer();
+    if (state.timeLeft <= 0) {
+      stopTimer();
+      submitExam();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+}
+
+function updateTimer() {
+  const m = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
+  const s = String(state.timeLeft % 60).padStart(2, '0');
+  document.getElementById('timer-box').textContent = `${m}:${s}`;
+}
+
+function getTopicCode(id) {
+  const found = TOPICS.find(t => t.id === id);
+  return found ? found.code : '';
+}
+
+function renderQuiz() {
+  const scoreArea = document.getElementById('score-area');
+  scoreArea.classList.add('hidden');
+  scoreArea.innerHTML = '';
+
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  let mcqNum = 0, tfNum = 0, saNum = 0;
+
+  state.questions.forEach((item, idx) => {
+    if (state.mode === 'exam' && idx === 0) {
+      const d1 = document.createElement('div');
+      d1.className = 'part-divider';
+      d1.textContent = 'Phần I • Trắc nghiệm nhiều lựa chọn (22 câu)';
+      container.appendChild(d1);
+    }
+    if (state.mode === 'exam' && idx === 22) {
+      const d2 = document.createElement('div');
+      d2.className = 'part-divider';
+      d2.textContent = 'Phần II • Trắc nghiệm Đúng / Sai (4 câu)';
+      container.appendChild(d2);
+    }
+    if (state.mode === 'exam' && idx === 26) {
+      const d3 = document.createElement('div');
+      d3.className = 'part-divider';
+      d3.textContent = 'Phần III • Trắc nghiệm Trả lời ngắn (6 câu)';
+      container.appendChild(d3);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+
+    if (item.type === 'mcq') {
+      mcqNum++;
+      const q = item.data;
+      const letters = ['A', 'B', 'C', 'D'];
+      const optsHtml = q.opts.map((o, i) => `
+        <div class="opt-item" id="opt_${idx}_${i}" onclick="onSelectMcq(${idx}, ${i})">
+          <div class="opt-key">${letters[i]}</div>
+          <div>${o}</div>
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-badge">${getTopicCode(q.topic)}</span>
+          <span class="q-status" id="qstat_${idx}"></span>
+        </div>
+        <div class="q-title">Câu ${mcqNum}. ${q.q}</div>
+        <div class="opts">${optsHtml}</div>
+      `;
+    } else if (item.type === 'tf') {
+      tfNum++;
+      const q = item.data;
+      const itemsHtml = q.items.map((sub, sIdx) => `
+        <div class="tf-item">
+          <div class="tf-text">${sub.text}</div>
+          <div class="tf-controls">
+            <button class="tf-btn" id="tfbtn_${idx}_${sIdx}_1" onclick="onSelectTf(${idx}, ${sIdx}, true)">Đúng</button>
+            <button class="tf-btn" id="tfbtn_${idx}_${sIdx}_0" onclick="onSelectTf(${idx}, ${sIdx}, false)">Sai</button>
+            <span class="tf-msg hidden" id="tfmsg_${idx}_${sIdx}"></span>
+          </div>
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-badge">${getTopicCode(q.topic)}</span>
+          <span style="font-size:0.8rem;color:var(--text-2);font-weight:600">Câu ${tfNum}</span>
+        </div>
+        <div class="q-title">Câu ${tfNum}. ${q.intro}</div>
+        <div>${itemsHtml}</div>
+      `;
+    } else if (item.type === 'sa') {
+      saNum++;
+      const q = item.data;
+      const stHtml = q.statements.map(s => `<div>${s}</div>`).join('');
+      const checkBtnHtml = state.mode === 'sa'
+        ? `<button class="sa-check-btn" id="sabtn_${idx}" onclick="onCheckSa(${idx})">Kiểm tra</button>`
+        : '';
+
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-badge">${getTopicCode(q.topic)}</span>
+          <span class="q-status" id="qstat_${idx}"></span>
+        </div>
+        <div class="q-title">Câu ${saNum}. ${q.q}</div>
+        <div class="sa-list">${stHtml}</div>
+        <div class="sa-box">
+          <input type="text" inputmode="numeric" class="sa-input" id="sainp_${idx}" placeholder="Nhập số..." oninput="onInputSa(${idx})" onkeydown="if(event.key==='Enter' && '${state.mode}'==='sa') onCheckSa(${idx})">
+          ${checkBtnHtml}
+          <span class="sa-feedback hidden" id="safb_${idx}"></span>
+        </div>
+      `;
+    }
+    container.appendChild(card);
+  });
+
+  updateBottomBar();
+}
+
+function onSelectMcq(idx, optIdx) {
+  if (state.mode === 'mcq') {
+    if (state.locked[idx]) return;
+    state.locked[idx] = true;
+    state.answers[idx] = optIdx;
+
+    const correctAns = state.questions[idx].data.ans;
+    const isRight = optIdx === correctAns;
+
+    for (let i = 0; i < 4; i++) {
+      const el = document.getElementById(`opt_${idx}_${i}`);
+      el.classList.add('locked');
+      if (i === correctAns) el.classList.add('is-correct');
+      else if (i === optIdx) el.classList.add('is-wrong');
+      else el.classList.add('dimmed');
+    }
+
+    const stat = document.getElementById(`qstat_${idx}`);
+    stat.className = 'q-status ' + (isRight ? 'ok' : 'err');
+    stat.textContent = isRight ? '✓ Chính xác' : '✗ Sai rồi';
+    updateBottomBar();
+  } else {
+    if (state.examSubmitted) return;
+    state.answers[idx] = optIdx;
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(`opt_${idx}_${i}`).classList.toggle('exam-picked', i === optIdx);
+    }
+    updateBottomBar();
+  }
+}
+
+function onSelectTf(idx, sIdx, val) {
+  const lockKey = `${idx}_${sIdx}`;
+  if (state.mode === 'tf') {
+    if (state.locked[lockKey]) return;
+    state.locked[lockKey] = true;
+    if (!state.answers[idx]) state.answers[idx] = {};
+    state.answers[idx][sIdx] = val;
+
+    const correctVal = state.questions[idx].data.items[sIdx].ans;
+    const isRight = val === correctVal;
+
+    const bTrue = document.getElementById(`tfbtn_${idx}_${sIdx}_1`);
+    const bFalse = document.getElementById(`tfbtn_${idx}_${sIdx}_0`);
+    const msg = document.getElementById(`tfmsg_${idx}_${sIdx}`);
+
+    bTrue.classList.add('locked');
+    bFalse.classList.add('locked');
+
+    if (correctVal === true) bTrue.classList.add('res-ok');
+    else if (val === true) bTrue.classList.add('res-err');
+
+    if (correctVal === false) bFalse.classList.add('res-ok');
+    else if (val === false) bFalse.classList.add('res-err');
+
+    msg.classList.remove('hidden');
+    if (isRight) {
+      msg.className = 'tf-msg ok';
+      msg.textContent = '✓ Chính xác';
+    } else {
+      msg.className = 'tf-msg err';
+      msg.textContent = `✗ Đáp án: ${correctVal ? 'Đúng' : 'Sai'}`;
+    }
+    updateBottomBar();
+  } else {
+    if (state.examSubmitted) return;
+    if (!state.answers[idx]) state.answers[idx] = {};
+    state.answers[idx][sIdx] = val;
+
+    document.getElementById(`tfbtn_${idx}_${sIdx}_1`).className = 'tf-btn' + (val === true ? ' exam-sel-t' : '');
+    document.getElementById(`tfbtn_${idx}_${sIdx}_0`).className = 'tf-btn' + (val === false ? ' exam-sel-f' : '');
+    updateBottomBar();
+  }
+}
+
+function onInputSa(idx) {
+  if (state.examSubmitted || state.locked[idx]) return;
+  const val = document.getElementById(`sainp_${idx}`).value.trim();
+  if (val === '') delete state.answers[idx];
+  else state.answers[idx] = val;
+  updateBottomBar();
+}
+
+function onCheckSa(idx) {
+  if (state.locked[idx]) return;
+  const inp = document.getElementById(`sainp_${idx}`);
+  const val = inp.value.trim().replace(',', '.');
+  if (!val) { inp.focus(); return; }
+
+  state.locked[idx] = true;
+  state.answers[idx] = val;
+  inp.disabled = true;
+
+  const btn = document.getElementById(`sabtn_${idx}`);
+  if (btn) { btn.disabled = true; btn.style.opacity = '0.5'; }
+
+  const correctAns = state.questions[idx].data.ans;
+  const isRight = val === correctAns;
+
+  inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+  const fb = document.getElementById(`safb_${idx}`);
+  fb.classList.remove('hidden');
+  if (isRight) {
+    fb.className = 'sa-feedback ok';
+    fb.textContent = '✓ Chính xác';
+  } else {
+    fb.className = 'sa-feedback err';
+    fb.textContent = `✗ Đáp án đúng: ${correctAns}`;
+  }
+  updateBottomBar();
+}
+
+function updateBottomBar() {
+  const textEl = document.getElementById('progress-text');
+
+  if (state.mode === 'mcq') {
+    const total = state.questions.length;
+    const done = Object.keys(state.locked).length;
+    let right = 0;
+    state.questions.forEach((item, idx) => {
+      if (state.locked[idx] && state.answers[idx] === item.data.ans) right++;
+    });
+    textEl.textContent = `Đã làm: ${done}/${total} • Đúng: ${right}`;
+  } else if (state.mode === 'tf') {
+    const totalSub = state.questions.length * 4;
+    const doneSub = Object.keys(state.locked).length;
+    let rightSub = 0;
+    state.questions.forEach((item, idx) => {
+      item.data.items.forEach((sub, sIdx) => {
+        if (state.locked[`${idx}_${sIdx}`] && state.answers[idx][sIdx] === sub.ans) rightSub++;
+      });
+    });
+    textEl.textContent = `Đã làm: ${doneSub}/${totalSub} ý • Đúng: ${rightSub}`;
+  } else if (state.mode === 'sa') {
+    const total = state.questions.length;
+    const done = Object.keys(state.locked).length;
+    let right = 0;
+    state.questions.forEach((item, idx) => {
+      if (state.locked[idx] && state.answers[idx] === item.data.ans) right++;
+    });
+    textEl.textContent = `Đã làm: ${done}/${total} • Đúng: ${right}`;
+  } else {
+    let done = 0;
+    state.questions.forEach((item, idx) => {
+      if (item.type === 'mcq') {
+        if (state.answers[idx] !== undefined) done++;
+      } else if (item.type === 'tf') {
+        if (state.answers[idx] && Object.keys(state.answers[idx]).length === 4) done++;
+      } else if (item.type === 'sa') {
+        if (state.answers[idx] !== undefined && state.answers[idx] !== '') done++;
+      }
+    });
+    textEl.textContent = `Đã làm: ${done}/${state.questions.length}`;
+  }
+}
+
+function submitExam() {
+  if (state.examSubmitted) return;
+  state.examSubmitted = true;
+  stopTimer();
+
+  const submitBtn = document.getElementById('btn-submit');
+  submitBtn.disabled = true;
+  submitBtn.style.opacity = '0.45';
+
+  if (state.mode === 'mcq') {
+    const total = state.questions.length;
+    let right = 0;
+    state.questions.forEach((item, idx) => {
+      const chosen = state.answers[idx];
+      const ans = item.data.ans;
+      if (state.locked[idx] && chosen === ans) right++;
+      if (!state.locked[idx]) {
+        state.locked[idx] = true;
+        for (let i = 0; i < 4; i++) {
+          const el = document.getElementById(`opt_${idx}_${i}`);
+          el.classList.add('locked');
+          if (i === ans) el.classList.add('is-correct');
+          else el.classList.add('dimmed');
+        }
+        const stat = document.getElementById(`qstat_${idx}`);
+        stat.className = 'q-status err';
+        stat.textContent = '• Chưa chọn';
+      }
+    });
+    const score = ((right / total) * 10).toFixed(2);
+    const scoreArea = document.getElementById('score-area');
+    scoreArea.classList.remove('hidden');
+    scoreArea.innerHTML = `<div class="score-box"><div class="score-big">${score} / 10 điểm</div><div class="score-sub">Đúng ${right}/${total} câu</div></div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if (state.mode === 'tf') {
+    const totalSub = state.questions.length * 4;
+    let rightSub = 0;
+    state.questions.forEach((item, idx) => {
+      item.data.items.forEach((sub, sIdx) => {
+        const lockKey = `${idx}_${sIdx}`;
+        if (state.locked[lockKey] && state.answers[idx][sIdx] === sub.ans) {
+          rightSub++;
+        } else if (!state.locked[lockKey]) {
+          state.locked[lockKey] = true;
+          const bTrue = document.getElementById(`tfbtn_${idx}_${sIdx}_1`);
+          const bFalse = document.getElementById(`tfbtn_${idx}_${sIdx}_0`);
+          const msg = document.getElementById(`tfmsg_${idx}_${sIdx}`);
+          bTrue.className = 'tf-btn locked' + (sub.ans === true ? ' res-ok' : '');
+          bFalse.className = 'tf-btn locked' + (sub.ans === false ? ' res-ok' : '');
+          msg.classList.remove('hidden');
+          msg.className = 'tf-msg err';
+          msg.textContent = `• Chưa chọn (Đáp án: ${sub.ans ? 'Đúng' : 'Sai'})`;
+        }
+      });
+    });
+    const score = ((rightSub / totalSub) * 10).toFixed(2);
+    const scoreArea = document.getElementById('score-area');
+    scoreArea.classList.remove('hidden');
+    scoreArea.innerHTML = `<div class="score-box"><div class="score-big">${score} / 10 điểm</div><div class="score-sub">Đúng ${rightSub}/${totalSub} ý</div></div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if (state.mode === 'sa') {
+    const total = state.questions.length;
+    let right = 0;
+    state.questions.forEach((item, idx) => {
+      if (!state.locked[idx]) {
+        const inp = document.getElementById(`sainp_${idx}`);
+        const val = inp.value.trim().replace(',', '.');
+        state.locked[idx] = true;
+        state.answers[idx] = val;
+        inp.disabled = true;
+        const btn = document.getElementById(`sabtn_${idx}`);
+        if (btn) { btn.disabled = true; btn.style.opacity = '0.5'; }
+        const correctAns = item.data.ans;
+        const ok = val === correctAns;
+        if (ok) right++;
+        inp.classList.add(ok ? 'is-correct' : 'is-wrong');
+        const fb = document.getElementById(`safb_${idx}`);
+        fb.classList.remove('hidden');
+        fb.className = 'sa-feedback ' + (ok ? 'ok' : 'err');
+        fb.textContent = ok ? '✓ Chính xác' : `✗ Đáp án đúng: ${correctAns}`;
+      } else if (state.answers[idx] === item.data.ans) {
+        right++;
+      }
+    });
+    const score = ((right / total) * 10).toFixed(2);
+    const scoreArea = document.getElementById('score-area');
+    scoreArea.classList.remove('hidden');
+    scoreArea.innerHTML = `<div class="score-box"><div class="score-big">${score} / 10 điểm</div><div class="score-sub">Đúng ${right}/${total} câu</div></div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  // CHẤM ĐIỂM ĐỀ 45 PHÚT (Thang điểm chuẩn THPT 2025: 22 TN x 0.25 = 5.5đ; 4 Đ/S x 0.75đ = 3.0đ; 6 TLN x 0.25 = 1.5đ -> Tổng 10đ)
+  let mcqRight = 0;
+  let tfSubRight = 0, tfPoints = 0;
+  let saRight = 0;
+
+  state.questions.forEach((item, idx) => {
+    if (item.type === 'mcq') {
+      const chosen = state.answers[idx];
+      const ans = item.data.ans;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`opt_${idx}_${i}`);
+        el.classList.remove('exam-picked');
+        el.classList.add('locked');
+        if (i === ans) el.classList.add('is-correct');
+        else if (i === chosen) el.classList.add('is-wrong');
+        else el.classList.add('dimmed');
+      }
+      const stat = document.getElementById(`qstat_${idx}`);
+      if (chosen === ans) {
+        mcqRight++;
+        stat.className = 'q-status ok';
+        stat.textContent = '✓ Chính xác';
+      } else {
+        stat.className = 'q-status err';
+        stat.textContent = '✗ Sai rồi';
+      }
+    } else if (item.type === 'tf') {
+      const ansObj = state.answers[idx] || {};
+      let qRight = 0;
+      item.data.items.forEach((sub, sIdx) => {
+        const uVal = ansObj[sIdx];
+        const ok = uVal === sub.ans;
+        const bTrue = document.getElementById(`tfbtn_${idx}_${sIdx}_1`);
+        const bFalse = document.getElementById(`tfbtn_${idx}_${sIdx}_0`);
+        const msg = document.getElementById(`tfmsg_${idx}_${sIdx}`);
+
+        bTrue.className = 'tf-btn locked' + (sub.ans === true ? ' res-ok' : (uVal === true ? ' res-err' : ''));
+        bFalse.className = 'tf-btn locked' + (sub.ans === false ? ' res-ok' : (uVal === false ? ' res-err' : ''));
+
+        msg.classList.remove('hidden');
+        if (ok) {
+          tfSubRight++; qRight++;
+          msg.className = 'tf-msg ok';
+          msg.textContent = '✓ Chính xác';
+        } else {
+          msg.className = 'tf-msg err';
+          msg.textContent = `✗ Đáp án: ${sub.ans ? 'Đúng' : 'Sai'}`;
+        }
+      });
+      // Quy đổi 0.75 điểm/câu Đúng/Sai để tổng 4 câu = 3.0 điểm (cộng 5.5đ TN + 1.5đ TLN = tròn 10.00 điểm)
+      if (qRight === 1) tfPoints += 0.075;
+      else if (qRight === 2) tfPoints += 0.1875;
+      else if (qRight === 3) tfPoints += 0.375;
+      else if (qRight === 4) tfPoints += 0.75;
+    } else if (item.type === 'sa') {
+      const inp = document.getElementById(`sainp_${idx}`);
+      const val = inp.value.trim().replace(',', '.');
+      inp.disabled = true;
+      const correctAns = item.data.ans;
+      const ok = val === correctAns;
+      if (ok) saRight++;
+
+      inp.classList.add(ok ? 'is-correct' : 'is-wrong');
+      const fb = document.getElementById(`safb_${idx}`);
+      fb.classList.remove('hidden');
+      fb.className = 'sa-feedback ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok ? '✓ Chính xác' : `✗ Đáp án đúng: ${correctAns}`;
+    }
+  });
+
+  const p1 = mcqRight * 0.25;
+  const p3 = saRight * 0.25;
+  const total = (p1 + tfPoints + p3).toFixed(2);
+
+  const scoreArea = document.getElementById('score-area');
+  scoreArea.classList.remove('hidden');
+  scoreArea.innerHTML = `
+    <div class="score-box">
+      <div class="score-big">${total} / 10 điểm</div>
+      <div class="score-sub">
+        Trắc nghiệm: ${mcqRight}/22 (${p1.toFixed(2)}đ) • Đúng/Sai: ${tfSubRight}/16 ý (${tfPoints.toFixed(2)}đ) • Trả lời ngắn: ${saRight}/6 (${p3.toFixed(2)}đ)
+      </div>
+    </div>
+  `;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
